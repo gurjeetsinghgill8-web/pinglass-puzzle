@@ -71,14 +71,15 @@ Read [`docs/BUILD_AND_RELEASE.md`](docs/BUILD_AND_RELEASE.md) before building. Y
 
 ### Done in this folder
 
-- Old project audited, useful pieces carried into a fresh BoltJam project and rebranded.
+- Old project audited, useful pieces carried into a fresh BoltJam project and rebranded; old folder removed.
 - New upgrade plan and new PRD written.
-- All 24 old levels still pass the solver validator; logic tests pass.
+- All 24 old levels still pass the solver validator; logic tests pass after the rebrand.
 - Capacitor 9 Android project added and synced.
 - Portrait config, placeholder package ID, signing hooks and new launcher/splash assets added.
 - CI workflow and signing instructions written.
-- BoltJam draft icon and feature graphic generated.
+- BoltJam draft icon, adaptive icon, splash and feature graphic generated; old branded screenshots removed.
 - Privacy-policy and data-safety drafts rebranded.
+- Local Git repository initialised with an initial commit (not yet pushed to GitHub).
 
 ### Not done yet
 
@@ -87,7 +88,7 @@ Read [`docs/BUILD_AND_RELEASE.md`](docs/BUILD_AND_RELEASE.md) before building. Y
 - Matching share feature and Remove Ads placeholder.
 - Final name and package ID; the current one is a placeholder and must not be uploaded.
 - Hosting the privacy site and app-ads.txt with real details.
-- Final store screenshots and listing copy (old draft screenshots shown on the site must be regenerated).
+- Final store screenshots and listing copy (the old screenshots were removed and must be regenerated after Module 1).
 - Real device QA.
 - A verified APK/AAB build, Play Console upload, closed testing and production.
 - Any earnings (none yet).

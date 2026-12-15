@@ -93,18 +93,16 @@ Artifacts appear on the workflow run page: `boltjam-debug-apk` or `boltjam-relea
 ### One-time GitHub setup
 
 1. Create a new **private** GitHub repository.
-2. From `C:\PlayStore_Game_1`, push the project:
+2. This folder already has a local Git repository (`main`) with an initial commit. Connect it to GitHub and push:
    ```powershell
-   git init -b main
-   git add .
-   git commit -m "BoltJam: fresh project with Android packaging and CI"
    git remote add origin https://github.com/<your-account>/<repo>.git
    git push -u origin main
    ```
-   If Git asks for an identity first:
+   If you later make more changes:
    ```powershell
-   git config user.name "<your name>"
-   git config user.email "<your GitHub email>"
+   git add .
+   git commit -m "<message>"
+   git push
    ```
 3. Add the release signing secrets (only needed for release AAB builds) under **Repository → Settings → Secrets and variables → Actions → New repository secret**:
 

@@ -69,6 +69,7 @@ Read this file first, then [`docs/PRD.md`](docs/PRD.md), then [`MEMORY.md`](MEMO
 | Ads | Google AdMob **test IDs only** until the live phase; UMP consent required for EEA/UK/Swiss users |
 | Packaging | Android App Bundle (`.aab`) for Play; debug `.apk` for device testing |
 | Persistence | `localStorage`; no accounts, no backend |
+| Icon/splash generation | `@capawesome/capacitor-assets` 5.0.1 (maintained Capacitor assets generator) |
 
 Latest versions were checked with npm and the official Capacitor docs on this date. Re-check before submission: Play policies, AdMob policies and Capacitor toolchain requirements change.
 
@@ -191,4 +192,4 @@ Key sources:
 
 ## 8. Change log
 
-- **15 Dec 2026** — Wrote upgrade plan. Old Nutsprout source audited; useful browser prototype, solver, tests, generator, server, privacy drafts and ad bridge carried into `C:\PlayStore_Game_1`; old product retired. Rebranded to BoltJam. Android packaging/CI work started (see `docs/BUILD_AND_RELEASE.md` and `MEMORY.md` for final status once verified).
+- **15 Dec 2026** — Wrote upgrade plan. Old Nutsprout source audited; useful browser prototype, solver, tests, generator, server, privacy drafts and ad bridge carried into `C:\PlayStore_Game_1`; old product retired and old folder deleted. Rebranded to BoltJam. Added Capacitor 9.2.0 Android project, portrait config, placeholder app identity, signing hooks, GitHub Actions debug/release workflow, new icon/feature/adaptive-icon/splash assets, updated privacy/data-safety drafts and local git repo. Tests and solver validation pass (24/24). A real Gradle build and the CI workflow are still unexecuted.

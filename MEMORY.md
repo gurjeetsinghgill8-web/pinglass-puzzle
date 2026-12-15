@@ -15,12 +15,13 @@
 | Product working title | **BoltJam: Color Screw Puzzle** — placeholder; not reserved, no trademark check done |
 | Package ID | `com.yourstudio.boltjam` — **placeholder; must be final before first Play upload** |
 | Old project | `C:\Users\pc\Desktop\GAMES\Nutsprout` — retired and removed after useful parts were copied |
-| Browser prototype | Works; still the old salvaged rules (24 levels, colour boxes, stars, hint/undo, demo ads) |
+| Browser prototype | Works; rebranded but still the old salvaged rules (24 levels, colour boxes, stars, hint/undo, demo ads); `npm run check` passes after the upgrade |
 | New PRD gameplay | Not implemented yet: five-hole dock, coins, daily streak, revive, 2× coins, shuffle, 100+ levels |
 | Android project | Capacitor 9.2.0 generated in `android/`, synced, portrait, placeholder ID |
 | Android build | **Not built yet** on this PC (no Java/Android SDK) or in CI (workflow not run) |
 | GitHub Actions | `.github/workflows/android-build.yml` added; debug APK and signed release AAB jobs written but unexecuted |
-| Store assets | New BoltJam draft icon, feature graphic, adaptive icon, splash; old draft screenshots need regeneration |
+| Local Git | Initialised on `main` with initial commit; no GitHub remote/push yet |
+| Store assets | New BoltJam draft icon, feature graphic, adaptive icon, splash; old screenshots removed; gameplay screenshots still to be regenerated after Module 1 |
 | AdMob | Not connected; demo labels only; native plugin not added yet |
 | Privacy site | Draft in `store/site/`; not hosted; placeholders remain |
 | Play listing / closed test | Not started |
@@ -147,7 +148,7 @@ Must still be built:
 - New PRD mechanics are not implemented yet; current game is pre-upgrade.
 - No local Android build possible on this PC yet (no Java/SDK); CI workflow unexecuted.
 - Placeholder package ID; app name not reserved.
-- Old draft screenshots on the store site show the salvaged prototype, not the new PRD; regenerate.
+- No gameplay screenshots exist yet for the new PRD; they must be generated after Module 1 and added to the listing/site.
 - Ads are demo placeholders; no UMP, no AdMob plugin installed yet.
 - Difficulty un-playtested with humans; current 24 levels are old-curve content.
 - Android 15+ edge-to-edge/safe-area behavior not tested on a real device.
@@ -158,4 +159,4 @@ Must still be built:
 
 ## 10. Changelog
 
-- **15 Dec 2026** — Audited and retired old Nutsprout. Created `C:\PlayStore_Game_1`, ported and rebranded reusable code/tools/privacy drafts, deleted old product docs/branding. Wrote `PRODUCT_UPGRADE.md`, new `docs/PRD.md`, and `docs/BUILD_AND_RELEASE.md`. Added Capacitor 9.2.0 Android project (portrait, placeholder ID), generated new launcher/splash assets, added signing hooks and GitHub Actions debug/release workflow. Web logic tests + level validation scheduled for re-run after the upgrade.
+- **15 Dec 2026** — Audited and retired old Nutsprout. Created `C:\PlayStore_Game_1`, ported and rebranded reusable code/tools/privacy drafts, deleted old product docs/branding and the old folder. Wrote `PRODUCT_UPGRADE.md`, new `docs/PRD.md`, and `docs/BUILD_AND_RELEASE.md`. Added Capacitor 9.2.0 Android project (portrait, placeholder ID), new icon/feature/adaptive-icon/splash assets, signing hooks and GitHub Actions debug/release workflow. Web logic tests + solver validation passed after the upgrade (24/24 levels). Initialised a local git repo with an initial commit. No Gradle build or GitHub workflow run yet.
