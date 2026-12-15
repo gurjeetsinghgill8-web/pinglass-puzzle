@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BoltJam: Color Screw Puzzle</title>
+  <meta name="description" content="BoltJam is a calm glass-plate screw puzzle. Unscrew coloured bolts, fill matching boxes, and watch the plates fall." />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <style>
+    :root {
+      --bg: #070b1b;
+      --panel: #111a3a;
+      --ink: #f5f8ff;
+      --muted: #aebbd9;
+      --gold: #ffd463;
+      --teal: #40e0d2;
+      --line: rgba(255, 255, 255, 0.13);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+    body {
+      background:
+        radial-gradient(circle at 85% 5%, rgba(255, 180, 70, 0.14), transparent 28rem),
+        radial-gradient(circle at 10% 38%, rgba(45, 211, 199, 0.16), transparent 28rem),
+        radial-gradient(circle at 80% 82%, rgba(157, 123, 255, 0.16), transparent 32rem),
+        #070b1b;
+      line-height: 1.6;
+    }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 56px; height: 56px; border-radius: 16px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
+    .brand strong { display: block; font-size: 22px; line-height: 1.1; letter-spacing: 0.02em; }
+    .brand span { display: block; color: var(--muted); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 3px; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; margin-left: 20px; }
+    nav a:hover { color: #fff; }
+    .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; padding: 42px 0 64px; }
+    .eyebrow { color: var(--gold); font-weight: 800; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; }
+    h1 { margin: 12px 0 18px; font-size: clamp(42px, 7vw, 78px); line-height: 0.98; letter-spacing: -0.02em; }
+    h1 span { display: block; color: transparent; background: linear-gradient(180deg, #efffe0, #75d85a); -webkit-background-clip: text; background-clip: text; }
+    .lead { color: var(--muted); font-size: clamp(18px, 2.2vw, 22px); max-width: 34rem; margin: 0 0 28px; }
+    .coming { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: rgba(255, 212, 99, 0.12); border: 1px solid rgba(255, 212, 99, 0.34); color: #ffeab1; font-weight: 800; }
+    .coming-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 14px var(--gold); }
+    .hero-art { position: relative; padding: 24px; border-radius: 34px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)); border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
+    .hero-art img { display: block; width: 100%; height: auto; border-radius: 22px; max-height: 520px; object-fit: cover; object-position: top; }
+    .hero-art figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center; }
+    .section { padding: 28px 0 56px; }
+    .section h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: 0 0 12px; }
+    .section > p { color: var(--muted); max-width: 46rem; margin-top: 0; font-size: 18px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+    .card { padding: 24px; border-radius: 24px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)); border: 1px solid var(--line); }
+    .card h3 { margin: 0 0 8px; font-size: 21px; }
+    .card p { margin: 0; color: var(--muted); font-size: 16px; }
+    .card .num { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; background: linear-gradient(180deg, #ffe88d, #ffb63e); color: #2a1905; font-weight: 900; font-size: 19px; margin-bottom: 14px; box-shadow: 0 5px 0 #9e5d12; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+    .gallery figure { margin: 0; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.035); }
+    .gallery img { display: block; width: 100%; height: auto; }
+    .gallery figcaption { padding: 12px 16px; color: var(--muted); font-size: 14px; }
+    .note { margin-top: 26px; padding: 18px 22px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--muted); font-size: 15px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 46px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    footer a { color: #d9e4ff; }
+    .template-note { margin: 14px auto 0; padding: 10px 16px; border-radius: 12px; background: rgba(255, 196, 70, 0.15); border: 1px solid rgba(255, 196, 70, 0.4); color: #ffe6a6; font-size: 14px; text-align: center; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding-top: 20px; }
+      .cards, .gallery { grid-template-columns: 1fr; }
+      .brand span { display: none; }
+      nav a { margin-left: 12px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="icon-512.png" alt="BoltJam app icon" />
+        <div>
+          <strong>BoltJam</strong>
+          <span>Screw Puzzle</span>
+        </div>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#how">How it plays</a>
+        <a href="privacy-policy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">A small, satisfying puzzle</div>
+          <h1 id="hero-title">Unscrew.<br />Sort.<br /><span>Watch it fall.</span></h1>
+          <p class="lead">BoltJam is a glass-plate screw puzzle. Unscrew bolts, fill matching toolboxes, and keep the five holding holes from overflowing. No timers. Just one more clever move.</p>
+          <div class="coming"><span class="coming-dot" aria-hidden="true"></span> Google Play listing coming soon</div>
+        </div>
+        <figure class="hero-art">
+          <img src="feature-graphic.png" alt="BoltJam: Color Screw Puzzle feature graphic" />
+          <figcaption>Every level can be solved without watching an ad.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">Easy to learn. Nice to master.</h2>
+        <p>Tap bright bolts, keep an eye on your five holding holes, and use the falling plates to reveal what is underneath.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="num">1</div>
+            <h3>Unscrew a visible bolt</h3>
+            <p>Bolts hidden under another plate cannot be tapped until the glass above them falls away.</p>
+          </article>
+          <article class="card">
+            <div class="num">2</div>
+            <h3>Fill a toolbox with three</h3>
+            <p>Matching bolts go into their toolbox. Three complete it and clear its space for a new colour. If no matching toolbox is open, the bolt waits in one of the five holding holes.</p>
+          </article>
+          <article class="card">
+            <div class="num">3</div>
+            <h3>Drop the glass</h3>
+            <p>Every plate you clear reveals more of the puzzle. When everything falls, the level is done.</p>
+          </article>
+        </div>
+        <div class="note">
+          <strong>No pressure.</strong> There are no timers or lives. If your holding holes fill up, you can restart or watch an optional rewarded ad to revive. Other optional rewarded ads give boosters, an extra hole, or double coins. Every level has a solution without ads.
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="look-title">
+        <h2 id="look-title">A look inside</h2>
+        <p>Warm glass and bright bolts. The new gameplay screenshots and the Google Play listing are coming after the new build is finished.</p>
+        <div class="note">
+          The draft screenshots from the retired prototype were removed. This page will show the new five-holding-hole gameplay, coin economy and boosted level flow once those screens are implemented.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 <span>[DEVELOPER NAME]</span>. BoltJam: Color Screw Puzzle.</div>
+      <div>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <span>[CONTACT EMAIL]</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

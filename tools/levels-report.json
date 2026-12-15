@@ -1,0 +1,270 @@
+{
+  "generatedAt": "2026-12-15",
+  "seconds": "152.7",
+  "report": [
+    {
+      "id": 1,
+      "attempts": 1,
+      "screws": 14,
+      "exposed": 12,
+      "hidden": 2,
+      "exposedColors": 3,
+      "solutionMoves": 14,
+      "solverNodes": 14,
+      "randomWinRate": 1
+    },
+    {
+      "id": 2,
+      "attempts": 1,
+      "screws": 13,
+      "exposed": 12,
+      "hidden": 1,
+      "exposedColors": 3,
+      "solutionMoves": 13,
+      "solverNodes": 13,
+      "randomWinRate": 1
+    },
+    {
+      "id": 3,
+      "attempts": 1,
+      "screws": 16,
+      "exposed": 12,
+      "hidden": 4,
+      "exposedColors": 3,
+      "solutionMoves": 16,
+      "solverNodes": 16,
+      "randomWinRate": 1
+    },
+    {
+      "id": 4,
+      "attempts": 1,
+      "screws": 17,
+      "exposed": 13,
+      "hidden": 4,
+      "exposedColors": 3,
+      "solutionMoves": 17,
+      "solverNodes": 17,
+      "randomWinRate": 1
+    },
+    {
+      "id": 5,
+      "attempts": 12,
+      "screws": 14,
+      "exposed": 11,
+      "hidden": 3,
+      "exposedColors": 4,
+      "solutionMoves": 14,
+      "solverNodes": 14,
+      "randomWinRate": 0.939
+    },
+    {
+      "id": 6,
+      "attempts": 4,
+      "screws": 14,
+      "exposed": 9,
+      "hidden": 5,
+      "exposedColors": 4,
+      "solutionMoves": 14,
+      "solverNodes": 15,
+      "randomWinRate": 0.817
+    },
+    {
+      "id": 7,
+      "attempts": 9,
+      "screws": 22,
+      "exposed": 16,
+      "hidden": 6,
+      "exposedColors": 4,
+      "solutionMoves": 22,
+      "solverNodes": 22,
+      "randomWinRate": 0.956
+    },
+    {
+      "id": 8,
+      "attempts": 6,
+      "screws": 21,
+      "exposed": 14,
+      "hidden": 7,
+      "exposedColors": 4,
+      "solutionMoves": 21,
+      "solverNodes": 21,
+      "randomWinRate": 0.683
+    },
+    {
+      "id": 9,
+      "attempts": 1,
+      "screws": 21,
+      "exposed": 15,
+      "hidden": 6,
+      "exposedColors": 4,
+      "solutionMoves": 21,
+      "solverNodes": 25,
+      "randomWinRate": 0.761
+    },
+    {
+      "id": 10,
+      "attempts": 3,
+      "screws": 21,
+      "exposed": 14,
+      "hidden": 7,
+      "exposedColors": 4,
+      "solutionMoves": 21,
+      "solverNodes": 23,
+      "randomWinRate": 0.783
+    },
+    {
+      "id": 11,
+      "attempts": 3,
+      "screws": 21,
+      "exposed": 16,
+      "hidden": 5,
+      "exposedColors": 4,
+      "solutionMoves": 21,
+      "solverNodes": 118,
+      "randomWinRate": 0.289
+    },
+    {
+      "id": 12,
+      "attempts": 1,
+      "screws": 22,
+      "exposed": 16,
+      "hidden": 6,
+      "exposedColors": 4,
+      "solutionMoves": 22,
+      "solverNodes": 90,
+      "randomWinRate": 0.822
+    },
+    {
+      "id": 13,
+      "attempts": 5,
+      "screws": 23,
+      "exposed": 17,
+      "hidden": 6,
+      "exposedColors": 4,
+      "solutionMoves": 23,
+      "solverNodes": 23,
+      "randomWinRate": 0.844
+    },
+    {
+      "id": 14,
+      "attempts": 4,
+      "screws": 21,
+      "exposed": 16,
+      "hidden": 5,
+      "exposedColors": 4,
+      "solutionMoves": 21,
+      "solverNodes": 21,
+      "randomWinRate": 0.717
+    },
+    {
+      "id": 15,
+      "attempts": 119,
+      "screws": 26,
+      "exposed": 20,
+      "hidden": 6,
+      "exposedColors": 5,
+      "solutionMoves": 26,
+      "solverNodes": 26,
+      "randomWinRate": 0.889
+    },
+    {
+      "id": 16,
+      "attempts": 41,
+      "screws": 26,
+      "exposed": 18,
+      "hidden": 8,
+      "exposedColors": 5,
+      "solutionMoves": 26,
+      "solverNodes": 26,
+      "randomWinRate": 0.656
+    },
+    {
+      "id": 17,
+      "attempts": 8,
+      "screws": 26,
+      "exposed": 18,
+      "hidden": 8,
+      "exposedColors": 5,
+      "solutionMoves": 26,
+      "solverNodes": 26,
+      "randomWinRate": 0.744
+    },
+    {
+      "id": 18,
+      "attempts": 9,
+      "screws": 27,
+      "exposed": 20,
+      "hidden": 7,
+      "exposedColors": 5,
+      "solutionMoves": 27,
+      "solverNodes": 27,
+      "randomWinRate": 0.911
+    },
+    {
+      "id": 19,
+      "attempts": 3,
+      "screws": 26,
+      "exposed": 19,
+      "hidden": 7,
+      "exposedColors": 5,
+      "solutionMoves": 26,
+      "solverNodes": 26,
+      "randomWinRate": 0.622
+    },
+    {
+      "id": 20,
+      "attempts": 5,
+      "screws": 28,
+      "exposed": 17,
+      "hidden": 11,
+      "exposedColors": 5,
+      "solutionMoves": 28,
+      "solverNodes": 28,
+      "randomWinRate": 0.733
+    },
+    {
+      "id": 21,
+      "attempts": 1,
+      "screws": 26,
+      "exposed": 18,
+      "hidden": 8,
+      "exposedColors": 5,
+      "solutionMoves": 26,
+      "solverNodes": 6636,
+      "randomWinRate": 0.6
+    },
+    {
+      "id": 22,
+      "attempts": 7,
+      "screws": 27,
+      "exposed": 17,
+      "hidden": 10,
+      "exposedColors": 5,
+      "solutionMoves": 27,
+      "solverNodes": 27,
+      "randomWinRate": 0.378
+    },
+    {
+      "id": 23,
+      "attempts": 13,
+      "screws": 28,
+      "exposed": 19,
+      "hidden": 9,
+      "exposedColors": 5,
+      "solutionMoves": 28,
+      "solverNodes": 28,
+      "randomWinRate": 0.778
+    },
+    {
+      "id": 24,
+      "attempts": 9,
+      "screws": 26,
+      "exposed": 19,
+      "hidden": 7,
+      "exposedColors": 5,
+      "solutionMoves": 26,
+      "solverNodes": 159,
+      "randomWinRate": 0.622
+    }
+  ]
+}

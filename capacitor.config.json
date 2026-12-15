@@ -1,0 +1,9 @@
+{
+  "appId": "com.yourstudio.boltjam",
+  "appName": "BoltJam",
+  "webDir": "game",
+  "backgroundColor": "#080d20",
+  "android": {
+    "allowMixedContent": false
+  }
+}

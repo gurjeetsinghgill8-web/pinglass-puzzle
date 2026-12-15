@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BoltJam splash</title>
+  <style>
+    html, body { width: 1366px; height: 1366px; margin: 0; padding: 0; overflow: hidden; background: #070b1b; }
+    * { box-sizing: border-box; }
+    .splash {
+      position: relative; width: 1366px; height: 1366px; display: grid; place-items: center;
+      background:
+        radial-gradient(circle at 18% 82%, rgba(34, 207, 194, 0.34), transparent 40%),
+        radial-gradient(circle at 82% 18%, rgba(255, 175, 52, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 88%, rgba(157, 123, 255, 0.25), transparent 36%),
+        linear-gradient(155deg, #101c43 0%, #070d22 54%, #040812 100%);
+    }
+    .mark { width: 290px; height: 290px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="splash">
+    <img class="mark" src="../../assets/icon-foreground.png" alt="" />
+  </div>
+</body>
+</html>

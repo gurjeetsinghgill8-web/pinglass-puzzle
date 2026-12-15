@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BoltJam icon</title>
+  <style>
+    html, body { width: 512px; height: 512px; margin: 0; padding: 0; overflow: hidden; background: #070b1b; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", "Arial Rounded MT Bold", system-ui, sans-serif; }
+    .icon {
+      position: relative; width: 512px; height: 512px; overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 82%, rgba(34, 207, 194, 0.44), transparent 43%),
+        radial-gradient(circle at 82% 18%, rgba(255, 176, 46, 0.30), transparent 38%),
+        radial-gradient(circle at 94% 86%, rgba(157, 123, 255, 0.24), transparent 34%),
+        linear-gradient(160deg, #12204c 0%, #070d22 56%, #040812 100%);
+    }
+    .dots {
+      position: absolute; inset: 0; opacity: .45;
+      background-image: radial-gradient(rgba(255,255,255,.17) 1.6px, transparent 1.6px);
+      background-size: 31px 31px;
+      mask-image: linear-gradient(to bottom, #000, transparent 72%);
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent 72%);
+    }
+    .plate { position: absolute; border: 3px solid rgba(255,255,255,.35); }
+    .plate-back {
+      width: 336px; height: 104px; left: 101px; top: 154px; border-radius: 54px;
+      transform: rotate(9deg);
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.30), transparent 36%, rgba(255,255,255,.06) 67%, transparent 100%),
+        rgba(150, 114, 248, 0.23);
+      border-color: rgba(213, 198, 255, 0.58);
+      box-shadow: 0 24px 42px rgba(0,0,0,.38), 0 0 38px rgba(139, 104, 255, 0.28), inset 0 2px 0 rgba(255,255,255,.26);
+    }
+    .plate-front {
+      width: 404px; height: 122px; left: 54px; top: 253px; border-radius: 61px;
+      transform: rotate(-12deg);
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.30), transparent 36%, rgba(255,255,255,.06) 67%, transparent 100%),
+        rgba(55, 201, 196, 0.22);
+      border-color: rgba(182, 255, 250, 0.62);
+      box-shadow: 0 28px 44px rgba(0,0,0,.45), 0 0 46px rgba(45, 210, 204, 0.30), inset 0 2px 0 rgba(255,255,255,.28);
+    }
+    .plate-back::before, .plate-front::before {
+      content: ""; position: absolute; left: 38px; top: 15px; width: 45%; height: 7px; border-radius: 99px;
+      background: linear-gradient(90deg, rgba(255,255,255,.70), transparent);
+      opacity: .6;
+    }
+    .stem {
+      position: absolute; left: 251px; top: 70px; width: 11px; height: 94px; border-radius: 10px;
+      background: linear-gradient(180deg, #d8ffae, #5cc143); transform: rotate(-3deg);
+      box-shadow: 0 0 26px rgba(123, 217, 75, 0.5); z-index: 7;
+    }
+    .leaf {
+      position: absolute; width: 84px; height: 45px; border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, #e2ffb8, #65cb4d 56%, #36962b);
+      box-shadow: 0 8px 18px rgba(0,0,0,.24), 0 0 25px rgba(123, 217, 75, 0.35); z-index: 8;
+    }
+    .leaf-left { left: 165px; top: 58px; transform: rotate(-25deg) scaleX(-1); }
+    .leaf-right { left: 254px; top: 44px; transform: rotate(18deg); }
+    .bolt {
+      position: absolute; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 900; color: var(--dark);
+      border: 3px solid rgba(255,255,255,.32);
+      background: radial-gradient(circle at 31% 24%, var(--light) 0%, var(--base) 45%, var(--dark) 100%);
+      box-shadow: 0 10px 0 var(--dark), 0 20px 30px rgba(0,0,0,.48), inset 0 3px 3px rgba(255,255,255,.56);
+      z-index: 12;
+    }
+    .bolt-back { width: 94px; height: 94px; font-size: 39px; left: 316px; top: 160px; z-index: 10; }
+    .bolt-coral { width: 116px; height: 116px; font-size: 48px; left: 62px; top: 300px; }
+    .bolt-amber { width: 122px; height: 122px; font-size: 50px; left: 220px; top: 264px; }
+    .bolt-teal { width: 112px; height: 112px; font-size: 47px; left: 350px; top: 242px; }
+    .bolt-violet { --base: #9d7bff; --dark: #5730b8; --light: #d9cbff; }
+    .bolt-coral { --base: #ff5b6e; --dark: #9e1f34; --light: #ffc0c7; }
+    .bolt-amber { --base: #ffb02e; --dark: #995405; --light: #ffe3aa; }
+    .bolt-teal { --base: #23cfc2; --dark: #086b65; --light: #a7f4ef; }
+    .corner-glow {
+      position: absolute; left: 18px; top: 18px; width: 476px; height: 476px; border-radius: 86px;
+      border: 1px solid rgba(255,255,255,.08); pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="icon">
+    <div class="dots"></div>
+    <div class="plate plate-back"></div>
+    <div class="plate plate-front"></div>
+    <div class="bolt bolt-back bolt-violet">◆</div>
+    <div class="bolt bolt-coral">✦</div>
+    <div class="bolt bolt-amber">▲</div>
+    <div class="bolt bolt-teal">●</div>
+    <div class="corner-glow"></div>
+  </div>
+</body>
+</html>
