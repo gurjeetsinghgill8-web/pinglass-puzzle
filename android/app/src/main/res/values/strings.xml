@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BoltJam</string>
-    <string name="title_activity_main">BoltJam</string>
-    <string name="package_name">com.yourstudio.boltjam</string>
-    <string name="custom_url_scheme">com.yourstudio.boltjam</string>
+    <string name="app_name">PinGlass</string>
+    <string name="title_activity_main">PinGlass</string>
+    <string name="package_name">com.gurjeetgill.pinglass</string>
+    <string name="custom_url_scheme">com.gurjeetgill.pinglass</string>
     <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
 </resources>

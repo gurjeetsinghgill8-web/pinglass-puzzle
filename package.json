@@ -1,8 +1,8 @@
 {
-  "name": "boltjam",
-  "version": "0.2.0",
+  "name": "pinglass",
+  "version": "1.0.0",
   "private": true,
-  "description": "BoltJam: Color Screw Puzzle — HTML5 puzzle prototype with a Capacitor Android wrapper path.",
+  "description": "PinGlass: Color Screw Puzzle — HTML5 puzzle game with Capacitor Android wrapper and AdMob.",
   "engines": {
     "node": ">=24"
   },
@@ -14,6 +14,8 @@
     "qa:browser": "node tools/browser-qa.mjs",
     "levels:generate": "node tools/generate-levels.mjs",
     "build:admob": "esbuild src/native-admob.js --bundle --format=iife --target=es2020 --minify --outfile=game/js/native-admob.bundle.js",
+    "assets:render": "node tools/render-assets.mjs",
+    "assets:screenshots": "node tools/capture-screenshots.mjs",
     "assets:android": "capacitor-assets generate --android",
     "android:add": "cap add android",
     "android:sync": "npm run build:admob && cap sync android",
@@ -22,7 +24,8 @@
   "dependencies": {
     "@capacitor-community/admob": "9.0.1",
     "@capacitor/android": "9.2.0",
-    "@capacitor/core": "9.2.0"
+    "@capacitor/core": "9.2.0",
+    "@capacitor/share": "9.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "9.2.0",

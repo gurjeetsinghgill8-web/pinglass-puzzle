@@ -1,5 +1,5 @@
 /*
- * Native AdMob bridge for BoltJam.
+ * Native AdMob & Share bridge for PinGlass.
  *
  * This file is bundled by esbuild into game/js/native-admob.bundle.js.
  * It only activates inside a native Capacitor shell. In the browser it does
@@ -10,6 +10,7 @@
  * has an AdMob account, real IDs, and a tested privacy/consent flow.
  */
 import { Capacitor } from '@capacitor/core';
+import { Share } from '@capacitor/share';
 import {
   AdMob,
   AdmobConsentStatus,
@@ -170,3 +171,22 @@ if (isNative && AdsBridge) {
   AdsBridge.setMode('native');
   console.info('[BoltJamAds] Native AdMob bridge ready with Google TEST ad units.');
 }
+
+window.PinGlassShare = {
+  async share({ title, text, url }) {
+    if (isNative) {
+      await Share.share({
+        title,
+        text,
+        url,
+        dialogTitle: title || 'Share PinGlass'
+      });
+      return 'native';
+    }
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      await navigator.share({ title, text, url });
+      return 'web';
+    }
+    return false;
+  }
+};

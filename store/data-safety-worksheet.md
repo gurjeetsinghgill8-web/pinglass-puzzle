@@ -1,6 +1,6 @@
 # Play Console Data Safety — worksheet
 
-**App:** BoltJam: Color Screw Puzzle  
+**App:** PinGlass: Color Screw Puzzle (`com.gurjeetgill.pinglass`)  
 **Draft date:** 15 December 2026  
 **Status:** worksheet only. Complete the real form in Play Console after the final SDK list is fixed. This is not legal advice.
 
@@ -68,9 +68,9 @@ Game-local data stored with `localStorage`: level progress, unlocked levels, coi
 
 The public privacy policy must mention all of these if true:
 
-- [ ] Developer legal name
-- [ ] Contact email
-- [ ] Effective date
+- [x] Developer legal name (Gurjeet Singh Gill)
+- [x] Contact email (gurjeetsinghgill8@gmail.com)
+- [x] Effective date (December 15, 2026)
 - [ ] No accounts
 - [ ] Local progress storage
 - [ ] Google AdMob and its data categories/purposes

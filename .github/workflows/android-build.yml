@@ -93,7 +93,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: boltjam-debug-apk
+          name: pinglass-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -150,11 +150,11 @@ jobs:
             echo "::error::Release signing secrets are missing. Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD in GitHub repository Settings > Secrets and variables > Actions."
             exit 1
           fi
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/boltjam-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/pinglass-release.jks"
 
       - name: Build signed release AAB
         env:
-          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/boltjam-release.jks
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/pinglass-release.jks
         run: |
           cd android
           chmod +x ./gradlew
@@ -163,7 +163,7 @@ jobs:
       - name: Upload release AAB
         uses: actions/upload-artifact@v4
         with:
-          name: boltjam-release-aab
+          name: pinglass-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30

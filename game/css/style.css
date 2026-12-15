@@ -1867,13 +1867,14 @@ button:focus-visible {
 
 .btn-toggle {
   height: 60px;
-  padding: 0 15px;
+  padding: 0 13px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--line);
   color: var(--ink-soft);
   font-size: 16px;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .btn-toggle[aria-pressed="false"] {

@@ -1,6 +1,6 @@
 {
-  "appId": "com.yourstudio.boltjam",
-  "appName": "BoltJam",
+  "appId": "com.gurjeetgill.pinglass",
+  "appName": "PinGlass",
   "webDir": "game",
   "backgroundColor": "#080d20",
   "android": {

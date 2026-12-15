@@ -1,20 +1,15 @@
-# QA build copies (not production uploads)
+# Build copies — PinGlass v1.0.0
 
-These convenience copies were built on 15 December 2026 with the portable JDK 21 + Android SDK in `C:\AndroidDev`.
+Built on 15 December 2026 with JDK 21 + Android SDK (`C:\AndroidDev`) and the production release keystore (`C:\Users\pc\AndroidKeys\pinglass-release.jks`, alias `pinglass`).
 
 | File | Source | Size | SHA-256 |
 |---|---|---|---|
-| `boltjam-debug-v0.2.0-qa.apk` | `android/app/build/outputs/apk/debug/app-debug.apk` | 27,040,527 bytes | `E5F93BCCF23B01B847ACA8C201A5CED6DDBD236C817F303D6B23F67EC6F15DE5` |
-| `boltjam-release-v0.2.0-TEST-KEY-QA-ONLY.aab` | `android/app/build/outputs/bundle/release/app-release.aab` | 16,722,251 bytes | `DBF3FF0208C20343F9BDEA400C9AAC3DB1B24097CDC15615F208F252A266F86C` |
+| `pinglass-debug-v1.0.0.apk` | `android/app/build/outputs/apk/debug/app-debug.apk` | 26,852,497 bytes | `A352569E2004E44F58432B9005457F61A3C8F2BEA26B4FF819CA2D6DC9E0DB52` |
+| `pinglass-release-v1.0.0-signed.aab` | `android/app/build/outputs/bundle/release/app-release.aab` | 16,727,206 bytes | `BC45A7EB36A27DD8836DE22861D37D6698B3D2F0E07246FF241EFBFE7A01CDA4` |
 
-## Important warnings
+## Notes
 
-- Both use the placeholder package **`com.yourstudio.boltjam`** (versionCode 1, versionName 0.2.0). The final package ID is not chosen yet.
-- The AAB is signed with the **test-only** key `C:\AndroidDev\boltjam-test-release.jks` (`CN=BoltJam Test`), not a production keystore. **Do not upload it to Google Play.**
-- The debug APK is for installing/testing on a phone. It is debuggable and also contains the test AdMob bridge.
-- Both contain Google **test** ad App ID/ad units only. Native ad/UMP/banner behaviour has not yet been verified on a real device.
-- These binaries are intentionally git-ignored. Do not commit them or a production keystore.
-
-## Apply to a phone
-
-The debug APK can be installed with `adb install -r builds\boltjam-debug-v0.2.0-qa.apk` (or side-loaded manually on the phone). A real production AAB must be built later with the owner's own keystore, final package ID and final AdMob IDs after device testing.
+- Package ID: **`com.gurjeetgill.pinglass`** (`versionCode 1`, `versionName 1.0.0`).
+- `pinglass-release-v1.0.0-signed.aab` is signed with your production release key (`CN=Gurjeet Singh Gill`) and verified with `jarsigner`.
+- **AdMob:** Both builds still use Google's **test** App ID (`ca-app-pub-3940256099942544~3347511713`) and test ad unit IDs. You can install the debug APK on your phone and upload the signed AAB to Google Play **Internal / Closed Testing** immediately; before **Production**, replace the test IDs in `android/app/src/main/res/values/strings.xml` and `src/native-admob.js` with your real AdMob IDs and rebuild.
+- These binaries are git-ignored. Back up `C:\Users\pc\AndroidKeys\pinglass-release.jks` and `C:\Users\pc\AndroidKeys\KEYSTORE_BACKUP_INFO.txt` safely.

@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#080d20" />
-  <meta name="description" content="BoltJam: a relaxing glass-plate screw puzzle. Unscrew coloured bolts, fill matching toolboxes, and keep the five holding holes from overflowing." />
-  <title>BoltJam: Color Screw Puzzle</title>
+  <meta name="description" content="PinGlass: a relaxing glass-plate screw puzzle. Unscrew coloured bolts, fill matching toolboxes, and keep the five holding holes from overflowing." />
+  <title>PinGlass: Color Screw Puzzle</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1533'/%3E%3Crect x='10' y='22' width='44' height='20' rx='10' fill='%2341d2cd' fill-opacity='.25' stroke='%2399fff9'/%3E%3Ccircle cx='23' cy='32' r='7' fill='%23ff5b6e'/%3E%3Ccircle cx='41' cy='32' r='7' fill='%23ffb02e'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div id="viewport" aria-hidden="false">
-    <div id="stage" class="stage" aria-label="BoltJam game">
+    <div id="stage" class="stage" aria-label="PinGlass game">
 
       <!-- ============================== MENU ============================== -->
       <section id="screen-menu" class="screen screen-menu active" aria-label="Main menu">
@@ -36,7 +36,7 @@
             <span class="brand-bolt bolt-teal">●</span>
             <span class="brand-bolt bolt-lime">■</span>
           </div>
-          <h1 class="brand-title">BOLT<span>JAM</span></h1>
+          <h1 class="brand-title">PIN<span>GLASS</span></h1>
           <p class="brand-subtitle">Glass plates. Tricky bolts. One more move.</p>
         </header>
 
@@ -72,6 +72,7 @@
             <span class="gear-icon" aria-hidden="true">⚙</span> Settings
           </button>
           <div class="menu-toggles">
+            <button id="btnShareMenu" class="btn btn-toggle" type="button">Share</button>
             <button id="btnMenuSound" class="btn btn-toggle" type="button" aria-pressed="true">Sound: on</button>
             <button id="btnMenuVibration" class="btn btn-toggle" type="button" aria-pressed="true">Vibration: on</button>
           </div>
@@ -175,7 +176,7 @@
   </div>
 
   <noscript>
-    <p style="color:#fff;padding:24px;font-family:sans-serif">BoltJam needs JavaScript enabled to run.</p>
+    <p style="color:#fff;padding:24px;font-family:sans-serif">PinGlass needs JavaScript enabled to run.</p>
   </noscript>
 
   <script src="js/logic.js"></script>

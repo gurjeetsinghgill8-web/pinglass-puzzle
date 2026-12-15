@@ -86,7 +86,7 @@ async function withPage(fn, progress) {
   });
   await page.goto(BASE, { waitUntil: 'networkidle0' });
   if (progress) {
-    await page.evaluate((p) => localStorage.setItem('boltjam.progress.v2', JSON.stringify(p)), progress);
+    await page.evaluate((p) => localStorage.setItem('pinglass.progress.v1', JSON.stringify(p)), progress);
     await page.reload({ waitUntil: 'networkidle0' });
   }
   try {
@@ -173,7 +173,7 @@ await test('daily reward claims once and saves coins', async (page) => {
   if (after !== '10') throw new Error(`Expected 10 coins, got ${after}`);
   const disabled = await page.$eval('#btnDaily', (el) => el.disabled);
   if (!disabled) throw new Error('Daily button should be disabled after claiming');
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('boltjam.progress.v2')));
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('pinglass.progress.v1')));
   if (saved.coins !== 10 || saved.dailyStreak !== 1) throw new Error('Daily reward was not saved');
 });
 
@@ -230,7 +230,7 @@ await test('win 2x coins via rewarded demo ad', async (page) => {
   await waitWin(page);
   const modalText = await page.$eval('#modal', (el) => el.textContent);
   if (!modalText.includes('+50')) throw new Error('Win modal did not show +50 coins');
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('boltjam.progress.v2')));
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('pinglass.progress.v1')));
   if (saved.coins !== 50) throw new Error(`Expected 50 saved coins, got ${saved.coins}`);
 }, progressFor(1));
 
@@ -260,7 +260,7 @@ await test('interstitial appears after the third win, not before', async (page) 
 await test('first-run tutorial and Level 1 hand cue', async (page) => {
   await click(page, '#btnPlay');
   await page.waitForSelector('#screen-game.active', { timeout: 6000 });
-  await waitText(page, '#modal', 'How BoltJam works', 6000);
+  await waitText(page, '#modal', 'How PinGlass works', 6000);
   await clickText(page, '.modal-actions .btn-modal', 'play');
   await new Promise((r) => setTimeout(r, 900));
   const shown = await page.$eval('#tutorialHand', (el) => el.classList.contains('show'));
@@ -300,6 +300,30 @@ await test('level select shows the whole set and play advances', async (page) =>
   const count = await page.$$eval('.level-tile', (els) => els.length);
   if (count !== data.levels.length) throw new Error(`Expected ${data.levels.length} tiles, got ${count}`);
 });
+
+await test('share button on menu and win modal triggers challenge share', async (page) => {
+  await page.evaluate(() => {
+    window.__sharedPayloads = [];
+    window.PinGlassShare = {
+      async share(payload) {
+        window.__sharedPayloads.push(payload);
+        return 'test';
+      }
+    };
+  });
+  await click(page, '#btnShareMenu');
+  await new Promise((r) => setTimeout(r, 150));
+  const menuCount = await page.evaluate(() => window.__sharedPayloads.length);
+  if (menuCount !== 1) throw new Error(`Expected 1 menu share, got ${menuCount}`);
+  await openLevel(page, 1);
+  await clickMoves(page, solveLevel(1));
+  await waitWin(page);
+  await clickText(page, '.modal-actions .btn-modal', 'Challenge a Friend');
+  await new Promise((r) => setTimeout(r, 150));
+  const payloads = await page.evaluate(() => window.__sharedPayloads);
+  if (payloads.length !== 2) throw new Error(`Expected 2 share payloads, got ${payloads.length}`);
+  if (!payloads[1].url.includes('com.gurjeetgill.pinglass')) throw new Error('Share URL missing final package ID');
+}, progressFor(1));
 
 await browser.close().catch(() => {});
 console.log(`\nFAIL SEQUENCE: level ${failLevel.id}: ${failLevel.path.join(',')}`);

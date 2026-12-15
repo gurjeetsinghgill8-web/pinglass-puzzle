@@ -1,5 +1,5 @@
 /*
- * Tiny local static server for the BoltJam browser prototype.
+ * Tiny local static server for the PinGlass browser game.
  *
  *   node tools/serve.mjs          → http://127.0.0.1:4173/
  *   node tools/serve.mjs --open   → also opens the default browser
@@ -114,7 +114,7 @@ server.on('error', (error) => {
 
 server.listen(PORT, HOST, () => {
   const url = `http://${HOST}:${PORT}/game/`;
-  console.log('BoltJam prototype');
+  console.log('PinGlass: Color Screw Puzzle');
   console.log(`Open: ${url}`);
   console.log('Press Ctrl+C to stop the server.');
   if (OPEN) {

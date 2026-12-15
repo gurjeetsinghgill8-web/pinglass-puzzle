@@ -21,13 +21,13 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.yourstudio.boltjam"
+    namespace = "com.gurjeetgill.pinglass"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.yourstudio.boltjam"
+        applicationId "com.gurjeetgill.pinglass"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
-        versionName "0.2.0"
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

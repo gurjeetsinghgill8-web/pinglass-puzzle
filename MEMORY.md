@@ -1,10 +1,10 @@
-# Project memory — BoltJam
+# Project memory — PinGlass
 
 > First file to read in any new session. Then read `PRODUCT_UPGRADE.md`, `docs/PRD.md`, and the relevant doc.
 
-**Last updated:** 15 December 2026 (continued autonomous implementation)  
+**Last updated:** 15 December 2026 (final rebrand, tuning, share feature, production signing, and GitHub publish)  
 **Project folder:** `C:\PlayStore_Game_1`  
-**Owner context:** beginner game developer with an active Google Play Console personal account. Wants a first game with the highest realistic earning potential. The new direction (15 Dec 2026 blueprint) is **Bolt & Screw Jam**; the old Nutsprout project was retired.
+**Owner context:** Gurjeet Singh Gill (`gurjeetsinghgill8@gmail.com`, GitHub `gurjeetsinghgill8-web`) with an active Google Play Console personal account.
 
 ---
 
@@ -12,22 +12,19 @@
 
 | Item | Status |
 |---|---|
-| Product working title | **BoltJam: Color Screw Puzzle** — placeholder; not reserved, no trademark check done |
-| Package ID | `com.yourstudio.boltjam` — **placeholder; must be final before first Play upload** |
-| Old project | `C:\Users\pc\Desktop\GAMES\Nutsprout` — retired and removed after useful parts were copied |
-| Browser prototype | **New PRD gameplay implemented**: 120 generated levels, two open toolboxes, queue preview, 5-hole dock, revive, extra hole, undo, shuffle, coins, daily reward, 2× coins, demo ads |
+| Product title | **PinGlass: Color Screw Puzzle** (Play Store unique name checked 15 Dec 2026) |
+| Package ID | `com.gurjeetgill.pinglass` (`versionCode 1`, `versionName 1.0.0`) |
+| Browser game | 120 solver-checked levels (71–120 difficulty tuned), two open toolboxes, queue preview, 5-hole dock, revive, extra hole, undo, shuffle, coins, daily reward, 2× coins, **Challenge a Friend / Share**, demo ads |
 | Tests / solver | Logic tests **11/11 pass**; all **120/120** levels solver-validated |
-| Browser QA | 9 automated Chrome flows passed: daily reward, undo + ad refill, extra hole, shuffle, 2× coins, third-win interstitial, first-run tutorial + hand, dock-full revive, 120-tile level select |
-| Android project | Capacitor 9.2.0, portrait, placeholder ID, AdMob community plugin 9.0.1 synced |
-| Android build | **Verified locally**: debug APK (~27 MB) and signed release AAB (~16.7 MB) built successfully on 15 Dec 2026; final AdMob rebuild succeeded (16m53s) and AAB signature verified with test-only cert |
+| Browser QA | **10/10** automated Chrome flows passed (including Share on menu & Win modal) |
+| Android project | Capacitor 9.2.0, portrait, `com.gurjeetgill.pinglass`, `@capacitor-community/admob` 9.0.1 + `@capacitor/share` 9.0.2 synced |
+| Android build | **Verified locally**: `pinglass-debug-v1.0.0.apk` (~26.8 MB) and production-signed `pinglass-release-v1.0.0-signed.aab` (~16.7 MB, `jarsigner` verified with `CN=Gurjeet Singh Gill`) |
+| Production keystore | `C:\Users\pc\AndroidKeys\pinglass-release.jks` (alias `pinglass`; credentials in `C:\Users\pc\AndroidKeys\KEYSTORE_BACKUP_INFO.txt`; outside repo) |
 | Build toolchain | Portable JDK 21 and Android SDK in `C:\AndroidDev` (not committed) |
-| AdMob | **Test units only** integrated: native bridge, test App ID, UMP consent flow, banner, rewarded, interstitial, privacy options. Native runtime behaviour not yet tested on a device |
-| GitHub Actions | Workflow updated to build the AdMob bridge + tests + debug APK / signed release AAB; **not run on GitHub yet** |
-| Local Git | Repo on `main`; new-PRD implementation/AdMob/build work is in local commits; no GitHub remote/push yet |
-| Store assets | BoltJam draft icon, feature graphic, adaptive icon, splash and six new 1080×1920 screenshots; final ASO/art review pending |
-| Privacy site | Draft in `store/site/`; not hosted; placeholders remain |
-| Play listing / closed test | Not started |
-| Revenue | None |
+| AdMob | **Test units only** integrated: native bridge, test App ID, UMP consent flow, banner, rewarded, interstitial, privacy options. Switch to live IDs once AdMob app/units are created |
+| GitHub & CI | Public repo `gurjeetsinghgill8-web/pinglass-puzzle` + 4 signing secrets + GitHub Pages (`store/site/` on `gh-pages`) |
+| Store assets | PinGlass icon (`512×512`), feature graphic (`1024×500`), adaptive icon, splash, and 6 new `1080×1920` screenshots |
+| Privacy site | `store/site/` updated with developer name, email, live URL; deployed to GitHub Pages; `app-ads.txt` needs real AdMob publisher ID |
 
 Local tools on 15 Dec 2026: Node `v24.14.0`, npm `11.9.0`, git `2.53.0`, Chrome and Edge installed. Portable JDK 21.0.13.1 at `C:\AndroidDev\jdk21\jdk-21.0.13.1+2`; Android SDK at `C:\AndroidDev\android-sdk` with platform tools 37.0.3, API platform `android-37.0` and build-tools 37.0.0 (AGP also pulled build-tools 36.0.0 automatically). Local environment helper: `C:\AndroidDev\env.ps1`.
 

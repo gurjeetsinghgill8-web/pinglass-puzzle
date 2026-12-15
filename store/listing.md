@@ -1,18 +1,21 @@
-# Google Play store listing draft — BoltJam
+# Google Play store listing — PinGlass: Color Screw Puzzle
 
-**Status:** draft. App name, package ID, screenshots and final privacy/support details are not final. Do not submit until the checklist in `docs/BUILD_AND_RELEASE.md` is complete.
+**Status:** ready for final review and Play Console upload once your AdMob live IDs are added (or closed testing with test ads).
 
 ---
 
 ## App identity
 
-| Field | Draft value |
+| Field | Value |
 |---|---|
-| App name | BoltJam: Color Screw Puzzle (27 characters; placeholder — check Play Store/trademark) |
-| Package ID | `com.yourstudio.boltjam` — **placeholder** |
+| App name | PinGlass: Color Screw Puzzle (28 characters) |
+| Package ID | `com.gurjeetgill.pinglass` |
 | Category | Games → Puzzle (Casual) |
 | Default language | English (United States) |
-| Target audience | 13+ for now (not Families) |
+| Target audience | 13+ (not Families) |
+| Developer contact | Gurjeet Singh Gill · `gurjeetsinghgill8@gmail.com` |
+| Privacy Policy URL | `https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/privacy-policy.html` |
+| Developer Website | `https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/` |
 | Ads | Yes, optional rewarded ads + interstitial + banner (Google AdMob) |
 | In-app purchases | No (Remove Ads is a future placeholder) |
 | Offline | Core game works offline |
@@ -30,7 +33,7 @@
 
 ## Full description (draft)
 
-> **BoltJam: Color Screw Puzzle** is a relaxing screw-sorting puzzle. Unscrew bright bolts, fill matching toolboxes and keep the five holding holes from overflowing.
+> **PinGlass: Color Screw Puzzle** is a relaxing screw-sorting puzzle. Unscrew bright bolts, fill matching toolboxes and keep the five holding holes from overflowing.
 >
 > Each level has two open toolboxes. Remove a bolt of the right colour and it flies straight in. Choose the wrong bolt and it waits in a holding hole until its toolbox opens. Complete a toolbox of three to bring the next one in. Every flat plate you clear reveals more of the glass puzzle underneath.
 >
@@ -80,13 +83,13 @@
 
 | Asset | Status |
 |---|---|
-| Play icon 512×512 PNG | Working BoltJam draft in `assets/icon-512.png`; final-art check needed |
-| Feature graphic 1024×500 | Working draft in `assets/feature-graphic-1024x500.png` |
-| 4–6 phone screenshots 1080×1920 | **Not generated for the new build** |
-| Privacy policy URL | Template in `store/site/privacy-policy.html`; not hosted |
-| Data safety form | Draft worksheet in `store/data-safety-worksheet.md`; final answers depend on ad SDK/consent |
-| Content rating (IARC) | Not completed |
-| App-ads.txt | Template in `store/site/app-ads.txt`; needs real publisher ID and hosted developer site |
+| Play icon 512×512 PNG | `assets/icon-512.png` (PinGlass icon) |
+| Feature graphic 1024×500 | `assets/feature-graphic-1024x500.png` (PinGlass) |
+| 6 phone screenshots 1080×1920 | `assets/screenshots/01-home-1080x1920.png` .. `06-levels-1080x1920.png` |
+| Privacy policy URL | `https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/privacy-policy.html` (`store/site/privacy-policy.html`) |
+| Data safety form | Worksheet in `store/data-safety-worksheet.md`; confirm AdMob disclosures |
+| Content rating (IARC) | Complete in Play Console |
+| App-ads.txt | `store/site/app-ads.txt` — replace `pub-0000000000000000` with your real AdMob publisher ID |
 
 ---
 

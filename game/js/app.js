@@ -12,7 +12,9 @@
   const LEVELS = LEVEL_DATA.levels;
   const Ads = window.BoltJamAds;
   const TOTAL = LEVELS.length;
-  const STORAGE_KEY = 'boltjam.progress.v2';
+  const STORAGE_KEY = 'pinglass.progress.v1';
+  const LEGACY_STORAGE_KEY = 'boltjam.progress.v2';
+  const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.gurjeetgill.pinglass';
   const INTERSTITIAL_COOLDOWN_MS = 90000;
   const INTERSTITIAL_EVERY_WINS = 3;
   const WIN_COINS = 25;
@@ -38,6 +40,7 @@
     btnLevels: $('btnLevels'),
     btnHow: $('btnHow'),
     btnSettings: $('btnSettings'),
+    btnShareMenu: $('btnShareMenu'),
     btnMenuSound: $('btnMenuSound'),
     btnMenuVibration: $('btnMenuVibration'),
     btnLevelsBack: $('btnLevelsBack'),
@@ -194,10 +197,10 @@
 
   function loadProgress() {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
       return normalizeProgress(raw ? JSON.parse(raw) : null);
     } catch (error) {
-      console.warn('[BoltJam] Could not read saved progress.', error);
+      console.warn('[PinGlass] Could not read saved progress.', error);
       return defaultProgress();
     }
   }
@@ -1389,6 +1392,17 @@
     }
 
     actions.push({
+      label: 'Challenge a Friend',
+      className: 'btn-secondary',
+      keepOpen: true,
+      onClick: () => shareChallenge({
+        levelId: def.id,
+        levelName: def.name,
+        moves: s.moves
+      })
+    });
+
+    actions.push({
       label: 'Levels',
       className: 'btn-secondary',
       onClick: () => setScreen('levels')
@@ -1523,7 +1537,7 @@
 
     openModal({
       kicker: firstTime ? 'QUICK TOUR' : 'HOW TO PLAY',
-      title: firstTime ? 'How BoltJam works' : 'Solve the glass',
+      title: firstTime ? 'How PinGlass works' : 'Solve the glass',
       body,
       actions: [
         {
@@ -1665,6 +1679,75 @@
     });
   }
 
+  function buildChallengeMessage(details) {
+    const cleared = clearedCount();
+    if (details && details.levelId) {
+      const levelText = `Level ${details.levelId} (${details.levelName})`;
+      const movesText = details.moves ? ` in ${details.moves} moves` : '';
+      return {
+        title: 'PinGlass: Color Screw Puzzle',
+        text: `I just cleared ${levelText}${movesText} in PinGlass! Think you can keep the 5 holding holes clear? Try to beat me:`,
+        url: PLAY_STORE_URL
+      };
+    }
+    const progressText = cleared > 0
+      ? `I have cleared ${cleared} of ${TOTAL} levels in PinGlass!`
+      : 'Check out PinGlass: Color Screw Puzzle — 120 satisfying glass-plate screw puzzles with zero timers!';
+    return {
+      title: 'PinGlass: Color Screw Puzzle',
+      text: `${progressText} Can you beat my score?`,
+      url: PLAY_STORE_URL
+    };
+  }
+
+  async function copyTextFallback(value) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch (error) {
+        // Fall back to execCommand below.
+      }
+    }
+    try {
+      const area = document.createElement('textarea');
+      area.value = value;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const copied = document.execCommand('copy');
+      area.remove();
+      return copied;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  async function shareChallenge(details) {
+    const payload = buildChallengeMessage(details);
+    const fullText = `${payload.text} ${payload.url}`;
+    try {
+      if (window.PinGlassShare && typeof window.PinGlassShare.share === 'function') {
+        const modeUsed = await window.PinGlassShare.share(payload);
+        if (modeUsed) {
+          showToast('Challenge shared!');
+          return true;
+        }
+      } else if (navigator.share && typeof navigator.share === 'function') {
+        await navigator.share(payload);
+        showToast('Challenge shared!');
+        return true;
+      }
+    } catch (error) {
+      if (error && error.name === 'AbortError') return false;
+    }
+    const copied = await copyTextFallback(fullText);
+    showToast(copied ? 'Challenge copied! Send it to friends.' : 'Share link ready on Google Play.');
+    return copied;
+  }
+
   function claimDailyReward() {
     const daily = dailyState();
     if (!daily.available) {
@@ -1736,6 +1819,12 @@
       playSound('ui');
       openSettings();
     });
+    if (els.btnShareMenu) {
+      els.btnShareMenu.addEventListener('click', () => {
+        playSound('ui');
+        shareChallenge();
+      });
+    }
     els.btnMenuSound.addEventListener('click', () => {
       setSoundEnabled(!progress.sound);
     });
@@ -1834,7 +1923,7 @@
     setScreen('menu');
     fitStage();
     if (Ads.isDemo()) {
-      console.info('[BoltJam] Running with DEMO ad placeholders. No ad network is connected.');
+      console.info('[PinGlass] Running with DEMO ad placeholders. No ad network is connected.');
     }
   }
 

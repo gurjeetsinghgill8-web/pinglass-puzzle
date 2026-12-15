@@ -1,4 +1,4 @@
-package com.yourstudio.boltjam;
+package com.gurjeetgill.pinglass;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
