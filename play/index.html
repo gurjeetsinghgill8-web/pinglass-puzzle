@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d20" />
+  <meta name="description" content="PinGlass: a relaxing glass-plate screw puzzle. Unscrew coloured bolts, fill matching toolboxes, and keep the five holding holes from overflowing." />
+  <title>PinGlass: Color Screw Puzzle</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1533'/%3E%3Crect x='10' y='22' width='44' height='20' rx='10' fill='%2341d2cd' fill-opacity='.25' stroke='%2399fff9'/%3E%3Ccircle cx='23' cy='32' r='7' fill='%23ff5b6e'/%3E%3Ccircle cx='41' cy='32' r='7' fill='%23ffb02e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="viewport" aria-hidden="false">
+    <div id="stage" class="stage" aria-label="PinGlass game">
+
+      <!-- ============================== MENU ============================== -->
+      <section id="screen-menu" class="screen screen-menu active" aria-label="Main menu">
+        <div class="ambient ambient-a"></div>
+        <div class="ambient ambient-b"></div>
+        <div class="ambient ambient-c"></div>
+        <div class="dot-grid"></div>
+
+        <div class="menu-top">
+          <div class="coin-pill" aria-label="Coin balance">
+            <span class="coin-icon" aria-hidden="true">✦</span>
+            <strong id="menuCoins">0</strong>
+          </div>
+        </div>
+
+        <header class="menu-hero">
+          <div class="brand-mark" aria-hidden="true">
+            <div class="brand-glass glass-one"></div>
+            <div class="brand-glass glass-two"></div>
+            <span class="brand-bolt bolt-coral">✦</span>
+            <span class="brand-bolt bolt-amber">▲</span>
+            <span class="brand-bolt bolt-teal">●</span>
+            <span class="brand-bolt bolt-lime">■</span>
+          </div>
+          <h1 class="brand-title">PIN<span>GLASS</span></h1>
+          <p class="brand-subtitle">Glass plates. Tricky bolts. One more move.</p>
+        </header>
+
+        <div class="menu-stats" aria-label="Game features">
+          <div class="stat-pill"><strong id="menuLevelCount">120</strong><span>levels</span></div>
+          <div class="stat-dot"></div>
+          <div class="stat-pill"><strong>5</strong><span>holding holes</span></div>
+          <div class="stat-dot"></div>
+          <div class="stat-pill"><strong>100%</strong><span>offline</span></div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btnPlay" class="btn btn-play" type="button">
+            <span class="btn-play-icon" aria-hidden="true">▶</span>
+            <span class="btn-play-text">
+              <span class="btn-play-main">Play</span>
+              <span id="playSub" class="btn-play-sub">Level 1</span>
+            </span>
+          </button>
+          <button id="btnDaily" class="btn btn-secondary btn-daily" type="button">
+            <span class="daily-gift" aria-hidden="true">🎁</span>
+            <span class="btn-daily-text">
+              <span class="btn-daily-main">Daily reward</span>
+              <span id="dailySub" class="btn-daily-sub">Day 1 · +10 coins</span>
+            </span>
+          </button>
+          <button id="btnLevels" class="btn btn-secondary" type="button">Choose a level</button>
+          <button id="btnHow" class="btn btn-quiet" type="button">How to play</button>
+        </div>
+
+        <div class="menu-bottom">
+          <button id="btnSettings" class="btn btn-icon-label" type="button">
+            <span class="gear-icon" aria-hidden="true">⚙</span> Settings
+          </button>
+          <div class="menu-toggles">
+            <button id="btnShareMenu" class="btn btn-toggle" type="button">Share</button>
+            <button id="btnMenuSound" class="btn btn-toggle" type="button" aria-pressed="true">Sound: on</button>
+            <button id="btnMenuVibration" class="btn btn-toggle" type="button" aria-pressed="true">Vibration: on</button>
+          </div>
+        </div>
+
+        <div class="ad-banner" aria-label="Demo banner placeholder">
+          <span class="ad-badge">DEMO</span>
+          <span>AdMob banner slot — not a real ad</span>
+        </div>
+      </section>
+
+      <!-- ============================ LEVEL SELECT ============================ -->
+      <section id="screen-levels" class="screen screen-levels" aria-label="Level select">
+        <div class="ambient ambient-a"></div>
+        <div class="ambient ambient-c"></div>
+        <div class="topbar">
+          <button id="btnLevelsBack" class="btn btn-round btn-glass" type="button" aria-label="Back to menu">←</button>
+          <div class="topbar-copy">
+            <h2>Choose a level</h2>
+            <p id="levelProgressText">0 of 120 cleared</p>
+          </div>
+          <div class="topbar-spacer"></div>
+        </div>
+        <div id="levelGrid" class="level-grid" role="group" aria-label="Levels"></div>
+        <div class="ad-banner ad-banner-small" aria-label="Demo banner placeholder">
+          <span class="ad-badge">DEMO</span>
+          <span>AdMob banner slot — not a real ad</span>
+        </div>
+      </section>
+
+      <!-- ================================ GAME ================================ -->
+      <section id="screen-game" class="screen screen-game" aria-label="Gameplay">
+        <div class="game-bg-glow"></div>
+        <header class="hud">
+          <button id="btnPause" class="btn btn-round btn-glass" type="button" aria-label="Pause and settings">
+            <span class="pause-icon" aria-hidden="true"><span></span><span></span></span>
+          </button>
+          <div class="level-chip">
+            <span id="hudLevelLabel" class="level-chip-kicker">LEVEL 1</span>
+            <span id="hudLevelName" class="level-chip-name">First Twist</span>
+          </div>
+          <div class="hud-side">
+            <div class="coin-pill coin-pill-small" aria-label="Coin balance">
+              <span class="coin-icon" aria-hidden="true">✦</span>
+              <strong id="hudCoins">0</strong>
+            </div>
+            <button id="btnHelpGame" class="btn btn-round btn-glass btn-round-small" type="button" aria-label="How to play">?</button>
+          </div>
+        </header>
+
+        <div id="toolboxArea" class="toolbox-area" aria-label="Toolboxes">
+          <div id="toolboxes" class="toolboxes" aria-label="Open toolboxes"></div>
+          <div id="nextBoxes" class="next-boxes" aria-label="Upcoming toolboxes"></div>
+        </div>
+
+        <div id="board" class="board" aria-label="Puzzle board"></div>
+
+        <div class="dock-wrap">
+          <div class="dock-head">
+            <span class="dock-title">HOLDING HOLES</span>
+            <span id="dockCount" class="dock-count">0/5</span>
+          </div>
+          <div id="dock" class="dock" aria-label="Holding holes"></div>
+        </div>
+
+        <div class="game-controls">
+          <button id="btnUndo" class="btn btn-control" type="button">
+            <span class="control-icon" aria-hidden="true">↶</span>
+            <span>Undo</span>
+            <span id="undoBadge" class="booster-count">1</span>
+          </button>
+          <button id="btnExtraHole" class="btn btn-control btn-reward" type="button">
+            <span class="control-icon" aria-hidden="true">+</span>
+            <span>Extra Hole</span>
+            <span class="mini-ad-tag">AD</span>
+          </button>
+          <button id="btnShuffle" class="btn btn-control btn-reward" type="button">
+            <span class="control-icon" aria-hidden="true">⇄</span>
+            <span>Shuffle</span>
+            <span id="shuffleBadge" class="booster-count">1</span>
+            <span class="mini-ad-tag">AD</span>
+          </button>
+        </div>
+
+        <div id="tutorialHand" class="tutorial-hand" aria-hidden="true">👆</div>
+
+        <div class="ad-banner ad-banner-game" aria-label="Demo banner placeholder">
+          <span class="ad-badge">DEMO</span>
+          <span>AdMob banner slot — not a real ad</span>
+        </div>
+      </section>
+
+      <!-- ============================== OVERLAYS ============================== -->
+      <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+        <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+      </div>
+      <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="screenFlash" class="screen-flash" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="color:#fff;padding:24px;font-family:sans-serif">PinGlass needs JavaScript enabled to run.</p>
+  </noscript>
+
+  <script src="js/logic.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/native-admob.bundle.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
