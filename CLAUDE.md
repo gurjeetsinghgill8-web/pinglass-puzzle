@@ -1,104 +1,112 @@
 # CLAUDE.md — how to continue the BoltJam project
 
-Read this file, then **`MEMORY.md`**, **`PRODUCT_UPGRADE.md`**, and the relevant doc in `docs/` before changing anything.
+Read this file, then **`MEMORY.md`**, **`PRODUCT_UPGRADE.md`**, and `docs/PRD.md` before changing anything.
 
 ## Working folder
 
-`C:\PlayStore_Game_1` (Windows). The web app root is `game/`; the native project is `android/`.
+`C:\PlayStore_Game_1` (Windows). The web app root is `game/`; the Capacitor project is `android/`; the AdMob bridge source is `src/native-admob.js`.
 
 ## What this project is
 
-A first Android puzzle game for a beginner owner with an active Google Play Console account. The old Nutsprout project was retired on 15 Dec 2026. The new direction is **BoltJam: Color Screw Puzzle** (working title), following the new PRD in `docs/PRD.md`.
+A first Android screw/colour puzzle game for a beginner owner with an active Google Play Console personal account. The old Nutsprout project was retired on 15 Dec 2026. The current direction is **BoltJam: Color Screw Puzzle** (working title), following the new PRD in `docs/PRD.md`.
 
-Current state: salvaged browser prototype (old rules: colour boxes, stars, 24 levels, demo ads) + fresh Capacitor 9 Android wrapper and CI. The new PRD mechanics are not implemented yet.
+Current state: new gameplay implemented in the browser (120 levels, two open toolboxes, queue, 5-hole dock, revive, extra hole, undo/shuffle, coins/daily), local Android debug + release builds verified with a test-only keystore, AdMob test bridge compiled. It is not yet device-tested or published.
 
 `MEMORY.md` is the source of truth for status, decisions, pending owner inputs and next steps.
 
 ## How to run and verify
 
 ```powershell
-npm run serve      # http://127.0.0.1:4173/game/ (root redirects)
-npm run check      # logic tests + solver validation of every shipped level
+npm run serve          # http://127.0.0.1:4173/game/
+npm run check          # 11 logic tests + solver validation of all 120 levels
+npm run qa:browser     # Chrome E2E flows; run `npm run serve` in another terminal first
 npm test
 npm run validate
 npm run levels:generate
-npm run assets:android   # regenerate Android icons/splash from assets/ sources
+npm run build:admob    # src/native-admob.js -> game/js/native-admob.bundle.js
+npm run android:sync   # builds ad bridge + cap sync android
 ```
 
-- `npm run check` must pass before claiming gameplay/level changes work.
-- Changes to levels go in `tools/generate-levels.mjs`; regenerate `game/js/levels.js`; never hand-edit generated levels.
-- After changing web assets, run `npx cap sync android`.
-- No local Android build is possible on this PC at present (no Java/Android SDK). Verify Android changes in GitHub Actions or Android Studio and say clearly when something is unverified.
-- Before claiming a build works, actually run it. Do not call an AAB/APK "working" from a `cap sync` alone.
+Local Android toolchain (outside the repo): load `C:\AndroidDev\env.ps1`, which sets JDK 21 / Android SDK. Then from `android/`: `.\gradlew.bat assembleDebug` and `.\gradlew.bat bundleRelease`.
+
+Chrome browser QA was run from temporary scripts in the ignored `qa-output/` folder. The important verified flows are listed in `MEMORY.md` and `docs/PRD.md`. If you change the UI, re-run a real browser flow; do not rely only on logic tests.
+
+- After changing web assets, run `npm run android:sync`.
+- After changing the native ad bridge, run `npm run build:admob` and sync.
+- Never hand-edit `game/js/levels.js`; edit `tools/generate-levels.mjs` and regenerate.
+- Run `npm run check` before claiming a rule/level change works.
+- Real-device tests and GitHub Actions have not been done; say so clearly.
 
 ## Architecture
 
-- `game/js/logic.js` — DOM-free rules, exposure checks, box allocation, DFS solver. Shared by game, tests and generator. Global `BoltJamLogic`.
-- `game/js/levels.js` — generated levels (UMD). Global `BoltJamLevels`. Do not hand-edit.
-- `game/js/app.js` — browser UI/controller, progress persistence, modals, sound, level flow. Global `BoltJamAds`.
-- `game/js/ads.js` — demo/native ad bridge. Demo is the only active mode.
-- `game/css/style.css` — fixed 720×1280 stage, scaled by JS.
+- `game/js/logic.js` — DOM-free rules, toolbox queue, dock, exposure, solver and level validation. Global `BoltJamLogic`.
+- `game/js/levels.js` — generated version-2 levels (120); global `BoltJamLevels`.
+- `game/js/app.js` — UI, screens, modals, progress, coins, daily reward, boosters, demo/native ad use.
+- `game/js/ads.js` — demo/native ad bridge; demo is active on web, native handlers come from the bundled bridge.
+- `game/js/native-admob.bundle.js` — built by esbuild from `src/native-admob.js`. Native builds get test ads; web builds ignore it.
+- `game/css/style.css` — fixed 720×1280 stage plus the new toolbox/dock/booster UI.
 - `game/index.html` — screens and modal root.
-- `tools/` — server, tests, level validator/generator, asset source HTML.
-- `android/` — Capacitor 9 project. App name BoltJam; placeholder applicationId `com.yourstudio.boltjam`.
-- `.github/workflows/android-build.yml` — CI for debug APK and signed release AAB.
-
-Keep the vanilla-JS approach unless the owner asks for a framework. Do not add a framework/build tool without a clear need.
+- `tools/` — server, tests, generator, validator, asset source HTML.
+- `android/` — Capacitor 9 project. App name BoltJam; placeholder `applicationId` `com.yourstudio.boltjam`.
+- `.github/workflows/android-build.yml` — CI for debug APK and signed release AAB; includes the ad-bridge build step.
+- `assets/` — BoltJam brand assets and six new 1080×1920 store screenshots; store listing draft is in `store/listing.md`.
 
 ## Rules that must not break
 
-- Every level must remain solvable without ads from its starting resources; the solver must find a solution.
-- A bolt is only tappable when no active higher plate covers it.
-- A plate drops when its last bolt is removed.
-- Boxes/toolboxes fill with three matching bolts, then clear and free their slot.
-- The current prototype uses stars = 3/2/1 based on helpers; the new PRD replaces stars with coins/revive/etc. Do not mix old and new economy without updating the PRD and tests.
-- Progress is local-only (`boltjam.progress.v1`); no accounts or network requirement for gameplay.
+- Exposed-only tapping: a bolt is tappable only when no active higher plate covers it; a plate falls when its last bolt is removed.
+- Toolbox queue: 2 open boxes at a time; each needs 3 matching bolts; completed boxes leave and the next queue box opens.
+- A bolt goes to a matching open box if possible, otherwise to the dock.
+- Docked bolts of an open box's colour automatically move into it; this can chain through multiple boxes.
+- Dock full = fail; board clear = win (win wins ties if the last move fills the dock). Default dock capacity 5; rewarded Extra Hole raises it to 6 once per level. Revive clears 3 docked bolts once per level and clears undo history.
+- Undo and Shuffle each start at 1 token per level; ad refills are granted and used immediately. Shuffle re-colours remaining board bolts with the same colour multiset and is only accepted if the solver finds a solution.
+- Coins: +25 per win; daily streak 10/15/20/25/30/40/50; 2× coins via one rewarded ad per win.
+- Progress is local-only (`boltjam.progress.v2`); no accounts or network requirement for gameplay.
+- All levels must remain solvable without ads from the starting state. The solver is the proof; generator accepts only found solutions.
 - Target audience 13+; do not add Families-only features without discussing.
 - All visuals/sounds/names must be original.
 
-## New PRD target (the direction, not yet implemented)
+## Level data/generator
 
-- Toolboxes (3 matching bolts complete) + five holding holes (dock) as the tension mechanism.
-- Levels 1–3: two colours, one layer; 4–10: 3–4 colours, two layers; 11+: procedural, up to 6 colours, 100+ levels.
-- +25 coins per level; daily reward; Undo / Extra Slot / Shuffle; revive clears 3 dock bolts; extra hole unlocks a 6th hole; 2× level coins; Remove Ads IAP placeholder later.
-- Rewarded: extra hole, revive, booster refill, 2× coins; interstitial every 3 completed levels; bottom banner with 60 px safe zone.
-
-The exact toolbox + five-hole rule still needs owner confirmation; see `PRODUCT_UPGRADE.md` section 7.
+- Current generator: `tools/generate-levels.mjs`. It targets 120 levels (`LEVEL_COUNT` env can limit a test run).
+- Level curve: 1–3 two colours/flat no hidden; 4–10 3–4 colours; 11+ up to 6 colours; 6 colours start at 71.
+- Every colour's bolt count must be a multiple of 3 and its box count in `boxQueue` must equal count/3. `validateLevelData` checks this.
+- The generator's random-play difficulty filter was relaxed for level 71+, so random-play win rates are near zero in the late set; this is a known human-playtest tuning item, not a solver failure.
 
 ## Ads and publishing guardrails
 
-- Current ads are **demo placeholders**. Never describe them as real monetization or real AdMob.
-- Do not add live ad unit IDs or remove demo labels without explicit owner instruction.
-- Real AdMob integration starts with test ads and UMP consent. The plugin is not installed yet; add `@capacitor-community/admob` 9.0.1 in Module 4.
-- Grant rewarded credit only when the plugin confirms the reward was earned, not on dismiss/cancel.
+- Current ads are Google **test** units in the native bridge and labelled DEMO placeholders on the web.
+- Do not add live ad unit IDs, production App ID or remove demo labels from the web build without explicit owner instruction. The native test bridge uses test IDs only.
+- Rewarded credit only on the plugin-confirmed earned result; never on dismiss/cancel. The native bridge uses plugin 9's `showRewardVideoAd()` promise for this reason.
+- Native bridge includes UMP consent flow, privacy-options form handling and a test banner size listener. Real-device verification is still pending.
+- The browser must keep working offline and never crash if Ads/AdMob fail.
 - Do not sign in to Play Console/AdMob/Google accounts for the owner. Never request passwords, private keys or keystore files in chat.
-- Do not click live ads or ask testers to do so. No fake installs, reviews or traffic.
-- The applicationId is a placeholder. Confirm final name/package ID before any upload; package ID cannot change after first upload.
-- Never commit the signing keystore or passwords. GitHub release secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+- The release AAB on disk is signed with `C:\AndroidDev\boltjam-test-release.jks` (test-only) and the package ID is a placeholder. Do not upload it.
+- Never commit signing keys or passwords. GitHub release secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
 - Re-check official policy pages before submission; dated facts in `MEMORY.md` were checked 15 Dec 2026.
 
 ## Toolchain (checked 15 Dec 2026)
 
 - Node 24+; this PC has 24.14.0.
-- Capacitor 9.2.0; JDK 21; AGP 9.4.1; Gradle 9.8.2.
+- Capacitor 9.2.0; AdMob plugin 9.0.1; JDK 21; AGP 9.4.1; Gradle 9.8.2.
 - Android compile/target SDK 37; minSdk 26.
-- Android Studio 2026.1.4+ for local work.
-- AdMob community plugin 9.0.1 matches Capacitor 9.
+- Android Studio 2026.1.4+ for local GUI work.
+- Local portable JDK/SDK exists in `C:\AndroidDev`; load `C:\AndroidDev\env.ps1`.
+- Verified local Gradle tasks: `assembleDebug`, `bundleRelease` (test keystore) succeeded on 15 Dec 2026. GitHub Actions not run.
 
 ## Next work (default order)
 
-1. Owner playtests; confirm final name/package ID and five-hole rule.
-2. Push to GitHub, verify CI debug build, add signing secrets, verify release AAB.
-3. Module 1: implement new PRD core rules/UI/solver/tests (browser mobile view first).
-4. Module 2: procedural 100+ level generator with solver checks.
-5. Module 3: coins/daily/boosters/revive/sound/haptics.
-6. Module 4: AdMob test ads + UMP consent + privacy options; real device tests.
-7. Module 5: share feature + Remove Ads placeholder.
-8. Module 6: final store assets/listing, privacy hosting, data safety, closed testing, production.
+1. Owner/real device: install and play the debug APK; confirm touch feel, readability, level curve, fail/revive, extra hole, undo/shuffle, daily reward, banner safe area.
+2. Real-device test of UMP consent, Google test banner/rewarded/interstitial and privacy-options form.
+3. Decide final name/package ID; update Android namespace/application ID, versionCode/versionName deliberately.
+4. Owner creates production keystore and GitHub repo/secrets; run CI debug then release.
+5. Add Share Score / Challenge a Friend if desired.
+6. Review/finalise the generated 1080×1920 store screenshots and listing draft; host privacy policy and app-ads.txt.
+7. Complete Play Console content, closed test (12 testers × 14 days if required), production access, staged rollout.
+8. Add more levels/tune difficulty (late 6-colour set) based on human playtest.
 
 ## Updating memory
 
-After a meaningful change, update the status/decisions/limits in `MEMORY.md` and any affected doc (PRD, upgrade plan, build doc). Tell the owner what is verified vs still draft.
+After a meaningful change, update `MEMORY.md` and affected docs (PRD, upgrade plan, build doc). Tell the owner what is verified vs still draft/unverified.
 
 ## Communication style
 

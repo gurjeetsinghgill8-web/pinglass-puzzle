@@ -12,14 +12,19 @@
  * A future native-ads.js can call BoltJamAds.setNativeHandlers({...}),
  * then call BoltJamAds.setMode('native').  The game code does not need to
  * change.  Never grant a reward from an ad-dismissed event; only from the
- * plugin's rewarded/earned result.  See docs/04_MONETIZATION.md.
+ * plugin's rewarded/earned result.  See docs/PRD.md and MEMORY.md.
  */
 (function (root) {
   'use strict';
 
   let mode = 'demo';
   let demoHandlers = { showRewarded: null, showInterstitial: null };
-  let nativeHandlers = { showRewarded: null, showInterstitial: null, initialize: null };
+  let nativeHandlers = {
+    showRewarded: null,
+    showInterstitial: null,
+    initialize: null,
+    showPrivacyOptions: null
+  };
 
   const BoltJamAds = {
     get mode() {
@@ -72,6 +77,17 @@
       }
       if (typeof demoHandlers.showInterstitial !== 'function') return false;
       return demoHandlers.showInterstitial(reason);
+    },
+
+    /**
+     * Opens the native UMP privacy options form when one is available.
+     * Returns true only when a native handler accepted the request.
+     */
+    async showPrivacyOptions() {
+      if (mode !== 'native' || typeof nativeHandlers.showPrivacyOptions !== 'function') {
+        return false;
+      }
+      return nativeHandlers.showPrivacyOptions();
     }
   };
 

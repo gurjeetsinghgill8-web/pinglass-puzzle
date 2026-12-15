@@ -5,6 +5,17 @@
  *   - used by the browser game
  *   - tested in Node.js
  *   - used by the level generator/validator
+ *
+ * Rules (new PRD):
+ *   - Each level defines an ordered queue of 3-bolt colour toolboxes.
+ *   - At most two toolboxes are open at once.
+ *   - An exposed bolt goes into a matching open toolbox, otherwise into the
+ *     spare dock (5 holes, optionally 6).
+ *   - When a toolbox gets its third matching bolt it is complete and the next
+ *     toolbox in the queue opens.
+ *   - Bolts waiting in the dock automatically move into a matching toolbox as
+ *     soon as it is open.
+ *   - The level is lost when the dock is full, and won when the board is clear.
  */
 (function (root, factory) {
   'use strict';
@@ -18,8 +29,9 @@
   'use strict';
 
   const BOX_CAPACITY = 3;
-  const MAX_BOX_SLOTS = 6;
-  const DEFAULT_BOX_SLOTS = 4;
+  const OPEN_BOXES = 2;
+  const DOCK_CAPACITY = 5;
+  const MAX_DOCK_CAPACITY = 6;
 
   // A distinct glyph per colour means colour is never the only clue.
   const COLORS = [
@@ -76,6 +88,7 @@
    * - world-space screw positions
    * - a list of higher plates that cover each screw
    * - helpers for checking whether a plate is still present
+   * - the toolbox queue, open-box count and dock capacity
    *
    * Plates are ordered bottom-to-top: the last plate is on top.
    */
@@ -129,8 +142,24 @@
       }
     }
 
+    const boxQueue = Array.isArray(level.boxQueue) ? level.boxQueue.slice() : [];
+    const totalBoxes = Math.max(1, boxQueue.length);
+    const openBoxes = clamp(
+      level.openBoxes == null ? OPEN_BOXES : level.openBoxes,
+      1,
+      Math.min(OPEN_BOXES, totalBoxes)
+    );
+    const dockCapacity = clamp(
+      level.dockCapacity == null ? DOCK_CAPACITY : level.dockCapacity,
+      1,
+      MAX_DOCK_CAPACITY
+    );
+
     return {
       ...level,
+      boxQueue,
+      openBoxes,
+      dockCapacity,
       plates,
       screws,
       plateScrewIndices,
@@ -149,7 +178,6 @@
 
   /**
    * Point-in-rounded-rectangle test, with the point given in world space.
-   * The radius is clamped so it is always valid for the plate's dimensions.
    */
   function pointInPlate(plate, wx, wy) {
     const p = inversePointInPlate(plate, wx, wy);
@@ -164,10 +192,6 @@
 
   function freshRemoved(ctx) {
     return new Uint8Array(ctx.screws.length);
-  }
-
-  function freshBoxes(boxSlots) {
-    return new Array(boxSlots).fill(null);
   }
 
   function plateIsCleared(ctx, plateIndex, removed) {
@@ -195,85 +219,175 @@
     return out;
   }
 
-  /**
-   * Find the box a colour should go into. Returns the first matching box with
-   * room, otherwise the first empty box, otherwise -1.
-   *
-   * An active box always has a colour and 1 or 2 bolts; a box disappears the
-   * instant its third matching bolt is placed.
-   */
-  function findBoxSlot(boxes, colorId) {
-    let firstEmpty = -1;
-    for (let i = 0; i < boxes.length; i += 1) {
-      const box = boxes[i];
-      if (!box) {
-        if (firstEmpty === -1) firstEmpty = i;
-      } else if (box.color === colorId && box.count < BOX_CAPACITY) {
-        return i;
-      }
-    }
-    return firstEmpty;
+  function allScrewsRemoved(removed) {
+    for (let i = 0; i < removed.length; i += 1) if (!removed[i]) return false;
+    return true;
   }
 
-  function hasAnyLegalMove(ctx, removed, boxes) {
-    for (let i = 0; i < ctx.screws.length; i += 1) {
-      if (!isExposed(ctx, i, removed)) continue;
-      if (findBoxSlot(boxes, ctx.screws[i].color) !== -1) return true;
-    }
-    return false;
+  // ---------------------------------------------------------------------
+  // Game state: removed bolts + toolbox counts + dock
+  // ---------------------------------------------------------------------
+
+  function freshState(ctx, options) {
+    const capacity = options && options.capacity != null
+      ? options.capacity
+      : ctx.dockCapacity;
+    const state = {
+      removed: freshRemoved(ctx),
+      boxCounts: new Uint8Array(ctx.boxQueue.length),
+      dock: [],
+      capacity: clamp(capacity, 1, MAX_DOCK_CAPACITY)
+    };
+    resolveState(ctx, state);
+    return state;
   }
 
-  /**
-   * Pure one-step result for an exposed screw.
-   * Returns null when the move is not possible (hidden screw or all boxes
-   * busy with other colours).
-   */
-  function nextStateForMove(ctx, removed, boxes, screwIndex) {
-    if (!isExposed(ctx, screwIndex, removed)) return null;
-    const color = ctx.screws[screwIndex].color;
-    const boxIndex = findBoxSlot(boxes, color);
-    if (boxIndex === -1) return null;
-
-    const nextRemoved = Uint8Array.from(removed);
-    nextRemoved[screwIndex] = 1;
-    const nextBoxes = boxes.map((box) => (box ? { ...box } : null));
-    const current = nextBoxes[boxIndex];
-    let boxCompleted = false;
-
-    if (current) {
-      if (current.count === BOX_CAPACITY - 1) {
-        nextBoxes[boxIndex] = null;
-        boxCompleted = true;
-      } else {
-        nextBoxes[boxIndex] = { color: current.color, count: current.count + 1 };
-      }
-    } else {
-      nextBoxes[boxIndex] = { color, count: 1 };
-    }
-
-    const droppedPlates = [];
-    const plateIndex = ctx.screws[screwIndex].plate;
-    if (plateIsCleared(ctx, plateIndex, nextRemoved)) droppedPlates.push(plateIndex);
-
+  function cloneState(state) {
     return {
-      removed: nextRemoved,
-      boxes: nextBoxes,
-      boxIndex,
-      boxCompleted,
-      droppedPlates
+      removed: Uint8Array.from(state.removed),
+      boxCounts: Uint8Array.from(state.boxCounts),
+      dock: state.dock.slice(),
+      capacity: state.capacity
     };
   }
 
-  function makeBoxesKey(boxes) {
-    return boxes
-      .map((box) => (box ? `${box.color}:${box.count}` : '-'))
-      .join('|');
+  /**
+   * The two (or fewer) unfinished boxes at the front of the queue are open.
+   * Completed boxes stay in the counts array with value 3 so the queue order
+   * can never be skipped by a box completed out of order.
+   */
+  function activeBoxIndices(ctx, state) {
+    const out = [];
+    for (let i = 0; i < state.boxCounts.length && out.length < ctx.openBoxes; i += 1) {
+      if (state.boxCounts[i] < BOX_CAPACITY) out.push(i);
+    }
+    return out;
+  }
+
+  function activeBoxes(ctx, state) {
+    return activeBoxIndices(ctx, state).map((index) => ({
+      index,
+      color: ctx.boxQueue[index],
+      count: state.boxCounts[index]
+    }));
+  }
+
+  function nextBoxIndices(ctx, state, limit) {
+    const active = activeBoxIndices(ctx, state);
+    const activeSet = new Set(active);
+    const out = [];
+    const max = limit == null ? 3 : limit;
+    for (let i = 0; i < state.boxCounts.length && out.length < max; i += 1) {
+      if (state.boxCounts[i] < BOX_CAPACITY && !activeSet.has(i)) out.push(i);
+    }
+    return out;
+  }
+
+  /**
+   * Move any docked bolts that match an open toolbox into it. This may finish
+   * a box, which opens the next one, which can pull more docked bolts.
+   * Mutates the state in place and returns it.
+   */
+  function resolveState(ctx, state) {
+    let guard = 0;
+    while (guard < 1000) {
+      guard += 1;
+      let moved = false;
+      const active = activeBoxIndices(ctx, state);
+      for (const boxIndex of active) {
+        const color = ctx.boxQueue[boxIndex];
+        while (state.boxCounts[boxIndex] < BOX_CAPACITY) {
+          const dockIndex = state.dock.indexOf(color);
+          if (dockIndex === -1) break;
+          state.dock.splice(dockIndex, 1);
+          state.boxCounts[boxIndex] += 1;
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+    return state;
+  }
+
+  function statusFor(ctx, state) {
+    if (allScrewsRemoved(state.removed)) return 'won';
+    if (state.dock.length >= state.capacity) return 'failed';
+    return 'playing';
+  }
+
+  /**
+   * Pure one-step result for an exposed bolt.
+   * Returns null when the move is not possible.
+   */
+  function applyMove(ctx, state, screwIndex) {
+    if (statusFor(ctx, state) !== 'playing') return null;
+    if (!isExposed(ctx, screwIndex, state.removed)) return null;
+
+    const color = ctx.screws[screwIndex].color;
+    const beforeActive = activeBoxIndices(ctx, state);
+    let boxIndex = -1;
+    for (const bi of beforeActive) {
+      if (ctx.boxQueue[bi] === color) {
+        boxIndex = bi;
+        break;
+      }
+    }
+    if (boxIndex === -1 && state.dock.length >= state.capacity) return null;
+
+    const beforeCounts = Uint8Array.from(state.boxCounts);
+    const next = cloneState(state);
+    next.removed[screwIndex] = 1;
+
+    let destination;
+    if (boxIndex !== -1) {
+      next.boxCounts[boxIndex] += 1;
+      destination = 'box';
+    } else {
+      next.dock.push(color);
+      destination = 'dock';
+    }
+
+    resolveState(ctx, next);
+
+    const droppedPlates = [];
+    const plateIndex = ctx.screws[screwIndex].plate;
+    if (plateIsCleared(ctx, plateIndex, next.removed)) droppedPlates.push(plateIndex);
+
+    const completedBoxes = [];
+    for (let i = 0; i < next.boxCounts.length; i += 1) {
+      if (beforeCounts[i] < BOX_CAPACITY && next.boxCounts[i] >= BOX_CAPACITY) {
+        completedBoxes.push(i);
+      }
+    }
+
+    return {
+      state: next,
+      destination,
+      color,
+      boxIndex,
+      completedBoxes,
+      droppedPlates,
+      status: statusFor(ctx, next)
+    };
   }
 
   function makeRemovedKey(removed) {
     let key = '';
     for (let i = 0; i < removed.length; i += 1) key += removed[i] ? '1' : '0';
     return key;
+  }
+
+  function makeStateKey(ctx, state) {
+    const dockKey = state.dock.slice().sort().join(',');
+    return (
+      makeRemovedKey(state.removed) +
+      '#' +
+      Array.from(state.boxCounts).join('') +
+      '#' +
+      dockKey +
+      '#' +
+      state.capacity
+    );
   }
 
   /**
@@ -283,25 +397,25 @@
    * have hit the node/time limit; generation only accepts levels with a found
    * solution, so every shipped level has a checked path.
    */
-  function solve(ctx, initialRemoved, initialBoxes, options) {
+  function solve(ctx, initialState, options) {
     const opts = options || {};
-    const boxSlots = initialBoxes.length;
-    const nodeLimit = opts.nodeLimit || 250000;
+    const nodeLimit = opts.nodeLimit || 300000;
     const timeLimitMs = opts.timeLimitMs || 0;
     const deadline = timeLimitMs > 0 ? Date.now() + timeLimitMs : 0;
 
-    const removed = Uint8Array.from(initialRemoved);
-    const boxes = initialBoxes.map((box) => (box ? { ...box } : null));
-    const memo = new Set();
-    const solution = [];
     let remaining = 0;
-    for (let i = 0; i < removed.length; i += 1) if (!removed[i]) remaining += 1;
+    for (let i = 0; i < initialState.removed.length; i += 1) {
+      if (!initialState.removed[i]) remaining += 1;
+    }
 
     let nodes = 0;
     let hitLimit = false;
+    const memo = new Set();
+    const solution = [];
 
-    function dfs(left) {
+    function dfs(state, left) {
       if (left === 0) return true;
+      if (state.dock.length >= state.capacity) return false;
       if (nodes >= nodeLimit) {
         hitLimit = true;
         return false;
@@ -312,53 +426,56 @@
       }
       nodes += 1;
 
-      const stateKey = makeRemovedKey(removed) + '#' + makeBoxesKey(boxes);
+      const stateKey = makeStateKey(ctx, state);
       if (memo.has(stateKey)) return false;
 
+      const active = activeBoxIndices(ctx, state);
       const candidates = [];
       for (let i = 0; i < ctx.screws.length; i += 1) {
-        if (removed[i]) continue;
-        if (!isExposed(ctx, i, removed)) continue;
-        const slot = findBoxSlot(boxes, ctx.screws[i].color);
-        if (slot === -1) continue;
-        const box = boxes[slot];
-        candidates.push({
-          index: i,
-          slot,
-          completes: !!box && box.count === BOX_CAPACITY - 1,
-          inBox: !!box
-        });
+        if (state.removed[i]) continue;
+        if (!isExposed(ctx, i, state.removed)) continue;
+        const color = ctx.screws[i].color;
+        let boxIndex = -1;
+        for (const bi of active) {
+          if (ctx.boxQueue[bi] === color) {
+            boxIndex = bi;
+            break;
+          }
+        }
+        if (boxIndex === -1 && state.dock.length >= state.capacity) continue;
+
+        const completes = boxIndex !== -1 && state.boxCounts[boxIndex] === BOX_CAPACITY - 1;
+        const plateIndex = ctx.screws[i].plate;
+        let clearsPlate = true;
+        for (const screwIndex of ctx.plateScrewIndices[plateIndex]) {
+          if (screwIndex !== i && !state.removed[screwIndex]) {
+            clearsPlate = false;
+            break;
+          }
+        }
+        candidates.push({ index: i, boxIndex, completes, clearsPlate });
       }
 
-      // Prefer moves that finish a box, then moves that continue an existing
-      // box. This does not change whether a solution exists; it just makes the
-      // search much faster on hand-sized levels.
+      // Best-first ordering does not change solvability; it just makes the
+      // search faster: open-box matches first, then box completions, then
+      // plate-clearing bolts.
       candidates.sort((a, b) => {
+        const aDirect = a.boxIndex !== -1 ? 0 : 1;
+        const bDirect = b.boxIndex !== -1 ? 0 : 1;
+        if (aDirect !== bDirect) return aDirect - bDirect;
         if (a.completes !== b.completes) return a.completes ? -1 : 1;
-        if (a.inBox !== b.inBox) return a.inBox ? -1 : 1;
+        if (a.clearsPlate !== b.clearsPlate) return a.clearsPlate ? -1 : 1;
         return a.index - b.index;
       });
 
       for (const candidate of candidates) {
-        const { index, slot } = candidate;
-        const previousBox = boxes[slot] ? { ...boxes[slot] } : null;
-        const color = ctx.screws[index].color;
+        const next = applyMove(ctx, state, candidate.index);
+        if (!next) continue;
+        if (next.status === 'failed') continue;
 
-        removed[index] = 1;
-        if (previousBox) {
-          if (previousBox.count === BOX_CAPACITY - 1) boxes[slot] = null;
-          else boxes[slot] = { color: previousBox.color, count: previousBox.count + 1 };
-        } else {
-          boxes[slot] = { color, count: 1 };
-        }
-
-        solution.push(index);
-        if (dfs(left - 1)) return true;
+        solution.push(candidate.index);
+        if (dfs(next.state, left - 1)) return true;
         solution.pop();
-
-        removed[index] = 0;
-        boxes[slot] = previousBox;
-
         if (hitLimit) return false;
       }
 
@@ -366,24 +483,77 @@
       return false;
     }
 
-    const found = dfs(remaining);
+    const initialStatus = statusFor(ctx, initialState);
+    if (initialStatus === 'won') {
+      return { found: true, solution: [], nodes: 0, hitLimit: false, remaining, capacity: initialState.capacity };
+    }
+    if (initialStatus === 'failed') {
+      return { found: false, solution: null, nodes: 0, hitLimit: false, remaining, capacity: initialState.capacity };
+    }
+
+    const found = dfs(cloneState(initialState), remaining);
     return {
       found,
       solution: found ? solution.slice() : null,
       nodes,
       hitLimit,
       remaining,
-      boxSlots
+      capacity: initialState.capacity
     };
   }
 
-  function starsForHelpers(helpersUsed) {
-    return Math.max(1, 3 - Math.min(2, helpersUsed));
-  }
-
-  function allScrewsRemoved(removed) {
-    for (let i = 0; i < removed.length; i += 1) if (!removed[i]) return false;
-    return true;
+  /**
+   * Verify that the level's toolbox queue exactly matches its bolt colours.
+   * Returns { ok, errors, counts, queueCounts, boxes }.
+   */
+  function validateLevelData(level) {
+    const errors = [];
+    const counts = {};
+    const queueCounts = {};
+    const colors = Array.isArray(level.colors) ? level.colors : [];
+    if (!Array.isArray(level.boxQueue) || level.boxQueue.length === 0) {
+      errors.push('boxQueue must be a non-empty array');
+      return { ok: false, errors, counts, queueCounts, boxes: 0 };
+    }
+    for (const color of level.boxQueue) {
+      if (!COLOR_BY_ID[color]) errors.push(`unknown boxQueue color: ${color}`);
+      queueCounts[color] = (queueCounts[color] || 0) + 1;
+    }
+    let total = 0;
+    for (const plate of level.plates || []) {
+      for (const screw of plate.screws || []) {
+        if (!COLOR_BY_ID[screw.color]) errors.push(`unknown bolt color: ${screw.color}`);
+        counts[screw.color] = (counts[screw.color] || 0) + 1;
+        total += 1;
+      }
+    }
+    if (total % BOX_CAPACITY !== 0) errors.push(`bolt total ${total} is not divisible by ${BOX_CAPACITY}`);
+    for (const [color, count] of Object.entries(counts)) {
+      if (count % BOX_CAPACITY !== 0) errors.push(`${color} has ${count} bolts (must be a multiple of 3)`);
+      const expectedBoxes = count / BOX_CAPACITY;
+      if ((queueCounts[color] || 0) !== expectedBoxes) {
+        errors.push(`${color} needs ${expectedBoxes} boxes but queue has ${queueCounts[color] || 0}`);
+      }
+    }
+    for (const [color, boxes] of Object.entries(queueCounts)) {
+      if (!counts[color]) errors.push(`queue has ${boxes} box(es) of unused color ${color}`);
+    }
+    for (const color of colors) {
+      if (!counts[color]) errors.push(`colors lists unused color ${color}`);
+    }
+    if (level.openBoxes != null && (level.openBoxes < 1 || level.openBoxes > OPEN_BOXES)) {
+      errors.push(`openBoxes must be 1..${OPEN_BOXES}`);
+    }
+    if (level.dockCapacity != null && (level.dockCapacity < 1 || level.dockCapacity > MAX_DOCK_CAPACITY)) {
+      errors.push(`dockCapacity must be 1..${MAX_DOCK_CAPACITY}`);
+    }
+    return {
+      ok: errors.length === 0,
+      errors,
+      counts,
+      queueCounts,
+      boxes: level.boxQueue.length
+    };
   }
 
   function plateBounds(plate) {
@@ -403,8 +573,9 @@
 
   return {
     BOX_CAPACITY,
-    MAX_BOX_SLOTS,
-    DEFAULT_BOX_SLOTS,
+    OPEN_BOXES,
+    DOCK_CAPACITY,
+    MAX_DOCK_CAPACITY,
     COLORS,
     COLOR_BY_ID,
     PLATE_TINTS,
@@ -414,18 +585,22 @@
     weightedPick,
     buildLevel,
     freshRemoved,
-    freshBoxes,
     plateIsCleared,
     isExposed,
     exposedScrews,
-    findBoxSlot,
-    hasAnyLegalMove,
-    nextStateForMove,
-    solve,
-    starsForHelpers,
     allScrewsRemoved,
+    freshState,
+    cloneState,
+    activeBoxIndices,
+    activeBoxes,
+    nextBoxIndices,
+    resolveState,
+    statusFor,
+    applyMove,
+    solve,
+    validateLevelData,
     plateBounds,
     makeRemovedKey,
-    makeBoxesKey
+    makeStateKey
   };
 });

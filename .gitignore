@@ -25,3 +25,7 @@ Thumbs.db
 
 # Local QA artifacts
 qa-output/
+
+# Convenience copies of locally built QA binaries (README is tracked)
+builds/*.apk
+builds/*.aab

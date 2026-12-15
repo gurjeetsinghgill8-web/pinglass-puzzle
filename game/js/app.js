@@ -1,5 +1,5 @@
 /*
- * BoltJam — browser prototype controller.
+ * BoltJam — browser prototype controller (new PRD rules).
  *
  * No frameworks. Everything is local: game rules in logic.js, baked levels in
  * levels.js, and the ad bridge in ads.js. Demo ads are placeholders only.
@@ -12,10 +12,14 @@
   const LEVELS = LEVEL_DATA.levels;
   const Ads = window.BoltJamAds;
   const TOTAL = LEVELS.length;
-  const STORAGE_KEY = 'boltjam.progress.v1';
+  const STORAGE_KEY = 'boltjam.progress.v2';
   const INTERSTITIAL_COOLDOWN_MS = 90000;
   const INTERSTITIAL_EVERY_WINS = 3;
-  const MAX_HINT_MS = 4200;
+  const WIN_COINS = 25;
+  const UNDO_START = 1;
+  const SHUFFLE_START = 1;
+  const MAX_UNDO_HISTORY = 80;
+  const DAILY_REWARDS = [10, 15, 20, 25, 30, 40, 50];
 
   const $ = (id) => document.getElementById(id);
 
@@ -29,24 +33,37 @@
     },
     btnPlay: $('btnPlay'),
     playSub: $('playSub'),
+    btnDaily: $('btnDaily'),
+    dailySub: $('dailySub'),
     btnLevels: $('btnLevels'),
     btnHow: $('btnHow'),
     btnSettings: $('btnSettings'),
+    btnMenuSound: $('btnMenuSound'),
+    btnMenuVibration: $('btnMenuVibration'),
     btnLevelsBack: $('btnLevelsBack'),
     levelGrid: $('levelGrid'),
     levelProgressText: $('levelProgressText'),
+    menuCoins: $('menuCoins'),
+    menuLevelCount: $('menuLevelCount'),
     btnPause: $('btnPause'),
     btnHelpGame: $('btnHelpGame'),
     hudLevelLabel: $('hudLevelLabel'),
     hudLevelName: $('hudLevelName'),
-    boardHint: $('boardHint'),
+    hudCoins: $('hudCoins'),
+    toolboxes: $('toolboxes'),
+    nextBoxes: $('nextBoxes'),
     board: $('board'),
-    tray: $('tray'),
+    dock: $('dock'),
+    dockCount: $('dockCount'),
     btnUndo: $('btnUndo'),
-    btnRestart: $('btnRestart'),
-    btnHint: $('btnHint'),
+    btnExtraHole: $('btnExtraHole'),
+    btnShuffle: $('btnShuffle'),
+    undoBadge: $('undoBadge'),
+    shuffleBadge: $('shuffleBadge'),
+    tutorialHand: $('tutorialHand'),
     modalOverlay: $('modalOverlay'),
     modal: $('modal'),
+    confetti: $('confetti'),
     toast: $('toast'),
     screenFlash: $('screenFlash')
   };
@@ -75,16 +92,77 @@
     showToast('Something went wrong. Please try again.');
   }
 
+  function captureColors(ctx) {
+    return ctx.screws.map((screw) => screw.color);
+  }
+
+  function shuffleArray(items) {
+    for (let i = items.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  // ---------------------------------------------------------------------
+  // Local dates, streaks and coins
+  // ---------------------------------------------------------------------
+
+  function dateKey(date) {
+    return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+  }
+
+  function todayKey() {
+    return dateKey(new Date());
+  }
+
+  function keyToDate(key) {
+    const parts = String(key).split('-').map(Number);
+    if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
+      return new Date(1970, 0, 1, 12);
+    }
+    return new Date(parts[0], parts[1] - 1, parts[2], 12);
+  }
+
+  function daysBetweenKeys(fromKey, toKey) {
+    if (!fromKey || !toKey) return null;
+    return Math.round((keyToDate(toKey) - keyToDate(fromKey)) / 86400000);
+  }
+
+  function dailyRewardFor(streak) {
+    return DAILY_REWARDS[Math.min(Math.max(1, streak), DAILY_REWARDS.length) - 1];
+  }
+
+  function dailyState() {
+    const today = todayKey();
+    const available = progress.lastDailyClaim !== today;
+    let nextStreak = progress.dailyStreak;
+    if (available) {
+      const gap = daysBetweenKeys(progress.lastDailyClaim, today);
+      nextStreak = gap === 1 ? progress.dailyStreak + 1 : 1;
+    }
+    return {
+      available,
+      nextStreak,
+      reward: dailyRewardFor(nextStreak),
+      streak: progress.dailyStreak
+    };
+  }
+
   // ---------------------------------------------------------------------
   // Progress (saved only on this device)
   // ---------------------------------------------------------------------
 
   function defaultProgress() {
     return {
-      version: 1,
+      version: 2,
       unlocked: 1,
-      bestStars: {},
+      cleared: {},
+      coins: 0,
+      dailyStreak: 0,
+      lastDailyClaim: '',
       sound: true,
+      vibration: true,
       tutorialSeen: false,
       totalWins: 0
     };
@@ -94,17 +172,21 @@
     const p = defaultProgress();
     if (!raw || typeof raw !== 'object') return p;
     p.unlocked = Math.max(1, Math.min(TOTAL, Number.parseInt(raw.unlocked, 10) || 1));
-    if (raw.bestStars && typeof raw.bestStars === 'object') {
-      for (const [key, value] of Object.entries(raw.bestStars)) {
+    if (raw.cleared && typeof raw.cleared === 'object') {
+      for (const [key, value] of Object.entries(raw.cleared)) {
         const id = Number.parseInt(key, 10);
-        const stars = Math.max(0, Math.min(3, Number.parseInt(value, 10) || 0));
-        if (id >= 1 && id <= TOTAL && stars > 0) p.bestStars[id] = stars;
+        if (value && id >= 1 && id <= TOTAL) p.cleared[id] = true;
       }
     }
     for (let id = 1; id <= TOTAL; id += 1) {
-      if (p.bestStars[id]) p.unlocked = Math.max(p.unlocked, Math.min(TOTAL, id + 1));
+      if (p.cleared[id]) p.unlocked = Math.max(p.unlocked, Math.min(TOTAL, id + 1));
     }
+    p.unlocked = Math.max(1, Math.min(TOTAL, p.unlocked));
+    p.coins = Math.max(0, Number.parseInt(raw.coins, 10) || 0);
+    p.dailyStreak = Math.max(0, Number.parseInt(raw.dailyStreak, 10) || 0);
+    p.lastDailyClaim = typeof raw.lastDailyClaim === 'string' ? raw.lastDailyClaim : '';
     if (typeof raw.sound === 'boolean') p.sound = raw.sound;
+    if (typeof raw.vibration === 'boolean') p.vibration = raw.vibration;
     if (typeof raw.tutorialSeen === 'boolean') p.tutorialSeen = raw.tutorialSeen;
     p.totalWins = Math.max(0, Number.parseInt(raw.totalWins, 10) || 0);
     return p;
@@ -130,23 +212,24 @@
 
   let progress = loadProgress();
 
-  function starsForLevel(id) {
-    return progress.bestStars[id] || 0;
-  }
-
-  function clearedCount() {
-    return LEVELS.filter((level) => starsForLevel(level.id) > 0).length;
-  }
-
   function firstIncompleteId() {
     for (const level of LEVELS) {
-      if (!starsForLevel(level.id)) return level.id;
+      if (!progress.cleared[level.id]) return level.id;
     }
     return null;
   }
 
   function currentPlayId() {
     return firstIncompleteId() || 1;
+  }
+
+  function clearedCount() {
+    return Object.keys(progress.cleared).length;
+  }
+
+  function updateCoinDisplays() {
+    els.menuCoins.textContent = String(progress.coins);
+    els.hudCoins.textContent = String(progress.coins);
   }
 
   // ---------------------------------------------------------------------
@@ -239,7 +322,13 @@
           tone(ctx, 150, 0, 0.18, 'sine', 0.06, 62);
           break;
         case 'stuck':
+        case 'fail':
           tone(ctx, 250, 0, 0.15, 'triangle', 0.04, 190);
+          tone(ctx, 180, 0.14, 0.2, 'triangle', 0.035, 110);
+          break;
+        case 'coin':
+          tone(ctx, 880, 0, 0.1, 'sine', 0.045);
+          tone(ctx, 1320, 0.08, 0.15, 'sine', 0.035);
           break;
         case 'win':
           tone(ctx, 523.25, 0, 0.18, 'triangle', 0.05);
@@ -252,6 +341,15 @@
       }
     } catch (error) {
       // Audio is a nice-to-have; never let it break gameplay.
+    }
+  }
+
+  function haptic(pattern) {
+    if (!progress.vibration) return;
+    try {
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    } catch (error) {
+      // Vibration is optional.
     }
   }
 
@@ -304,7 +402,7 @@
 
   /**
    * Open the single modal. Action callbacks run after the old modal is closed,
-   * so a callback may safely open another modal (demo ad → gameplay action).
+   * so a callback may safely open another modal (demo ad -> gameplay action).
    */
   function openModal(options) {
     if (modalState.open) closeModal({ restoreFocus: false });
@@ -398,7 +496,15 @@
 
   function openDemoAd(rewarded, reason) {
     return new Promise((resolve) => {
-      const reasonLabel = reason === 'extra_box' ? 'extra box' : reason === 'hint' ? 'hint' : 'reward';
+      const reasonLabels = {
+        extra_hole: 'an extra holding hole',
+        revive: 'a revive that clears three docked bolts',
+        double_coins: '2× coins for this level',
+        undo_refill: '+1 Undo',
+        shuffle_refill: '+1 Shuffle',
+        hint: 'a hint'
+      };
+      const reasonLabel = reasonLabels[reason] || 'a reward';
       const title = rewarded ? 'Rewarded ad (demo)' : 'Interstitial ad (demo)';
       const kicker = rewarded ? 'DEMO · REWARDED' : 'DEMO · INTERSTITIAL';
       const copy = rewarded
@@ -452,9 +558,25 @@
     const next = firstIncompleteId();
     const id = next || 1;
     els.btnPlay.dataset.nextLevel = String(id);
-    els.playSub.textContent = next
-      ? `Continue · Level ${id}`
-      : 'Play again · Level 1';
+    els.playSub.textContent = next ? `Level ${id}` : 'All levels cleared';
+
+    const daily = dailyState();
+    els.btnDaily.disabled = !daily.available;
+    els.btnDaily.classList.toggle('claimed', !daily.available);
+    els.dailySub.textContent = daily.available
+      ? `Day ${daily.nextStreak} · +${daily.reward} coins`
+      : `Claimed today · Day ${daily.streak} streak`;
+
+    els.menuLevelCount.textContent = String(TOTAL);
+    updateCoinDisplays();
+    updateHomeToggles();
+  }
+
+  function updateHomeToggles() {
+    els.btnMenuSound.textContent = `Sound: ${progress.sound ? 'on' : 'off'}`;
+    els.btnMenuSound.setAttribute('aria-pressed', String(progress.sound));
+    els.btnMenuVibration.textContent = `Vibration: ${progress.vibration ? 'on' : 'off'}`;
+    els.btnMenuVibration.setAttribute('aria-pressed', String(progress.vibration));
   }
 
   function setScreen(name) {
@@ -468,16 +590,15 @@
     if (name === 'menu') refreshMenu();
     if (name === 'levels') renderLevelGrid();
     if (name !== 'game') {
-      hideBoardHint();
+      clearTutorialCue();
     }
   }
 
   function renderLevelGrid() {
     const next = firstIncompleteId();
     els.levelGrid.innerHTML = LEVELS.map((level) => {
-      const stars = starsForLevel(level.id);
       const locked = level.id > progress.unlocked;
-      const completed = stars > 0;
+      const completed = !!progress.cleared[level.id];
       const isCurrent = next === level.id && !locked;
       const classes = [
         'level-tile',
@@ -486,20 +607,16 @@
         isCurrent ? 'current' : ''
       ].filter(Boolean).join(' ');
 
-      const starHtml = [0, 1, 2]
-        .map((i) => `<span class="${i < stars ? '' : 'star-empty'}">${i < stars ? '★' : '☆'}</span>`)
-        .join('');
-
       const meta = locked ? 'Locked' : level.name;
-      const squeeze = level.colors.length > level.boxSlots;
-      const starsLabel = completed ? ` ${stars} of 3 stars.` : ' Not cleared yet.';
-      const label = `Level ${level.id}: ${level.name}.${locked ? ' Locked.' : starsLabel}${squeeze ? ' Squeeze level.' : ''}`;
+      const stateText = locked ? ' Locked.' : completed ? ' Cleared.' : ' Not cleared yet.';
+      const label = `Level ${level.id}: ${level.name}.${stateText}`;
+      const check = completed ? '✓' : '';
 
       return (
         `<button class="${classes}" type="button" data-level="${level.id}"` +
         `${locked ? ' disabled' : ''} aria-label="${label}">` +
         `<span class="tile-num">${pad2(level.id)}</span>` +
-        `<span class="tile-stars" aria-hidden="true">${starHtml}</span>` +
+        `<span class="tile-stars" aria-hidden="true">${check}</span>` +
         `<span class="tile-meta">${meta}</span>` +
         `</button>`
       );
@@ -521,25 +638,27 @@
     }
 
     const oldSession = session;
-    if (oldSession && oldSession.hintTimer) window.clearTimeout(oldSession.hintTimer);
-    clearHintHighlight();
+    if (oldSession && oldSession.tutorialTimer) window.clearTimeout(oldSession.tutorialTimer);
+    clearTutorialCue();
 
     const ctx = L.buildLevel(def);
     const newSession = {
       def,
       ctx,
-      removed: L.freshRemoved(ctx),
-      boxes: L.freshBoxes(def.boxSlots),
+      state: L.freshState(ctx),
       history: [],
-      extraBoxesUsed: 0,
-      undosUsed: 0,
-      hintsUsed: 0,
+      undoTokens: UNDO_START,
+      shuffleTokens: SHUFFLE_START,
+      extraHoleUsed: false,
+      reviveUsed: false,
       moves: 0,
       won: false,
-      stars: 0,
-      stuckPrompted: false,
-      hintIndex: -1,
-      hintTimer: null,
+      failed: false,
+      winRewarded: false,
+      coinsEarned: 0,
+      doubled: false,
+      tutorialTarget: -1,
+      tutorialTimer: null,
       startedAt: Date.now()
     };
     session = newSession;
@@ -547,11 +666,11 @@
     closeModal({ restoreFocus: false });
     setScreen('game');
     updateHud();
-    buildBoardDom({ animate: true });
-    renderTray();
-    updateExposure(false);
     updateControls();
-    showBoardHint();
+    buildBoardDom({ animate: true });
+    renderToolboxes();
+    renderDock();
+    updateExposure(false);
     playSound('ui');
 
     if (!progress.tutorialSeen) {
@@ -559,9 +678,16 @@
       saveProgress();
       window.setTimeout(() => {
         if (session === newSession && currentScreen === 'game') {
-          openHowTo({ firstTime: true });
+          openHowTo({
+            firstTime: true,
+            onDone: () => {
+              if (session === newSession) scheduleTutorialCue(newSession);
+            }
+          });
         }
       }, 260);
+    } else if (def.id === 1) {
+      scheduleTutorialCue(newSession);
     }
   }
 
@@ -569,29 +695,24 @@
     if (!session) return;
     els.hudLevelLabel.textContent = `LEVEL ${pad2(session.def.id)}`;
     els.hudLevelName.textContent = session.def.name;
+    updateCoinDisplays();
   }
 
   function updateControls() {
-    const noSession = !session;
-    const won = noSession || session.won;
-    els.btnUndo.disabled = noSession || won || session.history.length === 0;
-    els.btnRestart.disabled = noSession || won;
-    els.btnHint.disabled = noSession || won;
-  }
+    const s = session;
+    const playing = !!s && !s.won && !s.failed;
+    els.btnUndo.disabled = !playing || !s.history.length;
+    els.btnExtraHole.disabled = !playing || s.extraHoleUsed;
+    els.btnShuffle.disabled = !playing;
+    els.btnPause.disabled = !s || s.won || s.failed;
+    els.btnHelpGame.disabled = !s || s.won || s.failed;
 
-  function showBoardHint() {
-    if (!session) return;
-    if (session.def.id <= 4) {
-      els.boardHint.textContent = 'Tap any bolt you can see.';
-      els.boardHint.classList.remove('fade');
-    } else {
-      els.boardHint.textContent = '';
-      els.boardHint.classList.add('fade');
+    if (s) {
+      els.undoBadge.textContent = s.undoTokens > 0 ? String(s.undoTokens) : 'AD';
+      els.undoBadge.classList.toggle('is-ad', s.undoTokens <= 0);
+      els.shuffleBadge.textContent = s.shuffleTokens > 0 ? String(s.shuffleTokens) : 'AD';
+      els.shuffleBadge.classList.toggle('is-ad', s.shuffleTokens <= 0);
     }
-  }
-
-  function hideBoardHint() {
-    els.boardHint.classList.add('fade');
   }
 
   function buildBoardDom(options) {
@@ -603,7 +724,7 @@
     screwEls = new Map();
 
     s.def.plates.forEach((plateDef, plateIndex) => {
-      if (L.plateIsCleared(s.ctx, plateIndex, s.removed)) return;
+      if (L.plateIsCleared(s.ctx, plateIndex, s.state.removed)) return;
 
       const plate = s.ctx.plates[plateIndex];
       const tint = L.PLATE_TINTS[(plateDef.tint || 0) % L.PLATE_TINTS.length];
@@ -629,7 +750,7 @@
       }
 
       plate.screws.forEach((screw) => {
-        if (s.removed[screw.index]) return;
+        if (s.state.removed[screw.index]) return;
         const color = L.COLOR_BY_ID[screw.color];
         const button = document.createElement('button');
         button.type = 'button';
@@ -662,15 +783,14 @@
     if (!session) return;
     const s = session;
     for (const [index, button] of screwEls.entries()) {
-      if (s.removed[index] || !button.isConnected) continue;
-      const exposed = L.isExposed(s.ctx, index, s.removed);
+      if (s.state.removed[index] || !button.isConnected) continue;
+      const exposed = L.isExposed(s.ctx, index, s.state.removed);
       const wasCovered = button.classList.contains('covered');
       button.classList.toggle('covered', !exposed);
       button.disabled = !exposed;
       button.setAttribute('aria-disabled', String(!exposed));
       if (animateReveal && wasCovered && exposed) {
         button.classList.remove('reveal');
-        // Force a reflow so the animation restarts.
         void button.offsetWidth;
         button.classList.add('reveal');
         window.setTimeout(() => button.classList.remove('reveal'), 700);
@@ -678,79 +798,135 @@
     }
   }
 
-  function renderTray(options) {
-    if (!session) return;
-    const opts = options || {};
-    const boxes = session.boxes;
-    els.tray.dataset.boxCount = String(boxes.length);
-    els.tray.style.gridTemplateColumns = `repeat(${boxes.length}, minmax(0, 1fr))`;
-    els.tray.innerHTML = boxes
-      .map((box, index) => {
-        const color = box ? L.COLOR_BY_ID[box.color] : null;
-        const style = color
-          ? ` style="--box:${color.hex};--box-dark:${color.dark};--box-light:${color.light};--box-glow:${hexToRgba(color.hex, 0.3)}"`
-          : '';
-        const glyph = color ? color.glyph : '?';
-        const countText = color ? `${box.count}/3` : '0/3';
+  function renderToolboxes() {
+    if (!session) {
+      els.toolboxes.innerHTML = '';
+      els.nextBoxes.innerHTML = '';
+      return;
+    }
+    const s = session;
+    const active = L.activeBoxes(s.ctx, s.state);
+    const activeSet = new Set(active.map((box) => box.index));
+
+    if (active.length === 0) {
+      els.toolboxes.innerHTML = '<div class="toolbox-empty">All toolboxes are done</div>';
+    } else {
+      els.toolboxes.innerHTML = active.map((box) => {
+        const color = L.COLOR_BY_ID[box.color];
+        const style = ` style="--box:${color.hex};--box-dark:${color.dark};--box-light:${color.light};--box-glow:${hexToRgba(color.hex, 0.3)}"`;
         const holes = [0, 1, 2]
           .map((holeIndex) => {
-            const filled = !!color && holeIndex < box.count;
+            const filled = holeIndex < box.count;
             return `<span class="hole${filled ? ' filled' : ''}">${filled ? color.glyph : ''}</span>`;
           })
           .join('');
         return (
-          `<div class="box${color ? ' active' : ''}" data-box="${index}"${style}>` +
+          `<div class="box active" data-box="${box.index}"${style} role="group" aria-label="${color.name} toolbox, ${box.count} of 3 bolts">` +
           '<div class="box-head">' +
-          `<span class="box-badge" aria-hidden="true">${glyph}</span>` +
-          `<span class="box-count">${countText}</span>` +
+          `<span class="box-badge" aria-hidden="true">${color.glyph}</span>` +
+          `<span class="box-count">${box.count}/3</span>` +
           '</div>' +
           `<div class="box-holes" aria-hidden="true">${holes}</div>` +
-          `<div class="box-foot">BOX ${index + 1}</div>` +
           '</div>'
         );
-      })
-      .join('');
+      }).join('');
+    }
 
-    if (typeof opts.burstIndex === 'number' && opts.burstIndex >= 0) {
-      const target = els.tray.children[opts.burstIndex];
-      if (target) target.classList.add('burst');
+    const upcoming = [];
+    for (let i = 0; i < s.state.boxCounts.length; i += 1) {
+      if (s.state.boxCounts[i] < L.BOX_CAPACITY && !activeSet.has(i)) upcoming.push(i);
     }
-    if (typeof opts.popIndex === 'number' && opts.popIndex >= 0) {
-      const target = els.tray.children[opts.popIndex];
-      if (target) target.classList.add('pop');
-    }
+    const shown = upcoming.slice(0, 4);
+    const nextHtml = shown.map((index) => {
+      const color = L.COLOR_BY_ID[s.ctx.boxQueue[index]];
+      const style = ` style="--chip:${color.hex};--chip-dark:${color.dark};--chip-light:${color.light}"`;
+      return `<span class="next-chip"${style} title="${color.name} toolbox" aria-hidden="true">${color.glyph}</span>`;
+    }).join('');
+    const more = upcoming.length > shown.length
+      ? `<span class="next-more">+${upcoming.length - shown.length}</span>`
+      : '';
+    els.nextBoxes.innerHTML =
+      '<span class="next-label">NEXT</span>' + nextHtml + more;
   }
 
-  // ---------------------------------------------------------------------
-  // Hint highlight
-  // ---------------------------------------------------------------------
-
-  function clearHintHighlight() {
-    if (session && session.hintTimer) {
-      window.clearTimeout(session.hintTimer);
-      session.hintTimer = null;
-    }
-    if (session) session.hintIndex = -1;
-    document.querySelectorAll('.screw.hint-pulse').forEach((el) => {
-      el.classList.remove('hint-pulse');
-    });
-  }
-
-  function highlightScrew(index) {
+  function renderDock() {
     if (!session) return;
-    clearHintHighlight();
     const s = session;
-    const button = screwEls.get(index);
+    const capacity = s.state.capacity;
+    const dock = s.state.dock;
+    els.dockCount.textContent = `${dock.length}/${capacity}`;
+
+    const html = [];
+    for (let i = 0; i < L.MAX_DOCK_CAPACITY; i += 1) {
+      if (i === L.MAX_DOCK_CAPACITY - 1 && capacity < L.MAX_DOCK_CAPACITY) {
+        html.push(
+          '<button type="button" class="dock-slot locked" data-dock-locked="1" aria-label="Unlock a 6th holding hole by watching an ad">' +
+          '<span><span class="lock-icon" aria-hidden="true">🔒</span>AD</span></button>'
+        );
+        continue;
+      }
+      if (i >= capacity) continue;
+      const colorId = dock[i];
+      if (colorId) {
+        const color = L.COLOR_BY_ID[colorId];
+        const style = ` style="--bolt:${color.hex};--bolt-dark:${color.dark};--bolt-light:${color.light}"`;
+        html.push(
+          `<div class="dock-slot filled"${style} role="img" aria-label="${color.name} bolt waiting in a holding hole">${color.glyph}</div>`
+        );
+      } else {
+        html.push('<div class="dock-slot" aria-hidden="true"></div>');
+      }
+    }
+    els.dock.innerHTML = html.join('');
+  }
+
+  function clearTutorialCue() {
+    if (session && session.tutorialTimer) {
+      window.clearTimeout(session.tutorialTimer);
+      session.tutorialTimer = null;
+    }
+    if (session) session.tutorialTarget = -1;
+    if (els.tutorialHand) els.tutorialHand.classList.remove('show');
+    document.querySelectorAll('.screw.hint-pulse').forEach((el) => el.classList.remove('hint-pulse'));
+  }
+
+  function scheduleTutorialCue(s) {
+    if (!s || session !== s || s.def.id !== 1) return;
+    if (s.tutorialTimer) window.clearTimeout(s.tutorialTimer);
+    s.tutorialTimer = window.setTimeout(() => {
+      if (session !== s || s.def.id !== 1 || s.won || s.failed || s.moves > 0) return;
+      if (modalState.open) {
+        scheduleTutorialCue(s);
+        return;
+      }
+      showTutorialCue(s);
+    }, 500);
+  }
+
+  function showTutorialCue(s) {
+    if (!s || session !== s || s.def.id !== 1 || s.won || s.failed || s.moves > 0) return;
+    let target = -1;
+    try {
+      const solved = L.solve(s.ctx, s.state, { nodeLimit: 12000, timeLimitMs: 180 });
+      if (solved.found && solved.solution && solved.solution.length) {
+        target = solved.solution[0];
+      }
+    } catch (error) {
+      target = -1;
+    }
+    if (target === -1) {
+      const exposed = L.exposedScrews(s.ctx, s.state.removed);
+      if (exposed.length) target = exposed[0];
+    }
+    if (target === -1) return;
+    const button = screwEls.get(target);
     if (!button || !button.isConnected) return;
+    const screw = s.ctx.screws[target];
+    els.tutorialHand.style.left = `${screw.wx + 18}px`;
+    els.tutorialHand.style.top = `${screw.wy + 30}px`;
+    els.tutorialHand.classList.add('show');
     button.classList.add('hint-pulse');
-    s.hintIndex = index;
-    s.hintTimer = window.setTimeout(() => {
-      if (session !== s) return;
-      button.classList.remove('hint-pulse');
-      if (s.hintIndex === index) s.hintIndex = -1;
-    }, MAX_HINT_MS);
-    playSound('ui');
-    showToast('Safe next bolt highlighted.', 1800);
+    s.tutorialTarget = target;
   }
 
   // ---------------------------------------------------------------------
@@ -758,7 +934,7 @@
   // ---------------------------------------------------------------------
 
   function handleScrewClick(event) {
-    if (!session || session.won) return;
+    if (!session || session.won || session.failed) return;
     const button = event.target.closest('.screw');
     if (!button || button.disabled || button.classList.contains('removing')) return;
     const index = Number(button.dataset.screw);
@@ -776,45 +952,29 @@
     }, 600);
   }
 
-  function makeMove(index) {
-    if (!session || session.won) return;
-    const s = session;
-    if (s.removed[index]) return;
-    if (!L.isExposed(s.ctx, index, s.removed)) return;
-
-    const color = L.COLOR_BY_ID[s.ctx.screws[index].color];
-    const slot = L.findBoxSlot(s.boxes, color.id);
-    if (slot === -1) {
-      if (!L.hasAnyLegalMove(s.ctx, s.removed, s.boxes)) {
-        showStuckModal();
-      } else {
-        playSound('stuck');
-        showToast(`No free box for ${color.name} yet. Finish a box first.`);
-        els.tray.classList.remove('shake');
-        void els.tray.offsetWidth;
-        els.tray.classList.add('shake');
-        window.setTimeout(() => els.tray.classList.remove('shake'), 420);
-      }
-      return;
-    }
-
-    const previousBoxes = s.boxes.map((box) => (box ? { ...box } : null));
-    const next = L.nextStateForMove(s.ctx, s.removed, s.boxes, index);
-    if (!next) return;
-
+  function pushHistory(s) {
     s.history.push({
-      removed: Uint8Array.from(s.removed),
-      boxes: previousBoxes,
+      state: L.cloneState(s.state),
+      colors: captureColors(s.ctx),
       moves: s.moves
     });
-    s.removed = next.removed;
-    s.boxes = next.boxes;
-    s.moves += 1;
-    s.stuckPrompted = false;
+    if (s.history.length > MAX_UNDO_HISTORY) s.history.shift();
+  }
 
-    clearHintHighlight();
-    hideBoardHint();
-    s.hintIndex = -1;
+  function makeMove(index) {
+    if (!session || session.won || session.failed) return;
+    const s = session;
+    if (s.state.removed[index]) return;
+    if (!L.isExposed(s.ctx, index, s.state.removed)) return;
+
+    const result = L.applyMove(s.ctx, s.state, index);
+    if (!result) return;
+
+    pushHistory(s);
+    s.state = result.state;
+    s.moves += 1;
+
+    clearTutorialCue();
 
     const screwButton = screwEls.get(index);
     if (screwButton) {
@@ -826,11 +986,12 @@
       }, 290);
     }
 
-    if (next.boxCompleted) playSound('box');
-    else playSound('remove');
+    const completed = result.completedBoxes && result.completedBoxes.length > 0;
+    playSound(completed ? 'box' : 'remove');
+    haptic(completed ? [12, 24] : 8);
 
     let droppedSomething = false;
-    for (const plateIndex of next.droppedPlates) {
+    for (const plateIndex of result.droppedPlates) {
       dropPlateDom(plateIndex);
       droppedSomething = true;
     }
@@ -840,140 +1001,418 @@
       }, 70);
     }
 
-    const newlyOpened = !previousBoxes[slot] && !next.boxCompleted;
-    renderTray({
-      burstIndex: next.boxCompleted ? slot : -1,
-      popIndex: newlyOpened ? slot : -1
-    });
-
+    renderToolboxes();
+    renderDock();
+    if (completed) {
+      els.toolboxes.classList.remove('flash');
+      void els.toolboxes.offsetWidth;
+      els.toolboxes.classList.add('flash');
+      window.setTimeout(() => els.toolboxes.classList.remove('flash'), 380);
+    }
     updateExposure(true);
-    updateControls();
     updateHud();
+    updateControls();
 
-    if (L.allScrewsRemoved(s.removed)) {
+    if (result.status === 'won') {
       s.won = true;
       updateControls();
       window.setTimeout(() => {
-        if (session === s) handleWin();
+        if (session === s) handleWin(s);
       }, 520);
       return;
     }
 
-    if (!L.hasAnyLegalMove(s.ctx, s.removed, s.boxes) && !s.stuckPrompted) {
-      s.stuckPrompted = true;
+    if (result.status === 'failed') {
+      s.failed = true;
+      playSound('fail');
+      haptic([20, 30, 20]);
+      updateControls();
       window.setTimeout(() => {
-        if (session !== s || s.won) return;
-        if (!L.hasAnyLegalMove(s.ctx, s.removed, s.boxes)) showStuckModal();
+        if (session === s) showFailModal();
       }, 480);
     }
   }
 
-  function undoMove() {
-    if (!session || !session.history.length) return;
-    const s = session;
-    clearHintHighlight();
-    closeModal({ restoreFocus: false });
-
+  function performUndo(s) {
+    if (!s || session !== s || !s.history.length || s.undoTokens <= 0) return;
     const snapshot = s.history.pop();
-    s.removed = Uint8Array.from(snapshot.removed);
-    let restoredBoxes = snapshot.boxes.map((box) => (box ? { ...box } : null));
-    while (restoredBoxes.length < s.boxes.length) restoredBoxes.push(null);
-    s.boxes = restoredBoxes;
+    s.state = L.cloneState(snapshot.state);
+    // An ad-purchased sixth hole belongs to the attempt, not to one move.
+    if (s.extraHoleUsed) {
+      s.state.capacity = Math.max(s.state.capacity, L.MAX_DOCK_CAPACITY);
+    }
+    s.ctx.screws.forEach((screw, index) => {
+      screw.color = snapshot.colors[index];
+    });
     s.moves = snapshot.moves;
-    s.undosUsed += 1;
-    s.stuckPrompted = false;
+    s.undoTokens -= 1;
     s.won = false;
-    s.hintIndex = -1;
-
+    s.failed = false;
+    s.tutorialTarget = -1;
+    clearTutorialCue();
+    closeModal({ restoreFocus: false });
     buildBoardDom({ animate: false });
-    renderTray();
+    renderToolboxes();
+    renderDock();
     updateExposure(false);
+    updateHud();
     updateControls();
     playSound('ui');
+    haptic(8);
+    showToast('Move undone.');
+  }
+
+  function requestUndo() {
+    if (!session) return;
+    const s = session;
+    if (!s.history.length) {
+      showToast('Nothing to undo yet.');
+      return;
+    }
+    if (s.won || s.failed) return;
+    if (s.undoTokens > 0) {
+      performUndo(s);
+      return;
+    }
+    openModal({
+      kicker: 'BOOSTER REFILL',
+      title: 'Undo is empty',
+      body:
+        '<p>Watch a short rewarded ad to get <strong>+1 Undo</strong> and undo the last move.</p>' +
+        '<p><strong>Prototype note:</strong> this opens a demo placeholder, not a real ad.</p>',
+      actions: [
+        {
+          label: 'Watch ad · +1 Undo',
+          className: 'btn-primary',
+          onClick: async () => {
+            const rewarded = await Ads.showRewarded('undo_refill');
+            if (!rewarded || session !== s || s.won || s.failed) {
+              if (session === s && s.failed) showFailModal();
+              return;
+            }
+            s.undoTokens += 1;
+            performUndo(s);
+          }
+        },
+        { label: 'Not now', className: 'btn-secondary' }
+      ],
+      dismissible: true
+    });
+  }
+
+  function findSafeShuffle(s) {
+    if (!s || !s.ctx || !s.state) return null;
+    const remaining = [];
+    for (let i = 0; i < s.ctx.screws.length; i += 1) {
+      if (!s.state.removed[i]) remaining.push(i);
+    }
+    if (remaining.length < 2) return null;
+    const original = remaining.map((index) => s.ctx.screws[index].color);
+    const totalDeadline = Date.now() + 1600;
+    for (let attempt = 0; attempt < 14; attempt += 1) {
+      if (Date.now() > totalDeadline) break;
+      const shuffled = shuffleArray(original.slice());
+      if (shuffled.every((color, index) => color === original[index])) continue;
+      s.ctx.screws.forEach((screw, index) => {
+        const pos = remaining.indexOf(index);
+        if (pos !== -1) screw.color = shuffled[pos];
+      });
+      let solved = null;
+      try {
+        solved = L.solve(s.ctx, s.state, { nodeLimit: 28000, timeLimitMs: 180 });
+      } catch (error) {
+        solved = null;
+      }
+      if (solved && solved.found) {
+        s.ctx.screws.forEach((screw, index) => {
+          const pos = remaining.indexOf(index);
+          if (pos !== -1) screw.color = original[pos];
+        });
+        return { remaining, colors: shuffled };
+      }
+    }
+    s.ctx.screws.forEach((screw, index) => {
+      const pos = remaining.indexOf(index);
+      if (pos !== -1) screw.color = original[pos];
+    });
+    return null;
+  }
+
+  function applyShufflePlan(s, plan) {
+    if (!s || session !== s || !plan || s.won || s.failed) return;
+    pushHistory(s);
+    plan.remaining.forEach((screwIndex, index) => {
+      s.ctx.screws[screwIndex].color = plan.colors[index];
+    });
+    s.shuffleTokens = Math.max(0, s.shuffleTokens - 1);
+    clearTutorialCue();
+    closeModal({ restoreFocus: false });
+    buildBoardDom({ animate: false });
+    renderToolboxes();
+    renderDock();
+    updateExposure(false);
+    updateHud();
+    updateControls();
+    playSound('ui');
+    haptic([10, 25, 10]);
+    showToast('Bolts shuffled — a safe route was found.');
+  }
+
+  function requestShuffle() {
+    if (!session) return;
+    const s = session;
+    if (s.won || s.failed) return;
+    const plan = findSafeShuffle(s);
+    if (!plan) {
+      playSound('stuck');
+      showToast('No safe shuffle found from this position.');
+      return;
+    }
+    if (s.shuffleTokens > 0) {
+      applyShufflePlan(s, plan);
+      return;
+    }
+    openModal({
+      kicker: 'BOOSTER REFILL',
+      title: 'Shuffle is empty',
+      body:
+        '<p>Watch a short rewarded ad to get <strong>+1 Shuffle</strong> for this attempt.</p>' +
+        '<p>The game will only accept a shuffle that its solver can prove is still beatable.</p>',
+      actions: [
+        {
+          label: 'Watch ad · +1 Shuffle',
+          className: 'btn-primary',
+          onClick: async () => {
+            const rewarded = await Ads.showRewarded('shuffle_refill');
+            if (!rewarded || session !== s || s.won || s.failed) {
+              if (session === s && s.failed) showFailModal();
+              return;
+            }
+            s.shuffleTokens += 1;
+            applyShufflePlan(s, plan);
+          }
+        },
+        { label: 'Not now', className: 'btn-secondary' }
+      ],
+      dismissible: true
+    });
+  }
+
+  async function requestExtraHole() {
+    const s = session;
+    if (!s || s.won) return;
+    if (s.extraHoleUsed) {
+      showToast('The 6th holding hole is already unlocked for this level.');
+      return;
+    }
+    const rewarded = await Ads.showRewarded('extra_hole');
+    if (!rewarded || session !== s) {
+      if (session === s && s.failed) showFailModal();
+      return;
+    }
+    if (s.extraHoleUsed) return;
+    s.extraHoleUsed = true;
+    s.state.capacity = Math.min(L.MAX_DOCK_CAPACITY, s.state.capacity + 1);
+    s.failed = false;
+    s.tutorialTarget = -1;
+    renderDock();
+    updateControls();
+    closeModal({ restoreFocus: false });
+    playSound('box');
+    haptic([12, 24]);
+    showToast('6th holding hole unlocked for this level.');
+  }
+
+  async function requestRevive() {
+    const s = session;
+    if (!s || s.won) return;
+    if (!s.failed) {
+      return;
+    }
+    if (s.reviveUsed) {
+      showFailModal();
+      return;
+    }
+    const rewarded = await Ads.showRewarded('revive');
+    if (!rewarded || session !== s) {
+      if (session === s && s.failed) showFailModal();
+      return;
+    }
+    s.reviveUsed = true;
+    s.state.dock.splice(0, Math.min(3, s.state.dock.length));
+    // Revive is a one-way rescue: snapshots from before it could otherwise put
+    // the cleared docked bolts back. Keep the run moving forward.
+    s.history.length = 0;
+    s.failed = false;
+    s.tutorialTarget = -1;
+    renderDock();
+    renderToolboxes();
+    updateExposure(false);
+    updateControls();
+    closeModal({ restoreFocus: false });
+    playSound('box');
+    haptic([15, 30, 15]);
+    showToast('Revived — three docked bolts cleared.');
   }
 
   // ---------------------------------------------------------------------
-  // Winning
+  // Failure modal
   // ---------------------------------------------------------------------
 
-  function handleWin() {
-    if (!session || !session.won) return;
+  function showFailModal() {
     const s = session;
-    const def = s.def;
-    const helpers = s.extraBoxesUsed + s.undosUsed + s.hintsUsed;
-    const stars = L.starsForHelpers(helpers);
-    s.stars = stars;
+    if (!s || s.won || !s.failed || modalState.open) return;
 
-    const previousBest = starsForLevel(def.id);
-    progress.bestStars[def.id] = Math.max(previousBest, stars);
+    const actions = [];
+    if (!s.reviveUsed) {
+      actions.push({
+        label: 'Revive · Watch Ad',
+        className: 'btn-primary',
+        onClick: async () => {
+          await requestRevive();
+        }
+      });
+    }
+    if (!s.extraHoleUsed) {
+      actions.push({
+        label: 'Extra Hole · Watch Ad',
+        className: actions.length ? 'btn-reward' : 'btn-primary',
+        onClick: async () => {
+          await requestExtraHole();
+        }
+      });
+    }
+    if (s.undoTokens > 0 && s.history.length) {
+      actions.push({
+        label: `Undo last move (${s.undoTokens})`,
+        className: 'btn-secondary',
+        onClick: () => performUndo(s)
+      });
+    }
+    actions.push({
+      label: 'Restart level',
+      className: actions.length ? 'btn-quiet' : 'btn-primary',
+      onClick: () => askRestart()
+    });
+
+    openModal({
+      kicker: 'OUT OF SPACE',
+      title: 'Dock Full!',
+      body:
+        '<p>All five holding holes are full. Revive to clear three docked bolts, or unlock a sixth hole and keep playing.</p>' +
+        '<p><strong>Tip:</strong> finishing a toolbox opens the next one and can pull matching docked bolts out of the dock.</p>',
+      actions,
+      dismissible: false,
+      cardClass: 'fail-card'
+    });
+  }
+
+  // ---------------------------------------------------------------------
+  // Winning + ads between levels
+  // ---------------------------------------------------------------------
+
+  function handleWin(s) {
+    if (!s || session !== s || s.winRewarded) return;
+    s.winRewarded = true;
+    const def = s.def;
+
+    progress.coins += WIN_COINS;
+    s.coinsEarned += WIN_COINS;
+    progress.cleared[def.id] = true;
     if (def.id < TOTAL) {
       progress.unlocked = Math.max(progress.unlocked, def.id + 1);
     }
+    progress.unlocked = Math.max(1, Math.min(TOTAL, progress.unlocked));
     progress.totalWins = (progress.totalWins || 0) + 1;
-    progress.unlocked = Math.min(TOTAL, progress.unlocked);
     saveProgress();
+    updateCoinDisplays();
     winsSinceInterstitial += 1;
 
     playSound('win');
+    haptic([20, 40, 20, 40, 70]);
+    spawnConfetti();
     els.screenFlash.classList.remove('flash');
     void els.screenFlash.offsetWidth;
     els.screenFlash.classList.add('flash');
 
+    showWinModal(s);
+  }
+
+  function showWinModal(s) {
+    if (!s || session !== s) return;
+    const def = s.def;
     const finalLevel = def.id === TOTAL;
-    const starHtml = [1, 2, 3]
-      .map(
-        (value) =>
-          `<span class="win-star${value <= stars ? '' : ' dim'}" style="--star-delay:${(value - 1) * 130}ms" aria-hidden="true">★</span>`
-      )
-      .join('');
-    const helperText = helpers === 0
-      ? 'No helpers used'
-      : `${helpers} helper${helpers === 1 ? '' : 's'} used`;
+    const doubledText = s.doubled
+      ? '<div class="win-meta">2× bonus included</div>'
+      : `<div class="win-meta">Dock: ${s.state.dock.length}/${s.state.capacity} · ${s.state.capacity === L.DOCK_CAPACITY ? '5 holding holes' : '6 holding holes'}</div>`;
 
     const body =
-      `<div class="win-stars" aria-label="${stars} of 3 stars">${starHtml}</div>` +
-      `<div class="win-meta">✦ ${helperText}</div>` +
+      `<div class="win-coins"><span class="coin-icon" aria-hidden="true">✦</span><strong>+${s.coinsEarned}</strong><small>coins</small></div>` +
+      doubledText +
       (finalLevel
-        ? `<p style="margin-top:18px">That is every level in this first build. More levels and fresh mechanics are next.</p>`
+        ? `<p style="margin-top:18px">That is all ${TOTAL} levels cleared. Replay for more coins or wait for the next content update.</p>`
         : '');
 
     const actions = [
       {
-        label: finalLevel ? 'Back to menu' : 'Next level',
+        label: finalLevel ? 'Back to menu' : 'Next Level',
         className: 'btn-primary',
         onClick: async () => {
+          await maybeShowInterstitial(def.id, s);
           if (finalLevel) {
-            await maybeShowInterstitial();
             setScreen('menu');
             return;
           }
-          await maybeShowInterstitial();
           startLevel(Math.min(TOTAL, def.id + 1));
         }
-      },
-      {
-        label: 'Levels',
-        className: 'btn-secondary',
-        onClick: () => setScreen('levels')
-      },
-      {
-        label: 'Replay',
-        className: 'btn-quiet',
-        onClick: () => startLevel(def.id)
       }
     ];
 
+    if (!s.doubled) {
+      actions.push({
+        label: '2× Coins (Ad)',
+        className: 'btn-reward',
+        onClick: async () => {
+          const rewarded = await Ads.showRewarded('double_coins');
+          if (rewarded && session === s && s.won && !s.doubled) {
+            s.doubled = true;
+            s.coinsEarned += WIN_COINS;
+            progress.coins += WIN_COINS;
+            saveProgress();
+            updateCoinDisplays();
+            playSound('coin');
+            haptic([12, 24]);
+          }
+          if (session === s && s.won) showWinModal(s);
+        }
+      });
+    }
+
+    actions.push({
+      label: 'Levels',
+      className: 'btn-secondary',
+      onClick: () => setScreen('levels')
+    });
+    actions.push({
+      label: 'Replay',
+      className: 'btn-quiet',
+      onClick: () => startLevel(def.id)
+    });
+
     openModal({
-      kicker: finalLevel ? 'PROTOTYPE COMPLETE' : 'NICE WORK',
+      kicker: finalLevel ? 'ALL LEVELS CLEAR' : 'NICE WORK',
       title: finalLevel ? `You finished all ${TOTAL}!` : 'Level cleared!',
       body,
       actions,
       dismissible: false,
+      keepPreviousFocus: true,
       cardClass: 'win-card'
     });
   }
 
-  async function maybeShowInterstitial() {
+  async function maybeShowInterstitial(levelId, s) {
+    if (levelId <= 2) return false;
+    if (s && s.doubled) return false;
     if (winsSinceInterstitial < INTERSTITIAL_EVERY_WINS) return false;
     const now = Date.now();
     if (now - lastInterstitialAt < INTERSTITIAL_COOLDOWN_MS) return false;
@@ -984,162 +1423,15 @@
   }
 
   // ---------------------------------------------------------------------
-  // Stuck / extra box / hint
-  // ---------------------------------------------------------------------
-
-  function showStuckModal() {
-    if (!session || session.won) return;
-    if (L.hasAnyLegalMove(session.ctx, session.removed, session.boxes)) return;
-    if (modalState.open) return;
-
-    const actions = [];
-    if (session.boxes.length < L.MAX_BOX_SLOTS) {
-      actions.push({
-        label: 'Watch ad · add 1 box',
-        className: 'btn-primary',
-        onClick: addExtraBoxWithAd
-      });
-    }
-    if (session.history.length > 0) {
-      actions.push({
-        label: 'Undo last move',
-        className: 'btn-secondary',
-        onClick: () => {
-          undoMove();
-        }
-      });
-    }
-    actions.push({
-      label: 'Restart level',
-      className: 'btn-secondary',
-      onClick: askRestart
-    });
-    actions.push({
-      label: 'Close',
-      className: 'btn-quiet'
-    });
-
-    openModal({
-      kicker: 'BOXES FULL',
-      title: 'No room for that colour',
-      body:
-        '<p>Every box is waiting for a different colour. Add one more box just for this level, undo your last move, or start the level again.</p>' +
-        '<p><strong>Tip:</strong> finishing a box of three frees its space for a new colour.</p>',
-      actions,
-      dismissible: true
-    });
-  }
-
-  async function addExtraBoxWithAd() {
-    const s = session;
-    if (!s || s.won) return;
-    const rewarded = await Ads.showRewarded('extra_box');
-    if (!rewarded || session !== s || s.won) {
-      if (session === s && !s.won && !L.hasAnyLegalMove(s.ctx, s.removed, s.boxes)) {
-        showStuckModal();
-      }
-      return;
-    }
-    if (s.boxes.length >= L.MAX_BOX_SLOTS) {
-      showToast('That is already the maximum number of boxes.');
-      return;
-    }
-    s.boxes.push(null);
-    s.extraBoxesUsed += 1;
-    s.stuckPrompted = false;
-    renderTray({ popIndex: s.boxes.length - 1 });
-    updateControls();
-    playSound('ui');
-    showToast('Extra box added for this level.');
-  }
-
-  function requestHint() {
-    if (!session || session.won) return;
-    const s = session;
-    if (!L.hasAnyLegalMove(s.ctx, s.removed, s.boxes)) {
-      showStuckModal();
-      return;
-    }
-
-    openModal({
-      kicker: 'HINT',
-      title: 'A little nudge',
-      body:
-        '<p>Watch a short rewarded ad to highlight a bolt that keeps the level solvable.</p>' +
-        '<p><strong>Prototype note:</strong> this opens a demo placeholder, not a real ad.</p>',
-      actions: [
-        {
-          label: 'Watch ad · get a hint',
-          className: 'btn-primary',
-          onClick: async () => {
-            if (session !== s || s.won) return;
-            if (!L.hasAnyLegalMove(s.ctx, s.removed, s.boxes)) {
-              showStuckModal();
-              return;
-            }
-            const solved = L.solve(s.ctx, s.removed, s.boxes, {
-              nodeLimit: 350000,
-              timeLimitMs: 4000
-            });
-            if (!solved.found) {
-              showNoSafeMoveModal();
-              return;
-            }
-            const firstMove = solved.solution[0];
-            const rewarded = await Ads.showRewarded('hint');
-            if (!rewarded || session !== s || s.won) return;
-            s.hintsUsed += 1;
-            highlightScrew(firstMove);
-          }
-        },
-        {
-          label: 'Not now',
-          className: 'btn-secondary'
-        }
-      ],
-      dismissible: true
-    });
-  }
-
-  function showNoSafeMoveModal() {
-    if (!session) return;
-    const actions = [];
-    if (session.history.length > 0) {
-      actions.push({
-        label: 'Undo last move',
-        className: 'btn-primary',
-        onClick: () => undoMove()
-      });
-    }
-    actions.push({
-      label: 'Restart level',
-      className: 'btn-secondary',
-      onClick: askRestart
-    });
-    actions.push({
-      label: 'Close',
-      className: 'btn-quiet'
-    });
-    openModal({
-      kicker: 'NO SAFE MOVE FOUND',
-      title: 'That path looks stuck',
-      body:
-        '<p>I could not find a way to finish from this exact position. Undo your last move or restart the level.</p>',
-      actions,
-      dismissible: true
-    });
-  }
-
-  // ---------------------------------------------------------------------
-  // Pause, restart, quit, settings, how-to
+  // Pause, restart, quit, settings, daily, how-to
   // ---------------------------------------------------------------------
 
   function openPause() {
-    if (!session) return;
+    if (!session || session.won || session.failed) return;
     openModal({
       kicker: 'PAUSED',
       title: `Level ${session.def.id} · ${session.def.name}`,
-      body: '<p>Boxes are patient. Take your time.</p>',
+      body: '<p>No timer. The toolboxes will wait.</p>',
       actions: [
         {
           label: 'Keep playing',
@@ -1171,7 +1463,7 @@
     openModal({
       kicker: 'RESTART',
       title: 'Start this level again?',
-      body: '<p>All moves and extra boxes from this attempt will be cleared. Stars already won stay safe.</p>',
+      body: '<p>All moves and boosters from this attempt will be cleared. Coins already earned stay safe.</p>',
       actions: [
         {
           label: 'Restart',
@@ -1192,13 +1484,13 @@
     openModal({
       kicker: 'QUIT LEVEL',
       title: 'Leave this level?',
-      body: '<p>Progress in this attempt will be lost. Your stars and unlocked levels are safe.</p>',
+      body: '<p>Progress in this attempt will be lost. Cleared levels, coins and daily streak are safe.</p>',
       actions: [
         {
           label: 'Quit to menu',
           className: 'btn-danger',
           onClick: () => {
-            clearHintHighlight();
+            clearTutorialCue();
             session = null;
             setScreen('menu');
             showToast('Back at the menu.');
@@ -1215,16 +1507,18 @@
 
   function openHowTo(options) {
     const firstTime = !!(options && options.firstTime);
+    const onDone = options && typeof options.onDone === 'function' ? options.onDone : null;
     const example = (colorId) => {
       const c = L.COLOR_BY_ID[colorId];
       return `<span class="example-bolt" style="--ex:${c.hex};--ex-dark:${c.dark}">${c.glyph}</span>`;
     };
     const body =
       '<div class="how-steps">' +
-      '<div class="how-step"><div class="how-step-num">1</div><div class="how-step-copy"><strong>Unscrew a visible bolt</strong>Tap a bright bolt on the top glass. A bolt under another plate is dimmed and cannot be tapped.</div></div>' +
-      '<div class="how-step"><div class="how-step-num">2</div><div class="how-step-copy"><strong>Fill a box with 3 of a colour</strong>A new flower opens a box for that colour. The third matching bolt clears the box and frees its space. <span class="example-bolts" aria-hidden="true">' + example('coral') + example('coral') + example('coral') + '</span></div></div>' +
-      '<div class="how-step"><div class="how-step-num">3</div><div class="how-step-copy"><strong>Drop the glass</strong>When a plate loses its last bolt, it falls away and shows what is underneath.</div></div>' +
-      '<div class="how-step"><div class="how-step-num">4</div><div class="how-step-copy"><strong>Watch your box space</strong>Squeeze levels have more colours than boxes. If every box is busy with another colour, finish a box, undo, or add one extra box with a rewarded ad.</div></div>' +
+      '<div class="how-step"><div class="how-step-num">1</div><div class="how-step-copy"><strong>Unscrew a visible bolt</strong>Tap a bright bolt. A bolt covered by another plate is dimmed and cannot be tapped.</div></div>' +
+      '<div class="how-step"><div class="how-step-num">2</div><div class="how-step-copy"><strong>Fill the open toolboxes</strong>Two toolboxes are open at a time. Every toolbox needs three matching bolts. When one is full it leaves and the next toolbox opens. <span class="example-bolts" aria-hidden="true">' + example('coral') + example('coral') + example('coral') + '</span></div></div>' +
+      '<div class="how-step"><div class="how-step-num">3</div><div class="how-step-copy"><strong>Use the five holding holes</strong>No matching open toolbox? The bolt waits in a holding hole. It jumps into its toolbox when that colour opens.</div></div>' +
+      '<div class="how-step"><div class="how-step-num">4</div><div class="how-step-copy"><strong>Do not fill every hole</strong>If all five holding holes fill up, the level is over. Revive with a rewarded ad, unlock a sixth hole, or restart.</div></div>' +
+      '<div class="how-step"><div class="how-step-num">5</div><div class="how-step-copy"><strong>Clear the board</strong>Drop every plate to win 25 coins. An optional rewarded ad can double the coins.</div></div>' +
       '</div>';
 
     openModal({
@@ -1234,11 +1528,26 @@
       actions: [
         {
           label: firstTime ? 'Let’s play' : 'Got it',
-          className: 'btn-primary'
+          className: 'btn-primary',
+          onClick: onDone || undefined
         }
       ],
       dismissible: !firstTime
     });
+  }
+
+  function setSoundEnabled(enabled) {
+    progress.sound = !!enabled;
+    saveProgress();
+    updateHomeToggles();
+    if (progress.sound) playSound('ui');
+  }
+
+  function setVibrationEnabled(enabled) {
+    progress.vibration = !!enabled;
+    saveProgress();
+    updateHomeToggles();
+    if (progress.vibration) haptic(18);
   }
 
   function openSettings() {
@@ -1251,7 +1560,19 @@
         `<button id="settingSound" class="setting-toggle${progress.sound ? ' on' : ''}" type="button">${progress.sound ? 'ON' : 'OFF'}</button>` +
         '</div>' +
         '<div class="setting-row">' +
-        '<div><strong>Reset progress</strong><span>Clear every star and unlocked level on this device.</span></div>' +
+        '<div><strong>Vibration</strong><span>Small haptic taps on moves and wins.</span></div>' +
+        `<button id="settingVibration" class="setting-toggle${progress.vibration ? ' on' : ''}" type="button">${progress.vibration ? 'ON' : 'OFF'}</button>` +
+        '</div>' +
+        '<div class="setting-row">' +
+        '<div><strong>Privacy options</strong><span>Advertising consent choices. Available after AdMob is connected.</span></div>' +
+        '<button id="settingPrivacy" class="setting-toggle" type="button">OPEN</button>' +
+        '</div>' +
+        '<div class="setting-row">' +
+        '<div><strong>Remove ads</strong><span>A paid ad-free option is planned for a later update.</span></div>' +
+        '<button class="setting-toggle" type="button" disabled>SOON</button>' +
+        '</div>' +
+        '<div class="setting-row">' +
+        '<div><strong>Reset progress</strong><span>Clear every level, coin, streak and setting on this device.</span></div>' +
         '<button id="settingReset" class="setting-toggle reset-toggle" type="button">RESET</button>' +
         '</div>',
       actions: [
@@ -1266,11 +1587,24 @@
     const soundToggle = $('settingSound');
     if (soundToggle) {
       soundToggle.addEventListener('click', () => {
-        progress.sound = !progress.sound;
-        saveProgress();
+        setSoundEnabled(!progress.sound);
         soundToggle.classList.toggle('on', progress.sound);
         soundToggle.textContent = progress.sound ? 'ON' : 'OFF';
-        if (progress.sound) playSound('ui');
+      });
+    }
+    const vibrationToggle = $('settingVibration');
+    if (vibrationToggle) {
+      vibrationToggle.addEventListener('click', () => {
+        setVibrationEnabled(!progress.vibration);
+        vibrationToggle.classList.toggle('on', progress.vibration);
+        vibrationToggle.textContent = progress.vibration ? 'ON' : 'OFF';
+      });
+    }
+    const privacyButton = $('settingPrivacy');
+    if (privacyButton) {
+      privacyButton.addEventListener('click', () => {
+        closeModal({ restoreFocus: false });
+        openPrivacyOptions();
       });
     }
     const resetButton = $('settingReset');
@@ -1282,11 +1616,33 @@
     }
   }
 
+  async function openPrivacyOptions() {
+    try {
+      if (await Ads.showPrivacyOptions()) return;
+    } catch (error) {
+      console.warn('[BoltJam] Privacy options are unavailable in this build.', error);
+    }
+    openModal({
+      kicker: 'PRIVACY',
+      title: 'Privacy options',
+      body:
+        '<p>This browser prototype does not load real ads or collect personal data.</p>' +
+        '<p>After AdMob and the UMP consent form are connected in the Android build, this is where you will be able to review or change your advertising consent choices.</p>',
+      actions: [
+        {
+          label: 'Got it',
+          className: 'btn-primary'
+        }
+      ],
+      dismissible: true
+    });
+  }
+
   function openResetConfirm() {
     openModal({
       kicker: 'RESET PROGRESS',
       title: 'Erase all progress?',
-      body: '<p>This clears every star and unlocked level on this device. It cannot be undone.</p>',
+      body: '<p>This clears every cleared level, coin balance, daily streak and setting on this device. It cannot be undone.</p>',
       actions: [
         {
           label: 'Erase everything',
@@ -1309,6 +1665,47 @@
     });
   }
 
+  function claimDailyReward() {
+    const daily = dailyState();
+    if (!daily.available) {
+      showToast('Daily reward already claimed. Come back tomorrow.');
+      return;
+    }
+    progress.coins += daily.reward;
+    progress.dailyStreak = daily.nextStreak;
+    progress.lastDailyClaim = todayKey();
+    saveProgress();
+    updateCoinDisplays();
+    refreshMenu();
+    playSound('coin');
+    haptic([10, 20]);
+    showToast(`Day ${daily.nextStreak} reward: +${daily.reward} coins`);
+  }
+
+  // ---------------------------------------------------------------------
+  // Confetti
+  // ---------------------------------------------------------------------
+
+  function spawnConfetti() {
+    if (!els.confetti) return;
+    const colors = ['#ff5b6e', '#ffb02e', '#7bd94b', '#23cfc2', '#9d7bff', '#ff78c4', '#ffd463'];
+    els.confetti.innerHTML = '';
+    for (let i = 0; i < 46; i += 1) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDuration = `${1.5 + Math.random() * 1.3}s`;
+      piece.style.animationDelay = `${Math.random() * 0.45}s`;
+      piece.style.width = `${7 + Math.random() * 8}px`;
+      piece.style.height = `${11 + Math.random() * 12}px`;
+      els.confetti.appendChild(piece);
+    }
+    window.setTimeout(() => {
+      if (els.confetti) els.confetti.innerHTML = '';
+    }, 3200);
+  }
+
   // ---------------------------------------------------------------------
   // Events
   // ---------------------------------------------------------------------
@@ -1323,6 +1720,10 @@
       playSound('ui');
       startLevel(Number(els.btnPlay.dataset.nextLevel) || currentPlayId());
     });
+    els.btnDaily.addEventListener('click', () => {
+      playSound('ui');
+      claimDailyReward();
+    });
     els.btnLevels.addEventListener('click', () => {
       playSound('ui');
       setScreen('levels');
@@ -1334,6 +1735,12 @@
     els.btnSettings.addEventListener('click', () => {
       playSound('ui');
       openSettings();
+    });
+    els.btnMenuSound.addEventListener('click', () => {
+      setSoundEnabled(!progress.sound);
+    });
+    els.btnMenuVibration.addEventListener('click', () => {
+      setVibrationEnabled(!progress.vibration);
     });
     els.btnLevelsBack.addEventListener('click', () => {
       playSound('ui');
@@ -1358,17 +1765,22 @@
       openHowTo();
     });
     els.board.addEventListener('click', handleScrewClick);
+    els.dock.addEventListener('click', (event) => {
+      if (!event.target.closest('.dock-slot.locked')) return;
+      playSound('ui');
+      requestExtraHole();
+    });
     els.btnUndo.addEventListener('click', () => {
       playSound('ui');
-      undoMove();
+      requestUndo();
     });
-    els.btnRestart.addEventListener('click', () => {
+    els.btnExtraHole.addEventListener('click', () => {
       playSound('ui');
-      askRestart();
+      requestExtraHole();
     });
-    els.btnHint.addEventListener('click', () => {
+    els.btnShuffle.addEventListener('click', () => {
       playSound('ui');
-      requestHint();
+      requestShuffle();
     });
 
     els.modalOverlay.addEventListener('click', (event) => {
@@ -1397,7 +1809,7 @@
         if (modalState.dismissible) dismissModal();
         return;
       }
-      if (currentScreen === 'game' && session) {
+      if (currentScreen === 'game' && session && !session.won && !session.failed) {
         openPause();
       } else if (currentScreen === 'levels') {
         setScreen('menu');
@@ -1421,7 +1833,6 @@
     refreshMenu();
     setScreen('menu');
     fitStage();
-    // Make the source of every advertised flow obvious in DevTools.
     if (Ads.isDemo()) {
       console.info('[BoltJam] Running with DEMO ad placeholders. No ad network is connected.');
     }

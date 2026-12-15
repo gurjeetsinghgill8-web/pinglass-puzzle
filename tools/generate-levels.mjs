@@ -1,10 +1,14 @@
 /*
- * Generates the 24 prototype levels.
+ * Generates the BoltJam level set (target: 100+ levels).
  *
- * Every accepted level has been checked by the shared solver, so each one has
- * at least one complete solution with its starting number of boxes.
+ * New PRD rules:
+ *   - At most 2 toolboxes are open at once.
+ *   - Each toolbox needs 3 matching bolts.
+ *   - Bolts without a matching open toolbox wait in a 5-hole dock.
+ *   - Every level is checked by the shared solver before it is written.
  *
  * Run: node tools/generate-levels.mjs
+ * Optional: LEVEL_COUNT=20 node tools/generate-levels.mjs
  */
 import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
@@ -16,68 +20,54 @@ const L = require('../game/js/logic.js');
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const BOUNDS = { left: 30, right: 690, top: 156, bottom: 962 };
+const LEVELS_TOTAL = Math.max(1, Number(process.env.LEVEL_COUNT) || 120);
+const TARGET_BOXES_MAX = 11;
+
+// The playable board area (stage coordinates). Keep in step with style.css.
+const BOUNDS = { left: 20, right: 700, top: 262, bottom: 952 };
 const SCREW_COLORS = L.COLORS.map((c) => c.id);
+const PLATE_SCALE = 0.9;
 
-const LEVEL_TITLES = [
-  'First Twist',
-  'Glass Garden',
-  'Tiny Rays',
-  'Four Corners',
-  'Bolt Jumble',
-  'Window Panes',
-  'Amber Hour',
-  'Petals & Pins',
-  'Sky Shelf',
-  'Tangled Glass',
-  'Loose Threads',
-  'Echo Plates',
-  'Cool Current',
-  'Violet Haze',
-  'Shard Stack',
-  'Paper Planes',
-  'Frosted Knot',
-  'Night Shift',
-  'Crystal Web',
-  'Mint Static',
-  'Prism Clash',
-  'Orbit Theory',
-  'Glitter Trap',
-  'Final Bloom'
+const OLD_TITLES = [
+  'First Twist', 'Glass Garden', 'Tiny Rays', 'Four Corners',
+  'Bolt Jumble', 'Window Panes', 'Amber Hour', 'Petals & Pins',
+  'Sky Shelf', 'Tangled Glass', 'Loose Threads', 'Echo Plates',
+  'Cool Current', 'Violet Haze', 'Shard Stack', 'Paper Planes',
+  'Frosted Knot', 'Night Shift', 'Crystal Web', 'Mint Static',
+  'Prism Clash', 'Orbit Theory', 'Glitter Trap', 'Final Bloom'
+];
+const NAME_ADJECTIVES = [
+  'Amber', 'Bold', 'Clever', 'Coral', 'Crafty', 'Crystal', 'Echo', 'Final',
+  'Frosted', 'Glass', 'Golden', 'Hidden', 'Loose', 'Lucky', 'Mint', 'Nested',
+  'Painted', 'Quiet', 'Rapid', 'Rusted', 'Secret', 'Silver', 'Steady', 'Sunken',
+  'Tangled', 'Tilted', 'Tiny', 'Twisted', 'Violet', 'Winding'
+];
+const NAME_NOUNS = [
+  'Bloom', 'Bolt', 'Bolts', 'Clash', 'Corners', 'Current', 'Drift', 'Frame',
+  'Garden', 'Haze', 'Hour', 'Jumble', 'Knot', 'Latch', 'Panel', 'Panes',
+  'Pins', 'Planes', 'Plates', 'Rays', 'Ring', 'Shelf', 'Shift', 'Spark',
+  'Stack', 'Static', 'Theory', 'Threads', 'Trap', 'Web'
 ];
 
-// Level plan
-//   1-4   : 3 colours, 4 boxes       (learn the controls)
-//   5-14  : 4 colours, 3 boxes       (the squeeze starts)
-//   15-24 : 5 colours, 4 boxes       (new colour, bigger stacks)
-// The "squeeze" levels (more colours than boxes) are the strategic heart of
-// the game. Every accepted level still has a checked no-ad solution.
-const PLAN = [
-  { colors: 3, plates: 4, boxes: 4 },
-  { colors: 3, plates: 4, boxes: 4 },
-  { colors: 3, plates: 5, boxes: 4 },
-  { colors: 3, plates: 5, boxes: 4 },
-  { colors: 4, plates: 5, boxes: 3 },
-  { colors: 4, plates: 5, boxes: 3 },
-  { colors: 4, plates: 6, boxes: 3 },
-  { colors: 4, plates: 6, boxes: 3 },
-  { colors: 4, plates: 6, boxes: 3 },
-  { colors: 4, plates: 6, boxes: 3 },
-  { colors: 4, plates: 7, boxes: 3 },
-  { colors: 4, plates: 7, boxes: 3 },
-  { colors: 4, plates: 7, boxes: 3 },
-  { colors: 4, plates: 7, boxes: 3 },
-  { colors: 5, plates: 7, boxes: 4 },
-  { colors: 5, plates: 7, boxes: 4 },
-  { colors: 5, plates: 7, boxes: 4 },
-  { colors: 5, plates: 7, boxes: 4 },
-  { colors: 5, plates: 8, boxes: 4 },
-  { colors: 5, plates: 8, boxes: 4 },
-  { colors: 5, plates: 8, boxes: 4 },
-  { colors: 5, plates: 8, boxes: 4 },
-  { colors: 5, plates: 8, boxes: 4 },
-  { colors: 5, plates: 8, boxes: 4 }
-];
+function makeTitles(count) {
+  const titles = OLD_TITLES.slice(0, count);
+  const used = new Set(titles);
+  let i = 0;
+  while (titles.length < count) {
+    const adjective = NAME_ADJECTIVES[i % NAME_ADJECTIVES.length];
+    const noun = NAME_NOUNS[Math.floor(i / NAME_ADJECTIVES.length) % NAME_NOUNS.length];
+    let title = `${adjective} ${noun}`;
+    if (used.has(title)) title = `${adjective} ${noun} ${Math.floor(i / (NAME_ADJECTIVES.length * NAME_NOUNS.length)) + 1}`;
+    if (!used.has(title)) {
+      used.add(title);
+      titles.push(title);
+    }
+    i += 1;
+  }
+  return titles;
+}
+
+const LEVEL_TITLES = makeTitles(LEVELS_TOTAL);
 
 function shuffle(rng, array) {
   for (let i = array.length - 1; i > 0; i -= 1) {
@@ -88,35 +78,37 @@ function shuffle(rng, array) {
 }
 
 function plateTemplate(rng, isUpper) {
+  let template;
   if (!isUpper && rng() < 0.3) {
-    return {
+    template = {
       type: 'card',
       w: Math.round(152 + rng() * 62),
       h: Math.round(108 + rng() * 44),
       screws: 4,
       radius: 27
     };
+  } else {
+    const w = isUpper ? Math.round(176 + rng() * 112) : Math.round(212 + rng() * 116);
+    const h = Math.round(66 + rng() * 24);
+    const screws = L.weightedPick(rng, [
+      [2, 0.2],
+      [3, 0.5],
+      [4, 0.3]
+    ]);
+    template = { type: 'bar', w, h, screws, radius: Math.round(h / 2) };
   }
-  const w = isUpper ? Math.round(176 + rng() * 112) : Math.round(212 + rng() * 116);
-  const h = Math.round(66 + rng() * 24);
-  const screws = L.weightedPick(rng, [
-    [2, 0.2],
-    [3, 0.5],
-    [4, 0.3]
-  ]);
   return {
-    type: 'bar',
-    w,
-    h,
-    screws,
-    radius: Math.round(h / 2)
+    ...template,
+    w: Math.round(template.w * PLATE_SCALE),
+    h: Math.round(template.h * PLATE_SCALE),
+    radius: Math.round(template.radius * PLATE_SCALE)
   };
 }
 
 function makeScrewPositions(template) {
   const { w, h, type, screws } = template;
   if (type === 'card') {
-    const inset = 26;
+    const inset = Math.round(26 * PLATE_SCALE);
     return [
       { x: inset, y: inset },
       { x: w - inset, y: inset },
@@ -182,20 +174,13 @@ function pointInsideRuntime(rt, wx, wy) {
   return ddx * ddx + ddy * ddy <= r * r + 1e-6;
 }
 
-// Four anchor zones. A level is built from 2-4 small clusters placed in these
-// zones, which keeps the glass spread across the board instead of piled up.
+// Keep the board split into quadrants so plates spread across the screen.
 const QUADRANTS = [
-  { x: 215, y: 365 },
-  { x: 505, y: 365 },
-  { x: 215, y: 790 },
-  { x: 505, y: 790 }
+  { x: 205, y: 430 },
+  { x: 515, y: 430 },
+  { x: 205, y: 800 },
+  { x: 515, y: 800 }
 ];
-
-function clusterCountFor(plateCount) {
-  if (plateCount <= 3) return 2;
-  if (plateCount <= 6) return 3;
-  return 4;
-}
 
 function chooseQuadrants(rng, count) {
   if (count >= 4) return [0, 1, 2, 3];
@@ -203,7 +188,6 @@ function chooseQuadrants(rng, count) {
     const skip = Math.floor(rng() * 4);
     return [0, 1, 2, 3].filter((i) => i !== skip);
   }
-  // Two clusters: use a diagonal pair so the level still spans the board.
   return rng() < 0.5 ? [0, 3] : [1, 2];
 }
 
@@ -223,19 +207,15 @@ function makePlate(rng, isUpper) {
 }
 
 function placeBase(plate, center, rng) {
-  for (let attempt = 0; attempt < 70; attempt += 1) {
-    plate.x = Math.round(center.x + (rng() - 0.5) * 44);
-    plate.y = Math.round(center.y + (rng() - 0.5) * 44);
-    plate.rot = Math.round((rng() - 0.5) * (plate.type === 'card' ? 42 : 64));
+  for (let attempt = 0; attempt < 90; attempt += 1) {
+    plate.x = Math.round(center.x + (rng() - 0.5) * 46);
+    plate.y = Math.round(center.y + (rng() - 0.5) * 46);
+    plate.rot = Math.round((rng() - 0.5) * (plate.type === 'card' ? 42 : 60));
     if (aabbFits(plate)) return true;
   }
   return false;
 }
 
-/**
- * Place the second plate of a cluster. It sits near its base plate and is
- * scored on how many lower bolts it covers, which creates the glass layering.
- */
 function placeUpper(plate, basePlate, existing, rng) {
   const baseScrews = worldScrewPositions(basePlate);
   const allLowerScrews = existing.flatMap(worldScrewPositions);
@@ -243,12 +223,12 @@ function placeUpper(plate, basePlate, existing, rng) {
   let best = null;
   let bestCovers = -1;
 
-  for (let attempt = 0; attempt < 100; attempt += 1) {
+  for (let attempt = 0; attempt < 110; attempt += 1) {
     const angle = rng() * Math.PI * 2;
-    const distance = 26 + rng() * 120;
+    const distance = 24 + rng() * 110;
     plate.x = Math.round(basePlate.x + Math.cos(angle) * distance);
     plate.y = Math.round(basePlate.y + Math.sin(angle) * distance);
-    plate.rot = Math.round((rng() - 0.5) * 64);
+    plate.rot = Math.round((rng() - 0.5) * 60);
     if (!aabbFits(plate)) continue;
 
     const rt = runtimeFor(plate);
@@ -271,29 +251,20 @@ function placeUpper(plate, basePlate, existing, rng) {
   return true;
 }
 
-function assignColors(screws, colorIds, rng) {
-  const total = screws.length;
-  const n = colorIds.length;
-  if (total < n * 3) return null;
-  const counts = new Array(n).fill(Math.floor(total / n));
-  let extra = total - counts.reduce((a, b) => a + b, 0);
-  const order = shuffle(rng, [...Array(n).keys()]);
-  for (let i = 0; i < extra; i += 1) counts[order[i % n]] += 1;
-  const pool = [];
-  colorIds.forEach((color, index) => {
-    for (let i = 0; i < counts[index]; i += 1) pool.push(color);
-  });
-  shuffle(rng, pool);
-  return pool;
+function clusterCountFor(plan, plateCount) {
+  if (plan.layerMode === 'flat') return plateCount;
+  if (plan.layerMode === 'two') return Math.max(1, Math.ceil(plateCount / 2));
+  if (plateCount <= 4) return 2;
+  if (plateCount <= 8) return 3;
+  return 4;
 }
 
 function generateLayout(plan, rng) {
+  const targetScrews = plan.boxes * L.BOX_CAPACITY;
   const plateCount = plan.plates;
-  const clusterCount = clusterCountFor(plateCount);
+  const clusterCount = clusterCountFor(plan, plateCount);
   const quadrantIndices = chooseQuadrants(rng, clusterCount);
 
-  // Split the plates between clusters, then shuffle which cluster gets the
-  // extra plate so two levels with the same count still look different.
   const counts = new Array(clusterCount).fill(Math.floor(plateCount / clusterCount));
   let extra = plateCount - counts.reduce((a, b) => a + b, 0);
   const countOrder = shuffle(rng, [...Array(clusterCount).keys()]);
@@ -310,11 +281,10 @@ function generateLayout(plan, rng) {
   const plates = [];
   for (const cluster of clusters) {
     const center = {
-      x: cluster.center.x + (rng() - 0.5) * 26,
-      y: cluster.center.y + (rng() - 0.5) * 26
+      x: cluster.center.x + (rng() - 0.5) * 22,
+      y: cluster.center.y + (rng() - 0.5) * 22
     };
     let previous = null;
-
     for (let k = 0; k < cluster.plateCount; k += 1) {
       const plate = makePlate(rng, k > 0);
       const placed = k === 0
@@ -326,17 +296,170 @@ function generateLayout(plan, rng) {
     }
   }
 
-  const colorIds = rng() < 0.5
-    ? SCREW_COLORS.slice(0, plan.colors)
-    : shuffle(rng, [...SCREW_COLORS]).slice(0, plan.colors);
+  // Trim extra bolts so the colour counts can always be split into groups of 3.
+  let totalScrews = plates.reduce((sum, p) => sum + p.screws.length, 0);
+  if (totalScrews < targetScrews) return null;
+  for (let i = plates.length - 1; i >= 0 && totalScrews > targetScrews; i -= 1) {
+    const plate = plates[i];
+    while (plate.screws.length > 2 && totalScrews > targetScrews) {
+      plate.screws.pop();
+      totalScrews -= 1;
+    }
+  }
+  if (totalScrews !== targetScrews) return null;
+
+  // Pick distinct colours and split boxes between them (at least one each).
+  const colorIds = shuffle(rng, SCREW_COLORS.slice()).slice(0, plan.colors);
+  const boxesByColor = new Array(plan.colors).fill(1);
+  let remainingBoxes = plan.boxes - plan.colors;
+  while (remainingBoxes > 0) {
+    for (const colorIndex of shuffle(rng, [...Array(plan.colors).keys()])) {
+      if (remainingBoxes <= 0) break;
+      boxesByColor[colorIndex] += 1;
+      remainingBoxes -= 1;
+    }
+  }
+
   const flatScrews = plates.flatMap((p) => p.screws);
-  const colors = assignColors(flatScrews, colorIds, rng);
-  if (!colors) return null;
-  flatScrews.forEach((s, i) => {
-    s.color = colors[i];
+  const pool = [];
+  colorIds.forEach((color, index) => {
+    for (let i = 0; i < boxesByColor[index] * L.BOX_CAPACITY; i += 1) pool.push(color);
+  });
+  shuffle(rng, pool);
+  if (pool.length !== flatScrews.length) return null;
+  flatScrews.forEach((screw, index) => {
+    screw.color = pool[index];
   });
 
-  return { plates, colorIds, flatScrews };
+  const queueMode = plan.queueMode === 'mixed'
+    ? ['interleave', 'random', 'grouped'][Math.floor(rng() * 3)]
+    : plan.queueMode;
+  const boxQueue = buildBoxQueue(colorIds, boxesByColor, queueMode, rng);
+  const colorList = colorIds.filter((color, index) => boxesByColor[index] > 0);
+
+  return { plates, colorIds: colorList, boxQueue };
+}
+
+function buildBoxQueue(colorIds, boxesByColor, mode, rng) {
+  const total = boxesByColor.reduce((a, b) => a + b, 0);
+  if (mode === 'interleave') {
+    const stacks = colorIds.map((color, index) => new Array(boxesByColor[index]).fill(color));
+    const queue = [];
+    const order = shuffle(rng, [...Array(colorIds.length).keys()]);
+    while (queue.length < total) {
+      for (const i of order) {
+        if (stacks[i].length) queue.push(stacks[i].pop());
+        if (queue.length >= total) break;
+      }
+    }
+    return queue;
+  }
+  if (mode === 'grouped') {
+    const queue = [];
+    for (const color of shuffle(rng, colorIds.slice())) {
+      const index = colorIds.indexOf(color);
+      for (let i = 0; i < boxesByColor[index]; i += 1) queue.push(color);
+    }
+    return queue;
+  }
+  const tokens = [];
+  colorIds.forEach((color, index) => {
+    for (let i = 0; i < boxesByColor[index]; i += 1) tokens.push(color);
+  });
+  return shuffle(rng, tokens);
+}
+
+function planForLevel(id) {
+  if (id <= 3) {
+    const boxes = id === 3 ? 4 : 3;
+    return {
+      colors: 2,
+      boxes,
+      plates: boxes,
+      layerMode: 'flat',
+      minHidden: 0,
+      requireNoHidden: true,
+      queueMode: 'interleave',
+      randomRange: [0.8, 1.01]
+    };
+  }
+  if (id <= 10) {
+    const colors = id <= 6 ? 3 : 4;
+    const boxesTable = { 4: 4, 5: 5, 6: 5, 7: 5, 8: 6, 9: 6, 10: 7 };
+    const boxes = boxesTable[id];
+    return {
+      colors,
+      boxes,
+      plates: boxes,
+      layerMode: 'two',
+      minHidden: 2,
+      queueMode: id <= 6 ? 'interleave' : 'mixed',
+      randomRange: [0.35, 1.01]
+    };
+  }
+  if (id <= 25) {
+    const colors = 4;
+    const boxes = 6 + Math.floor((id - 11) / 4);
+    return {
+      colors,
+      boxes,
+      plates: boxes,
+      layerMode: 'deep',
+      minHidden: 3,
+      queueMode: 'mixed',
+      randomRange: [0.15, 0.98]
+    };
+  }
+  if (id <= 45) {
+    const colors = 5;
+    const boxes = 7 + Math.floor((id - 26) / 5);
+    return {
+      colors,
+      boxes,
+      plates: boxes,
+      layerMode: 'deep',
+      minHidden: 3,
+      queueMode: 'mixed',
+      randomRange: [0.1, 0.95]
+    };
+  }
+  if (id <= 70) {
+    const colors = 5;
+    const boxes = 8 + Math.floor((id - 46) / 7);
+    return {
+      colors,
+      boxes,
+      plates: boxes,
+      layerMode: 'deep',
+      minHidden: 4,
+      queueMode: 'mixed',
+      randomRange: [0.07, 0.92]
+    };
+  }
+  if (id <= 90) {
+    const colors = 6;
+    const boxes = 9 + Math.floor((id - 71) / 7);
+    return {
+      colors,
+      boxes,
+      plates: boxes,
+      layerMode: 'deep',
+      minHidden: 4,
+      queueMode: 'interleave',
+      randomRange: [0, 1.01]
+    };
+  }
+  const colors = 6;
+  const boxes = id <= 100 ? 10 : Math.min(TARGET_BOXES_MAX, 11);
+  return {
+    colors,
+    boxes,
+    plates: Math.min(boxes, 10),
+    layerMode: 'deep',
+    minHidden: 5,
+    queueMode: 'interleave',
+    randomRange: [0, 1.01]
+  };
 }
 
 function countInitialExposure(level) {
@@ -348,56 +471,41 @@ function countInitialExposure(level) {
   return { ctx, exposed, hidden, exposedColors };
 }
 
-function allColorsRemoved(ctx, removed) {
-  for (let i = 0; i < removed.length; i += 1) if (!removed[i]) return false;
-  return true;
-}
-
-/**
- * A deterministic random-player estimate. It is not a human playtest, but it
- * is a useful filter: if random legal moves almost always finish the level,
- * there is very little box pressure; if they almost never do, the level is
- * probably too punishing for a casual first game.
- */
-function estimateRandomWinRate(ctx, boxSlots, seed, trials) {
+function estimateRandomWinRate(ctx, capacity, seed, trials) {
   const rng = L.makeRng(seed);
   let wins = 0;
   for (let t = 0; t < trials; t += 1) {
-    let removed = L.freshRemoved(ctx);
-    let boxes = L.freshBoxes(boxSlots);
+    let state = L.freshState(ctx, { capacity });
     let finished = false;
     for (let move = 0; move < ctx.screws.length + 1; move += 1) {
-      if (allColorsRemoved(ctx, removed)) {
+      const status = L.statusFor(ctx, state);
+      if (status === 'won') {
         finished = true;
         break;
       }
+      if (status !== 'playing') break;
+      const active = L.activeBoxIndices(ctx, state);
       const legal = [];
       for (let i = 0; i < ctx.screws.length; i += 1) {
-        if (removed[i] || !L.isExposed(ctx, i, removed)) continue;
-        if (L.findBoxSlot(boxes, ctx.screws[i].color) !== -1) legal.push(i);
+        if (state.removed[i] || !L.isExposed(ctx, i, state.removed)) continue;
+        const color = ctx.screws[i].color;
+        const matches = active.some((bi) => ctx.boxQueue[bi] === color);
+        if (matches || state.dock.length < state.capacity) legal.push(i);
       }
-      if (legal.length === 0) break;
+      if (!legal.length) break;
       const pick = legal[Math.floor(rng() * legal.length)];
-      const next = L.nextStateForMove(ctx, removed, boxes, pick);
-      removed = next.removed;
-      boxes = next.boxes;
+      const result = L.applyMove(ctx, state, pick);
+      if (!result) break;
+      state = result.state;
     }
     if (finished) wins += 1;
   }
   return wins / trials;
 }
 
-function randomWinRateRange(id) {
-  if (id <= 4) return [0, 1.01];
-  if (id <= 10) return [0.4, 0.97];
-  if (id <= 14) return [0.25, 0.92];
-  if (id <= 18) return [0.35, 0.94];
-  if (id <= 21) return [0.22, 0.9];
-  return [0.15, 0.82];
-}
-
-function tryGenerateLevel(id, plan, attemptBase) {
-  for (let attempt = 0; attempt < 400; attempt += 1) {
+function tryGenerateLevel(id, plan, attemptBase, name) {
+  const targetScrews = plan.boxes * L.BOX_CAPACITY;
+  for (let attempt = 0; attempt < 700; attempt += 1) {
     const seed = attemptBase + attempt * 7919;
     const rng = L.makeRng(seed);
     const layout = generateLayout(plan, rng);
@@ -405,33 +513,36 @@ function tryGenerateLevel(id, plan, attemptBase) {
 
     const level = {
       id,
-      name: LEVEL_TITLES[id - 1] || `Level ${id}`,
-      boxSlots: plan.boxes,
+      name,
       colors: layout.colorIds,
       seed,
+      boxQueue: layout.boxQueue,
       plates: layout.plates
     };
 
+    const validation = L.validateLevelData(level);
+    if (!validation.ok) continue;
+
     const info = countInitialExposure(level);
-    const minHidden = id <= 4 ? 1 : id <= 10 ? 2 : id >= 19 ? 4 : 3;
+    if (info.ctx.screws.length !== targetScrews) continue;
     if (info.exposed.length < 2) continue;
-    if (info.hidden < minHidden) continue;
     if (info.exposedColors.size < 2) continue;
+    if (plan.requireNoHidden && info.hidden !== 0) continue;
+    if (info.hidden < (plan.minHidden || 0)) continue;
 
-    // For squeeze levels, expose enough colours that the box choice matters.
-    if (plan.colors > plan.boxes) {
-      const colourTarget = id >= 19 ? plan.colors : Math.min(plan.colors, 4);
-      if (info.exposedColors.size < colourTarget) continue;
-    }
-
-    const solved = L.solve(info.ctx, L.freshRemoved(info.ctx), L.freshBoxes(plan.boxes), {
-      nodeLimit: 180000,
-      timeLimitMs: 2500
+    const solved = L.solve(info.ctx, L.freshState(info.ctx), {
+      nodeLimit: 200000,
+      timeLimitMs: 2600
     });
     if (!solved.found) continue;
 
-    const randomWinRate = estimateRandomWinRate(info.ctx, plan.boxes, seed ^ 0x51ed270b, 180);
-    const [minWin, maxWin] = randomWinRateRange(id);
+    const randomWinRate = estimateRandomWinRate(
+      info.ctx,
+      info.ctx.dockCapacity,
+      seed ^ 0x51ed270b,
+      80
+    );
+    const [minWin, maxWin] = plan.randomRange || [0, 1.01];
     if (randomWinRate < minWin || randomWinRate > maxWin) continue;
 
     return {
@@ -439,12 +550,14 @@ function tryGenerateLevel(id, plan, attemptBase) {
       attempts: attempt + 1,
       stats: {
         screws: info.ctx.screws.length,
-        exposed: info.exposed.length,
+        boxes: level.boxQueue.length,
+        colors: plan.colors,
         hidden: info.hidden,
         exposedColors: info.exposedColors.size,
         solutionMoves: solved.solution.length,
         solverNodes: solved.nodes,
-        randomWinRate: Number(randomWinRate.toFixed(3))
+        randomWinRate: Number(randomWinRate.toFixed(3)),
+        queueMode: plan.queueMode
       }
     };
   }
@@ -455,24 +568,32 @@ function main() {
   const levels = [];
   const report = [];
   const started = Date.now();
-  for (let i = 0; i < PLAN.length; i += 1) {
+  console.log(`Generating ${LEVELS_TOTAL} levels...`);
+  for (let i = 0; i < LEVELS_TOTAL; i += 1) {
     const id = i + 1;
-    const result = tryGenerateLevel(id, PLAN[i], 1000000 + id * 100000);
+    const plan = planForLevel(id);
+    const result = tryGenerateLevel(id, plan, 1000000 + id * 100000, LEVEL_TITLES[i]);
     levels.push(result.level);
     report.push({ id, attempts: result.attempts, ...result.stats });
     console.log(
-      `Level ${String(id).padStart(2, '0')}  ${result.level.name.padEnd(14)}  ` +
-      `${result.stats.screws} bolts  ${result.stats.hidden} hidden  ` +
-      `${result.stats.exposedColors} colours open  ${result.level.boxSlots} boxes  ` +
-      `random=${result.stats.randomWinRate.toFixed(2)}  ${result.attempts} tries  ` +
-      `${result.stats.solverNodes} solver nodes`
+      `Level ${String(id).padStart(3, '0')}  ${result.level.name.padEnd(16)}  ` +
+      `${result.stats.screws} bolts  ${result.stats.boxes} boxes  ` +
+      `${result.stats.colors} colours  ${result.stats.hidden} hidden  ` +
+      `random=${result.stats.randomWinRate.toFixed(2)}  ` +
+      `${result.attempts} tries  ${result.stats.solverNodes} nodes`
     );
   }
 
   const payload = {
-    version: 1,
-    generatedAt: '2026-12-15',
+    version: 2,
+    generatedAt: new Date().toISOString().slice(0, 10),
     title: 'BoltJam: Color Screw Puzzle',
+    rules: {
+      boxCapacity: L.BOX_CAPACITY,
+      openBoxes: L.OPEN_BOXES,
+      dockCapacity: L.DOCK_CAPACITY,
+      maxDockCapacity: L.MAX_DOCK_CAPACITY
+    },
     levels
   };
 
@@ -498,7 +619,15 @@ function main() {
   writeFileSync(outPath, content, 'utf8');
   writeFileSync(
     path.join(ROOT, 'tools', 'levels-report.json'),
-    JSON.stringify({ generatedAt: payload.generatedAt, seconds: ((Date.now() - started) / 1000).toFixed(1), report }, null, 2) + '\n',
+    JSON.stringify(
+      {
+        generatedAt: payload.generatedAt,
+        seconds: ((Date.now() - started) / 1000).toFixed(1),
+        report
+      },
+      null,
+      2
+    ) + '\n',
     'utf8'
   );
   console.log(`\nWrote ${levels.length} levels in ${((Date.now() - started) / 1000).toFixed(1)}s`);

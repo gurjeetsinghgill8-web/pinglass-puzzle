@@ -14,136 +14,108 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   return {
-  "version": 1,
+  "version": 2,
   "generatedAt": "2026-12-15",
   "title": "BoltJam: Color Screw Puzzle",
+  "rules": {
+    "boxCapacity": 3,
+    "openBoxes": 2,
+    "dockCapacity": 5,
+    "maxDockCapacity": 6
+  },
   "levels": [
     {
       "id": 1,
       "name": "First Twist",
-      "boxSlots": 4,
       "colors": [
-        "amber",
-        "violet",
-        "lime"
+        "teal",
+        "pink"
       ],
       "seed": 1100000,
+      "boxQueue": [
+        "teal",
+        "pink",
+        "teal"
+      ],
       "plates": [
         {
           "type": "bar",
-          "x": 514,
-          "y": 358,
-          "w": 243,
-          "h": 85,
+          "x": 526,
+          "y": 421,
+          "w": 219,
+          "h": 77,
           "rot": 0,
-          "radius": 43,
+          "radius": 39,
           "tint": 2,
           "screws": [
             {
-              "x": 44,
-              "y": 43,
-              "color": "lime"
+              "x": 39,
+              "y": 39,
+              "color": "teal"
             },
             {
-              "x": 122,
-              "y": 43,
-              "color": "amber"
+              "x": 110,
+              "y": 39,
+              "color": "teal"
             },
             {
-              "x": 199,
-              "y": 43,
-              "color": "lime"
+              "x": 180,
+              "y": 39,
+              "color": "teal"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 205,
-          "y": 361,
-          "w": 308,
-          "h": 85,
-          "rot": 2,
-          "radius": 43,
+          "x": 193,
+          "y": 423,
+          "w": 277,
+          "h": 77,
+          "rot": 1,
+          "radius": 39,
           "tint": 2,
           "screws": [
             {
-              "x": 37,
-              "y": 43,
-              "color": "amber"
+              "x": 33,
+              "y": 39,
+              "color": "pink"
             },
             {
-              "x": 114,
-              "y": 43,
-              "color": "lime"
+              "x": 102,
+              "y": 39,
+              "color": "teal"
             },
             {
-              "x": 194,
-              "y": 43,
-              "color": "amber"
+              "x": 175,
+              "y": 39,
+              "color": "pink"
             },
             {
-              "x": 271,
-              "y": 43,
-              "color": "violet"
+              "x": 244,
+              "y": 39,
+              "color": "teal"
             }
           ]
         },
         {
           "type": "card",
-          "x": 488,
-          "y": 802,
-          "w": 161,
-          "h": 138,
+          "x": 499,
+          "y": 815,
+          "w": 145,
+          "h": 124,
           "rot": 19,
-          "radius": 27,
+          "radius": 24,
           "tint": 3,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "amber"
+              "x": 23,
+              "y": 23,
+              "color": "pink"
             },
             {
-              "x": 135,
-              "y": 26,
-              "color": "violet"
-            },
-            {
-              "x": 26,
-              "y": 112,
-              "color": "violet"
-            },
-            {
-              "x": 135,
-              "y": 112,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 473,
-          "y": 762,
-          "w": 207,
-          "h": 71,
-          "rot": 1,
-          "radius": 36,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 37,
-              "y": 36,
-              "color": "lime"
-            },
-            {
-              "x": 104,
-              "y": 36,
-              "color": "violet"
-            },
-            {
-              "x": 170,
-              "y": 36,
-              "color": "amber"
+              "x": 122,
+              "y": 23,
+              "color": "teal"
             }
           ]
         }
@@ -152,123 +124,94 @@
     {
       "id": 2,
       "name": "Glass Garden",
-      "boxSlots": 4,
       "colors": [
-        "coral",
         "amber",
-        "lime"
+        "coral"
       ],
       "seed": 1200000,
+      "boxQueue": [
+        "amber",
+        "coral",
+        "amber"
+      ],
       "plates": [
         {
           "type": "bar",
-          "x": 486,
-          "y": 795,
-          "w": 226,
-          "h": 67,
-          "rot": 12,
-          "radius": 34,
+          "x": 496,
+          "y": 803,
+          "w": 203,
+          "h": 60,
+          "rot": 11,
+          "radius": 31,
           "tint": 1,
           "screws": [
             {
-              "x": 41,
-              "y": 34,
+              "x": 37,
+              "y": 30,
               "color": "amber"
             },
             {
-              "x": 113,
-              "y": 34,
-              "color": "lime"
+              "x": 102,
+              "y": 30,
+              "color": "amber"
             },
             {
-              "x": 185,
-              "y": 34,
-              "color": "coral"
+              "x": 166,
+              "y": 30,
+              "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 525,
-          "y": 362,
-          "w": 323,
-          "h": 87,
-          "rot": -31,
-          "radius": 44,
+          "x": 535,
+          "y": 425,
+          "w": 291,
+          "h": 78,
+          "rot": -29,
+          "radius": 40,
           "tint": 3,
           "screws": [
             {
-              "x": 81,
-              "y": 44,
-              "color": "lime"
+              "x": 73,
+              "y": 39,
+              "color": "amber"
             },
             {
-              "x": 242,
-              "y": 44,
+              "x": 218,
+              "y": 39,
               "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 485,
-          "y": 306,
-          "w": 278,
-          "h": 72,
-          "rot": 13,
-          "radius": 36,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 33,
-              "y": 36,
-              "color": "lime"
-            },
-            {
-              "x": 103,
-              "y": 36,
-              "color": "amber"
-            },
-            {
-              "x": 175,
-              "y": 36,
-              "color": "lime"
-            },
-            {
-              "x": 245,
-              "y": 36,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "card",
-          "x": 213,
-          "y": 383,
-          "w": 173,
-          "h": 131,
-          "rot": -17,
-          "radius": 27,
-          "tint": 1,
+          "x": 199,
+          "y": 425,
+          "w": 214,
+          "h": 80,
+          "rot": -16,
+          "radius": 41,
+          "tint": 0,
           "screws": [
             {
               "x": 26,
-              "y": 26,
-              "color": "lime"
-            },
-            {
-              "x": 147,
-              "y": 26,
+              "y": 40,
               "color": "coral"
             },
             {
-              "x": 26,
-              "y": 105,
+              "x": 79,
+              "y": 40,
               "color": "coral"
             },
             {
-              "x": 147,
-              "y": 105,
+              "x": 135,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 188,
+              "y": 40,
               "color": "coral"
             }
           ]
@@ -278,151 +221,123 @@
     {
       "id": 3,
       "name": "Tiny Rays",
-      "boxSlots": 4,
       "colors": [
-        "amber",
-        "teal",
-        "lime"
+        "lime",
+        "coral"
       ],
       "seed": 1300000,
+      "boxQueue": [
+        "lime",
+        "coral",
+        "lime",
+        "coral"
+      ],
       "plates": [
         {
-          "type": "bar",
-          "x": 517,
-          "y": 784,
-          "w": 226,
-          "h": 80,
-          "rot": 3,
-          "radius": 40,
+          "type": "card",
+          "x": 209,
+          "y": 799,
+          "w": 168,
+          "h": 117,
+          "rot": 2,
+          "radius": 24,
           "tint": 4,
           "screws": [
             {
-              "x": 41,
-              "y": 40,
-              "color": "amber"
+              "x": 23,
+              "y": 23,
+              "color": "lime"
             },
             {
-              "x": 113,
-              "y": 40,
-              "color": "amber"
+              "x": 145,
+              "y": 23,
+              "color": "lime"
             },
             {
-              "x": 185,
-              "y": 40,
-              "color": "teal"
+              "x": 23,
+              "y": 94,
+              "color": "lime"
+            },
+            {
+              "x": 145,
+              "y": 94,
+              "color": "lime"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 470,
-          "y": 806,
-          "w": 277,
-          "h": 81,
-          "rot": 20,
-          "radius": 41,
+          "x": 546,
+          "y": 782,
+          "w": 294,
+          "h": 68,
+          "rot": -29,
+          "radius": 34,
           "tint": 4,
           "screws": [
             {
-              "x": 33,
-              "y": 41,
-              "color": "amber"
+              "x": 53,
+              "y": 34,
+              "color": "coral"
             },
             {
-              "x": 102,
-              "y": 41,
-              "color": "amber"
+              "x": 147,
+              "y": 34,
+              "color": "coral"
             },
             {
-              "x": 175,
-              "y": 41,
-              "color": "teal"
-            },
-            {
-              "x": 244,
-              "y": 41,
-              "color": "amber"
+              "x": 241,
+              "y": 34,
+              "color": "coral"
             }
           ]
         },
         {
           "type": "card",
-          "x": 246,
-          "y": 335,
-          "w": 189,
-          "h": 141,
-          "rot": 2,
-          "radius": 27,
+          "x": 215,
+          "y": 433,
+          "w": 188,
+          "h": 100,
+          "rot": -19,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 165,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 77,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 504,
+          "y": 432,
+          "w": 277,
+          "h": 74,
+          "rot": 9,
+          "radius": 37,
           "tint": 1,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
+              "x": 33,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 102,
+              "y": 37,
               "color": "lime"
-            },
-            {
-              "x": 163,
-              "y": 26,
-              "color": "lime"
-            },
-            {
-              "x": 26,
-              "y": 115,
-              "color": "lime"
-            },
-            {
-              "x": 163,
-              "y": 115,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 197,
-          "y": 303,
-          "w": 251,
-          "h": 77,
-          "rot": 1,
-          "radius": 39,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 63,
-              "y": 39,
-              "color": "lime"
-            },
-            {
-              "x": 188,
-              "y": 39,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 231,
-          "y": 802,
-          "w": 282,
-          "h": 80,
-          "rot": -28,
-          "radius": 40,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 51,
-              "y": 40,
-              "color": "teal"
-            },
-            {
-              "x": 141,
-              "y": 40,
-              "color": "amber"
-            },
-            {
-              "x": 231,
-              "y": 40,
-              "color": "teal"
             }
           ]
         }
@@ -431,156 +346,124 @@
     {
       "id": 4,
       "name": "Four Corners",
-      "boxSlots": 4,
       "colors": [
-        "teal",
         "amber",
-        "violet"
+        "teal",
+        "coral"
       ],
-      "seed": 1400000,
+      "seed": 1415838,
+      "boxQueue": [
+        "amber",
+        "teal",
+        "coral",
+        "coral"
+      ],
       "plates": [
         {
           "type": "card",
-          "x": 484,
-          "y": 364,
-          "w": 175,
-          "h": 142,
-          "rot": -20,
-          "radius": 27,
+          "x": 195,
+          "y": 805,
+          "w": 176,
+          "h": 126,
+          "rot": 17,
+          "radius": 24,
           "tint": 4,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "violet"
+              "x": 23,
+              "y": 23,
+              "color": "coral"
             },
             {
-              "x": 149,
-              "y": 26,
+              "x": 153,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 103,
+              "color": "amber"
+            },
+            {
+              "x": 153,
+              "y": 103,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 186,
+          "y": 778,
+          "w": 233,
+          "h": 71,
+          "rot": -1,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 42,
+              "y": 36,
               "color": "teal"
             },
             {
-              "x": 26,
-              "y": 116,
+              "x": 117,
+              "y": 36,
               "color": "amber"
             },
             {
-              "x": 149,
-              "y": 116,
-              "color": "violet"
+              "x": 191,
+              "y": 36,
+              "color": "coral"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 520,
-          "y": 412,
-          "w": 207,
-          "h": 73,
-          "rot": 0,
-          "radius": 37,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 37,
-              "y": 37,
-              "color": "amber"
-            },
-            {
-              "x": 104,
-              "y": 37,
-              "color": "amber"
-            },
-            {
-              "x": 170,
-              "y": 37,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 199,
-          "y": 382,
-          "w": 261,
+          "x": 516,
+          "y": 432,
+          "w": 293,
           "h": 74,
-          "rot": -11,
+          "rot": 26,
           "radius": 37,
-          "tint": 4,
+          "tint": 1,
           "screws": [
             {
-              "x": 31,
+              "x": 53,
               "y": 37,
-              "color": "teal"
+              "color": "coral"
             },
             {
-              "x": 97,
+              "x": 147,
               "y": 37,
-              "color": "amber"
+              "color": "coral"
             },
             {
-              "x": 164,
+              "x": 240,
               "y": 37,
-              "color": "amber"
-            },
-            {
-              "x": 230,
-              "y": 37,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 494,
-          "y": 785,
-          "w": 218,
-          "h": 70,
-          "rot": -20,
-          "radius": 35,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 39,
-              "y": 35,
-              "color": "teal"
-            },
-            {
-              "x": 109,
-              "y": 35,
-              "color": "teal"
-            },
-            {
-              "x": 179,
-              "y": 35,
               "color": "teal"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 452,
-          "y": 813,
-          "w": 208,
-          "h": 74,
-          "rot": 8,
-          "radius": 37,
-          "tint": 2,
+          "x": 473,
+          "y": 407,
+          "w": 183,
+          "h": 67,
+          "rot": -5,
+          "radius": 33,
+          "tint": 0,
           "screws": [
             {
-              "x": 37,
-              "y": 37,
-              "color": "violet"
+              "x": 46,
+              "y": 34,
+              "color": "amber"
             },
             {
-              "x": 104,
-              "y": 37,
-              "color": "violet"
-            },
-            {
-              "x": 171,
-              "y": 37,
-              "color": "violet"
+              "x": 137,
+              "y": 34,
+              "color": "teal"
             }
           ]
         }
@@ -589,142 +472,152 @@
     {
       "id": 5,
       "name": "Bolt Jumble",
-      "boxSlots": 3,
       "colors": [
-        "pink",
-        "coral",
-        "amber",
-        "violet"
+        "violet",
+        "lime",
+        "amber"
       ],
-      "seed": 1587109,
+      "seed": 1500000,
+      "boxQueue": [
+        "violet",
+        "amber",
+        "lime",
+        "amber",
+        "lime"
+      ],
       "plates": [
         {
           "type": "bar",
-          "x": 230,
-          "y": 367,
-          "w": 248,
-          "h": 73,
-          "rot": 31,
-          "radius": 37,
-          "tint": 2,
+          "x": 512,
+          "y": 790,
+          "w": 292,
+          "h": 60,
+          "rot": -25,
+          "radius": 31,
+          "tint": 4,
           "screws": [
             {
-              "x": 45,
-              "y": 37,
+              "x": 35,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 108,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 184,
+              "y": 30,
               "color": "amber"
             },
             {
-              "x": 124,
-              "y": 37,
+              "x": 257,
+              "y": 30,
               "color": "violet"
-            },
-            {
-              "x": 203,
-              "y": 37,
-              "color": "coral"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 311,
-          "y": 382,
+          "x": 475,
+          "y": 777,
           "w": 239,
-          "h": 88,
-          "rot": 8,
-          "radius": 44,
+          "h": 75,
+          "rot": -13,
+          "radius": 38,
           "tint": 3,
           "screws": [
             {
               "x": 60,
-              "y": 44,
-              "color": "violet"
+              "y": 38,
+              "color": "amber"
             },
             {
               "x": 179,
-              "y": 44,
-              "color": "pink"
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 229,
+          "y": 790,
+          "w": 230,
+          "h": 61,
+          "rot": 21,
+          "radius": 31,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 41,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 115,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 189,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 245,
+          "y": 818,
+          "w": 164,
+          "h": 69,
+          "rot": -10,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 20,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 61,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 103,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 144,
+              "y": 35,
+              "color": "lime"
             }
           ]
         },
         {
           "type": "card",
-          "x": 505,
-          "y": 770,
-          "w": 190,
-          "h": 143,
-          "rot": -11,
-          "radius": 27,
-          "tint": 4,
+          "x": 218,
+          "y": 401,
+          "w": 178,
+          "h": 121,
+          "rot": 16,
+          "radius": 24,
+          "tint": 3,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "pink"
+              "x": 23,
+              "y": 23,
+              "color": "lime"
             },
             {
-              "x": 164,
-              "y": 26,
-              "color": "pink"
-            },
-            {
-              "x": 26,
-              "y": 117,
-              "color": "coral"
-            },
-            {
-              "x": 164,
-              "y": 117,
-              "color": "pink"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 212,
-          "y": 793,
-          "w": 276,
-          "h": 76,
-          "rot": 13,
-          "radius": 38,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 69,
-              "y": 38,
-              "color": "amber"
-            },
-            {
-              "x": 207,
-              "y": 38,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 349,
-          "y": 781,
-          "w": 197,
-          "h": 73,
-          "rot": -9,
-          "radius": 37,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 35,
-              "y": 37,
+              "x": 155,
+              "y": 23,
               "color": "violet"
-            },
-            {
-              "x": 99,
-              "y": 37,
-              "color": "violet"
-            },
-            {
-              "x": 162,
-              "y": 37,
-              "color": "coral"
             }
           ]
         }
@@ -733,142 +626,152 @@
     {
       "id": 6,
       "name": "Window Panes",
-      "boxSlots": 3,
       "colors": [
-        "amber",
         "violet",
-        "teal",
-        "pink"
+        "pink",
+        "lime"
       ],
-      "seed": 1623757,
+      "seed": 1600000,
+      "boxQueue": [
+        "pink",
+        "lime",
+        "violet",
+        "pink",
+        "violet"
+      ],
       "plates": [
         {
           "type": "bar",
-          "x": 535,
-          "y": 801,
-          "w": 222,
-          "h": 68,
-          "rot": 7,
-          "radius": 34,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 40,
-              "y": 34,
-              "color": "pink"
-            },
-            {
-              "x": 111,
-              "y": 34,
-              "color": "teal"
-            },
-            {
-              "x": 182,
-              "y": 34,
-              "color": "pink"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 511,
-          "y": 818,
-          "w": 266,
-          "h": 85,
-          "rot": -14,
-          "radius": 43,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 67,
-              "y": 43,
-              "color": "amber"
-            },
-            {
-              "x": 200,
-              "y": 43,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 210,
-          "y": 766,
-          "w": 253,
-          "h": 76,
-          "rot": -3,
-          "radius": 38,
+          "x": 213,
+          "y": 402,
+          "w": 202,
+          "h": 77,
+          "rot": 8,
+          "radius": 39,
           "tint": 3,
           "screws": [
             {
-              "x": 46,
-              "y": 38,
+              "x": 36,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 101,
+              "y": 39,
               "color": "violet"
             },
             {
-              "x": 127,
-              "y": 38,
-              "color": "amber"
+              "x": 166,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 234,
+          "y": 421,
+          "w": 196,
+          "h": 59,
+          "rot": 27,
+          "radius": 30,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 24,
+              "y": 30,
+              "color": "violet"
             },
             {
-              "x": 207,
-              "y": 38,
+              "x": 73,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 123,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 172,
+              "y": 30,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 211,
+          "y": 788,
+          "w": 146,
+          "h": 113,
+          "rot": -14,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 123,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 90,
+              "color": "pink"
+            },
+            {
+              "x": 123,
+              "y": 90,
               "color": "violet"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 225,
-          "y": 363,
-          "w": 256,
-          "h": 90,
-          "rot": 19,
-          "radius": 45,
-          "tint": 1,
+          "x": 535,
+          "y": 434,
+          "w": 283,
+          "h": 60,
+          "rot": 21,
+          "radius": 31,
+          "tint": 2,
           "screws": [
             {
-              "x": 46,
-              "y": 45,
-              "color": "amber"
+              "x": 71,
+              "y": 30,
+              "color": "pink"
             },
             {
-              "x": 128,
-              "y": 45,
-              "color": "violet"
-            },
-            {
-              "x": 210,
-              "y": 45,
-              "color": "teal"
+              "x": 212,
+              "y": 30,
+              "color": "lime"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 244,
-          "y": 396,
-          "w": 235,
-          "h": 84,
-          "rot": -2,
-          "radius": 42,
-          "tint": 1,
+          "x": 520,
+          "y": 398,
+          "w": 179,
+          "h": 68,
+          "rot": 15,
+          "radius": 34,
+          "tint": 0,
           "screws": [
             {
-              "x": 42,
-              "y": 42,
+              "x": 32,
+              "y": 34,
               "color": "pink"
             },
             {
-              "x": 118,
-              "y": 42,
+              "x": 90,
+              "y": 34,
               "color": "pink"
-            },
-            {
-              "x": 193,
-              "y": 42,
-              "color": "teal"
             }
           ]
         }
@@ -877,193 +780,152 @@
     {
       "id": 7,
       "name": "Amber Hour",
-      "boxSlots": 3,
       "colors": [
         "coral",
         "pink",
-        "lime",
+        "amber",
         "teal"
       ],
-      "seed": 1763352,
+      "seed": 1700000,
+      "boxQueue": [
+        "pink",
+        "teal",
+        "teal",
+        "amber",
+        "coral"
+      ],
       "plates": [
         {
           "type": "card",
-          "x": 215,
-          "y": 372,
-          "w": 167,
-          "h": 147,
-          "rot": 4,
-          "radius": 27,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "coral"
-            },
-            {
-              "x": 141,
-              "y": 26,
-              "color": "coral"
-            },
-            {
-              "x": 26,
-              "y": 121,
-              "color": "lime"
-            },
-            {
-              "x": 141,
-              "y": 121,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 189,
-          "y": 320,
-          "w": 246,
-          "h": 84,
-          "rot": 22,
-          "radius": 42,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 30,
-              "y": 42,
-              "color": "teal"
-            },
-            {
-              "x": 91,
-              "y": 42,
-              "color": "lime"
-            },
-            {
-              "x": 155,
-              "y": 42,
-              "color": "pink"
-            },
-            {
-              "x": 216,
-              "y": 42,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 234,
-          "y": 824,
-          "w": 235,
-          "h": 74,
-          "rot": -31,
-          "radius": 37,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 42,
-              "y": 37,
-              "color": "coral"
-            },
-            {
-              "x": 118,
-              "y": 37,
-              "color": "pink"
-            },
-            {
-              "x": 193,
-              "y": 37,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 274,
-          "y": 827,
-          "w": 272,
-          "h": 79,
+          "x": 196,
+          "y": 450,
+          "w": 145,
+          "h": 125,
           "rot": 1,
-          "radius": 40,
-          "tint": 4,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 122,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 102,
+              "color": "coral"
+            },
+            {
+              "x": 122,
+              "y": 102,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 223,
+          "y": 476,
+          "w": 185,
+          "h": 65,
+          "rot": 7,
+          "radius": 32,
+          "tint": 2,
           "screws": [
             {
               "x": 33,
-              "y": 40,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 93,
+              "y": 33,
               "color": "pink"
             },
             {
-              "x": 101,
-              "y": 40,
+              "x": 152,
+              "y": 33,
               "color": "teal"
-            },
-            {
-              "x": 171,
-              "y": 40,
-              "color": "lime"
-            },
-            {
-              "x": 239,
-              "y": 40,
-              "color": "coral"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 497,
-          "y": 364,
-          "w": 219,
+          "x": 525,
+          "y": 408,
+          "w": 275,
           "h": 71,
-          "rot": 19,
+          "rot": -5,
           "radius": 36,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 39,
-              "y": 36,
-              "color": "teal"
-            },
-            {
-              "x": 110,
-              "y": 36,
-              "color": "coral"
-            },
-            {
-              "x": 180,
-              "y": 36,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 488,
-          "y": 316,
-          "w": 261,
-          "h": 89,
-          "rot": 26,
-          "radius": 45,
           "tint": 1,
           "screws": [
             {
-              "x": 31,
-              "y": 45,
-              "color": "lime"
+              "x": 50,
+              "y": 36,
+              "color": "coral"
             },
             {
-              "x": 97,
-              "y": 45,
-              "color": "pink"
+              "x": 138,
+              "y": 36,
+              "color": "amber"
             },
             {
-              "x": 164,
-              "y": 45,
+              "x": 226,
+              "y": 36,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 183,
+          "y": 796,
+          "w": 144,
+          "h": 106,
+          "rot": 2,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
               "color": "teal"
             },
             {
-              "x": 230,
-              "y": 45,
+              "x": 121,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 83,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 225,
+          "y": 804,
+          "w": 228,
+          "h": 72,
+          "rot": -10,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 41,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 114,
+              "y": 36,
               "color": "pink"
             }
           ]
@@ -1073,189 +935,181 @@
     {
       "id": 8,
       "name": "Petals & Pins",
-      "boxSlots": 3,
       "colors": [
-        "coral",
+        "teal",
+        "amber",
+        "violet",
+        "lime"
+      ],
+      "seed": 1815838,
+      "boxQueue": [
+        "teal",
+        "violet",
         "amber",
         "lime",
-        "teal"
+        "teal",
+        "violet"
       ],
-      "seed": 1839595,
       "plates": [
         {
+          "type": "card",
+          "x": 516,
+          "y": 824,
+          "w": 183,
+          "h": 123,
+          "rot": 7,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 160,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 100,
+              "color": "teal"
+            },
+            {
+              "x": 160,
+              "y": 100,
+              "color": "violet"
+            }
+          ]
+        },
+        {
           "type": "bar",
-          "x": 505,
-          "y": 792,
-          "w": 227,
-          "h": 76,
-          "rot": 8,
+          "x": 492,
+          "y": 849,
+          "w": 194,
+          "h": 66,
+          "rot": 18,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 97,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 159,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 509,
+          "y": 436,
+          "w": 261,
+          "h": 70,
+          "rot": -27,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 47,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 131,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 214,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 485,
+          "y": 459,
+          "w": 174,
+          "h": 75,
+          "rot": 25,
           "radius": 38,
           "tint": 3,
           "screws": [
             {
-              "x": 41,
-              "y": 38,
-              "color": "teal"
-            },
-            {
-              "x": 114,
-              "y": 38,
-              "color": "teal"
-            },
-            {
-              "x": 186,
+              "x": 44,
               "y": 38,
               "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 456,
-          "y": 793,
-          "w": 186,
-          "h": 73,
-          "rot": -14,
-          "radius": 37,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 33,
-              "y": 37,
-              "color": "coral"
             },
             {
-              "x": 93,
-              "y": 37,
-              "color": "lime"
-            },
-            {
-              "x": 153,
-              "y": 37,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 500,
-          "y": 373,
-          "w": 273,
-          "h": 87,
-          "rot": 0,
-          "radius": 44,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 33,
-              "y": 44,
-              "color": "amber"
-            },
-            {
-              "x": 101,
-              "y": 44,
-              "color": "amber"
-            },
-            {
-              "x": 172,
-              "y": 44,
-              "color": "amber"
-            },
-            {
-              "x": 240,
-              "y": 44,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 442,
-          "y": 380,
-          "w": 209,
-          "h": 77,
-          "rot": -3,
-          "radius": 39,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 38,
-              "y": 39,
-              "color": "amber"
-            },
-            {
-              "x": 105,
-              "y": 39,
-              "color": "lime"
-            },
-            {
-              "x": 171,
-              "y": 39,
-              "color": "lime"
+              "x": 131,
+              "y": 38,
+              "color": "violet"
             }
           ]
         },
         {
           "type": "card",
-          "x": 212,
-          "y": 793,
-          "w": 156,
-          "h": 141,
-          "rot": -3,
-          "radius": 27,
-          "tint": 3,
+          "x": 185,
+          "y": 424,
+          "w": 185,
+          "h": 98,
+          "rot": -16,
+          "radius": 24,
+          "tint": 4,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "lime"
-            },
-            {
-              "x": 130,
-              "y": 26,
+              "x": 23,
+              "y": 23,
               "color": "teal"
             },
             {
-              "x": 26,
-              "y": 115,
+              "x": 162,
+              "y": 23,
               "color": "teal"
             },
             {
-              "x": 130,
-              "y": 115,
-              "color": "coral"
+              "x": 23,
+              "y": 75,
+              "color": "teal"
+            },
+            {
+              "x": 162,
+              "y": 75,
+              "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 185,
-          "y": 779,
-          "w": 202,
-          "h": 77,
-          "rot": -5,
-          "radius": 39,
-          "tint": 4,
+          "x": 169,
+          "y": 374,
+          "w": 245,
+          "h": 68,
+          "rot": -21,
+          "radius": 34,
+          "tint": 0,
           "screws": [
             {
-              "x": 24,
-              "y": 39,
-              "color": "coral"
+              "x": 44,
+              "y": 34,
+              "color": "violet"
             },
             {
-              "x": 75,
-              "y": 39,
-              "color": "amber"
-            },
-            {
-              "x": 127,
-              "y": 39,
+              "x": 123,
+              "y": 34,
               "color": "teal"
-            },
-            {
-              "x": 178,
-              "y": 39,
-              "color": "coral"
             }
           ]
         }
@@ -1264,189 +1118,181 @@
     {
       "id": 9,
       "name": "Sky Shelf",
-      "boxSlots": 3,
       "colors": [
-        "coral",
+        "teal",
+        "lime",
+        "amber",
+        "violet"
+      ],
+      "seed": 1923757,
+      "boxQueue": [
         "amber",
         "lime",
-        "teal"
+        "violet",
+        "teal",
+        "amber",
+        "violet"
       ],
-      "seed": 1900000,
       "plates": [
         {
-          "type": "card",
-          "x": 512,
-          "y": 808,
-          "w": 167,
-          "h": 135,
-          "rot": -12,
-          "radius": 27,
+          "type": "bar",
+          "x": 206,
+          "y": 778,
+          "w": 285,
+          "h": 80,
+          "rot": 9,
+          "radius": 41,
           "tint": 3,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "coral"
+              "x": 51,
+              "y": 40,
+              "color": "violet"
             },
             {
-              "x": 141,
-              "y": 26,
-              "color": "amber"
+              "x": 143,
+              "y": 40,
+              "color": "violet"
             },
             {
-              "x": 26,
-              "y": 109,
-              "color": "teal"
-            },
-            {
-              "x": 141,
-              "y": 109,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 553,
-          "y": 785,
-          "w": 259,
-          "h": 70,
-          "rot": -13,
-          "radius": 35,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 47,
-              "y": 35,
-              "color": "lime"
-            },
-            {
-              "x": 130,
-              "y": 35,
-              "color": "teal"
-            },
-            {
-              "x": 212,
-              "y": 35,
+              "x": 234,
+              "y": 40,
               "color": "lime"
             }
           ]
         },
         {
-          "type": "card",
-          "x": 212,
-          "y": 780,
-          "w": 205,
-          "h": 139,
-          "rot": 3,
-          "radius": 27,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "coral"
-            },
-            {
-              "x": 179,
-              "y": 26,
-              "color": "coral"
-            },
-            {
-              "x": 26,
-              "y": 113,
-              "color": "coral"
-            },
-            {
-              "x": 179,
-              "y": 113,
-              "color": "amber"
-            }
-          ]
-        },
-        {
           "type": "bar",
-          "x": 187,
+          "x": 201,
           "y": 747,
-          "w": 230,
+          "w": 232,
+          "h": 74,
+          "rot": -22,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 42,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 116,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 190,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 188,
+          "y": 452,
+          "w": 227,
           "h": 79,
-          "rot": 14,
+          "rot": -2,
           "radius": 40,
           "tint": 2,
           "screws": [
             {
-              "x": 28,
+              "x": 27,
               "y": 40,
-              "color": "amber"
+              "color": "violet"
             },
             {
-              "x": 85,
-              "y": 40,
-              "color": "lime"
-            },
-            {
-              "x": 145,
+              "x": 84,
               "y": 40,
               "color": "lime"
             },
             {
-              "x": 202,
+              "x": 143,
               "y": 40,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 199,
-          "y": 364,
-          "w": 284,
-          "h": 74,
-          "rot": 26,
-          "radius": 37,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 34,
-              "y": 37,
-              "color": "amber"
-            },
-            {
-              "x": 105,
-              "y": 37,
-              "color": "coral"
-            },
-            {
-              "x": 179,
-              "y": 37,
               "color": "teal"
             },
             {
-              "x": 250,
-              "y": 37,
-              "color": "lime"
+              "x": 200,
+              "y": 40,
+              "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 306,
-          "y": 394,
+          "x": 213,
+          "y": 453,
           "w": 234,
-          "h": 85,
-          "rot": -15,
-          "radius": 43,
+          "h": 73,
+          "rot": 18,
+          "radius": 37,
           "tint": 1,
           "screws": [
             {
               "x": 59,
-              "y": 43,
-              "color": "teal"
+              "y": 37,
+              "color": "amber"
             },
             {
               "x": 176,
-              "y": 43,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 516,
+          "y": 815,
+          "w": 286,
+          "h": 66,
+          "rot": 29,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 51,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 143,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 235,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 447,
+          "y": 802,
+          "w": 248,
+          "h": 68,
+          "rot": -16,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 30,
+              "y": 34,
               "color": "teal"
+            },
+            {
+              "x": 92,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 156,
+              "y": 34,
+              "color": "amber"
             }
           ]
         }
@@ -1455,188 +1301,208 @@
     {
       "id": 10,
       "name": "Tangled Glass",
-      "boxSlots": 3,
       "colors": [
+        "coral",
         "pink",
-        "lime",
-        "violet",
+        "amber",
         "teal"
       ],
-      "seed": 2015838,
+      "seed": 2047514,
+      "boxQueue": [
+        "coral",
+        "pink",
+        "teal",
+        "amber",
+        "coral",
+        "pink",
+        "amber"
+      ],
       "plates": [
         {
-          "type": "bar",
-          "x": 492,
-          "y": 367,
-          "w": 317,
-          "h": 73,
-          "rot": -24,
-          "radius": 37,
-          "tint": 3,
+          "type": "card",
+          "x": 219,
+          "y": 424,
+          "w": 149,
+          "h": 132,
+          "rot": -21,
+          "radius": 24,
+          "tint": 1,
           "screws": [
             {
-              "x": 38,
-              "y": 37,
-              "color": "pink"
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 126,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 109,
+              "color": "coral"
+            },
+            {
+              "x": 126,
+              "y": 109,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 192,
+          "y": 797,
+          "w": 140,
+          "h": 122,
+          "rot": 3,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
             },
             {
               "x": 117,
-              "y": 37,
+              "y": 23,
               "color": "teal"
             },
             {
-              "x": 200,
-              "y": 37,
-              "color": "pink"
+              "x": 23,
+              "y": 99,
+              "color": "amber"
             },
             {
-              "x": 279,
-              "y": 37,
-              "color": "violet"
+              "x": 117,
+              "y": 99,
+              "color": "coral"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 518,
-          "y": 383,
-          "w": 259,
-          "h": 86,
-          "rot": -18,
-          "radius": 43,
-          "tint": 3,
+          "x": 166,
+          "y": 826,
+          "w": 211,
+          "h": 64,
+          "rot": -12,
+          "radius": 32,
+          "tint": 4,
           "screws": [
             {
-              "x": 47,
-              "y": 43,
-              "color": "teal"
+              "x": 53,
+              "y": 32,
+              "color": "pink"
             },
             {
-              "x": 130,
-              "y": 43,
-              "color": "lime"
-            },
-            {
-              "x": 212,
-              "y": 43,
+              "x": 158,
+              "y": 32,
               "color": "pink"
             }
           ]
         },
         {
           "type": "card",
-          "x": 499,
+          "x": 515,
           "y": 809,
-          "w": 205,
-          "h": 139,
-          "rot": -21,
-          "radius": 27,
-          "tint": 3,
+          "w": 139,
+          "h": 119,
+          "rot": -20,
+          "radius": 24,
+          "tint": 2,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "lime"
+              "x": 23,
+              "y": 23,
+              "color": "pink"
             },
             {
-              "x": 179,
-              "y": 26,
-              "color": "violet"
+              "x": 116,
+              "y": 23,
+              "color": "pink"
             },
             {
-              "x": 26,
-              "y": 113,
-              "color": "teal"
+              "x": 23,
+              "y": 96,
+              "color": "amber"
             },
             {
-              "x": 179,
-              "y": 113,
-              "color": "lime"
+              "x": 116,
+              "y": 96,
+              "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 504,
-          "y": 773,
-          "w": 222,
-          "h": 73,
-          "rot": -31,
-          "radius": 37,
-          "tint": 1,
+          "x": 544,
+          "y": 835,
+          "w": 206,
+          "h": 64,
+          "rot": -8,
+          "radius": 32,
+          "tint": 4,
           "screws": [
             {
-              "x": 40,
-              "y": 37,
-              "color": "violet"
+              "x": 52,
+              "y": 32,
+              "color": "amber"
             },
             {
-              "x": 111,
-              "y": 37,
-              "color": "lime"
-            },
-            {
-              "x": 182,
-              "y": 37,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "card",
-          "x": 203,
-          "y": 385,
-          "w": 174,
-          "h": 143,
-          "rot": 10,
-          "radius": 27,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "pink"
-            },
-            {
-              "x": 148,
-              "y": 26,
-              "color": "teal"
-            },
-            {
-              "x": 26,
-              "y": 117,
-              "color": "teal"
-            },
-            {
-              "x": 148,
-              "y": 117,
-              "color": "lime"
+              "x": 155,
+              "y": 32,
+              "color": "coral"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 201,
-          "y": 319,
-          "w": 183,
-          "h": 69,
-          "rot": 16,
-          "radius": 35,
-          "tint": 1,
+          "x": 512,
+          "y": 410,
+          "w": 284,
+          "h": 59,
+          "rot": 8,
+          "radius": 30,
+          "tint": 4,
           "screws": [
             {
-              "x": 33,
-              "y": 35,
-              "color": "violet"
+              "x": 51,
+              "y": 30,
+              "color": "teal"
             },
             {
-              "x": 92,
-              "y": 35,
+              "x": 142,
+              "y": 30,
               "color": "pink"
             },
             {
-              "x": 150,
-              "y": 35,
+              "x": 233,
+              "y": 30,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 562,
+          "y": 436,
+          "w": 240,
+          "h": 66,
+          "rot": 17,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 29,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 89,
+              "y": 33,
               "color": "pink"
             }
           ]
@@ -1646,201 +1512,181 @@
     {
       "id": 11,
       "name": "Loose Threads",
-      "boxSlots": 3,
       "colors": [
-        "teal",
-        "amber",
         "lime",
-        "pink"
+        "coral",
+        "violet",
+        "teal"
       ],
-      "seed": 2115838,
+      "seed": 2100000,
+      "boxQueue": [
+        "coral",
+        "lime",
+        "violet",
+        "teal",
+        "lime",
+        "violet"
+      ],
       "plates": [
         {
           "type": "bar",
-          "x": 226,
-          "y": 348,
-          "w": 291,
-          "h": 66,
-          "rot": 21,
+          "x": 206,
+          "y": 810,
+          "w": 256,
+          "h": 60,
+          "rot": 26,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 128,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 210,
+              "y": 30,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 215,
+          "y": 839,
+          "w": 167,
+          "h": 68,
+          "rot": 19,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 30,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 84,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 137,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 527,
+          "y": 823,
+          "w": 203,
+          "h": 61,
+          "rot": -8,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 37,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 102,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 166,
+              "y": 31,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 489,
+          "y": 826,
+          "w": 222,
+          "h": 74,
+          "rot": -22,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 27,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 82,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 140,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 195,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 225,
+          "y": 426,
+          "w": 237,
+          "h": 72,
+          "rot": 17,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 43,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 119,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 194,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 184,
+          "y": 437,
+          "w": 219,
+          "h": 67,
+          "rot": 13,
           "radius": 33,
           "tint": 3,
           "screws": [
             {
-              "x": 52,
-              "y": 33,
-              "color": "amber"
-            },
-            {
-              "x": 146,
-              "y": 33,
-              "color": "teal"
-            },
-            {
-              "x": 239,
-              "y": 33,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 298,
-          "y": 366,
-          "w": 234,
-          "h": 85,
-          "rot": -21,
-          "radius": 43,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 42,
-              "y": 43,
-              "color": "lime"
-            },
-            {
-              "x": 117,
-              "y": 43,
-              "color": "teal"
-            },
-            {
-              "x": 192,
-              "y": 43,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 221,
-          "y": 804,
-          "w": 215,
-          "h": 72,
-          "rot": -12,
-          "radius": 36,
-          "tint": 1,
-          "screws": [
-            {
               "x": 26,
-              "y": 36,
-              "color": "amber"
+              "y": 34,
+              "color": "coral"
             },
             {
-              "x": 80,
-              "y": 36,
-              "color": "amber"
-            },
-            {
-              "x": 135,
-              "y": 36,
-              "color": "pink"
-            },
-            {
-              "x": 189,
-              "y": 36,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 515,
-          "y": 781,
-          "w": 311,
-          "h": 90,
-          "rot": -28,
-          "radius": 45,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 78,
-              "y": 45,
-              "color": "pink"
-            },
-            {
-              "x": 233,
-              "y": 45,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 472,
-          "y": 780,
-          "w": 223,
-          "h": 86,
-          "rot": 9,
-          "radius": 43,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 27,
-              "y": 43,
-              "color": "lime"
-            },
-            {
-              "x": 83,
-              "y": 43,
-              "color": "teal"
-            },
-            {
-              "x": 140,
-              "y": 43,
-              "color": "amber"
-            },
-            {
-              "x": 196,
-              "y": 43,
-              "color": "pink"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 490,
-          "y": 383,
-          "w": 248,
-          "h": 71,
-          "rot": 23,
-          "radius": 36,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 62,
-              "y": 36,
-              "color": "pink"
-            },
-            {
-              "x": 186,
-              "y": 36,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 420,
-          "y": 305,
-          "w": 275,
-          "h": 77,
-          "rot": -29,
-          "radius": 39,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 50,
-              "y": 39,
-              "color": "pink"
-            },
-            {
-              "x": 138,
-              "y": 39,
-              "color": "lime"
-            },
-            {
-              "x": 226,
-              "y": 39,
-              "color": "teal"
+              "x": 81,
+              "y": 34,
+              "color": "violet"
             }
           ]
         }
@@ -1849,7 +1695,6 @@
     {
       "id": 12,
       "name": "Echo Plates",
-      "boxSlots": 3,
       "colors": [
         "coral",
         "amber",
@@ -1857,198 +1702,174 @@
         "teal"
       ],
       "seed": 2200000,
+      "boxQueue": [
+        "teal",
+        "lime",
+        "amber",
+        "coral",
+        "lime",
+        "amber"
+      ],
       "plates": [
         {
           "type": "bar",
-          "x": 514,
-          "y": 391,
-          "w": 260,
-          "h": 69,
-          "rot": 17,
-          "radius": 35,
+          "x": 207,
+          "y": 441,
+          "w": 262,
+          "h": 68,
+          "rot": 22,
+          "radius": 34,
           "tint": 3,
           "screws": [
             {
-              "x": 47,
-              "y": 35,
-              "color": "coral"
-            },
-            {
-              "x": 130,
-              "y": 35,
-              "color": "teal"
-            },
-            {
-              "x": 213,
-              "y": 35,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 472,
-          "y": 369,
-          "w": 209,
-          "h": 87,
-          "rot": 4,
-          "radius": 44,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 25,
-              "y": 44,
-              "color": "lime"
-            },
-            {
-              "x": 77,
-              "y": 44,
-              "color": "teal"
-            },
-            {
-              "x": 132,
-              "y": 44,
+              "x": 66,
+              "y": 34,
               "color": "amber"
             },
             {
-              "x": 184,
-              "y": 44,
-              "color": "coral"
+              "x": 197,
+              "y": 34,
+              "color": "lime"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 220,
-          "y": 336,
-          "w": 242,
-          "h": 75,
-          "rot": -26,
-          "radius": 38,
+          "x": 163,
+          "y": 449,
+          "w": 236,
+          "h": 66,
+          "rot": 12,
+          "radius": 33,
           "tint": 4,
           "screws": [
             {
-              "x": 44,
-              "y": 38,
-              "color": "teal"
+              "x": 28,
+              "y": 33,
+              "color": "amber"
             },
             {
-              "x": 121,
-              "y": 38,
-              "color": "teal"
+              "x": 87,
+              "y": 33,
+              "color": "lime"
             },
             {
-              "x": 198,
-              "y": 38,
+              "x": 149,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 208,
+              "y": 33,
               "color": "coral"
             }
           ]
         },
         {
-          "type": "bar",
-          "x": 245,
-          "y": 303,
-          "w": 209,
-          "h": 84,
-          "rot": -2,
-          "radius": 42,
+          "type": "card",
+          "x": 542,
+          "y": 421,
+          "w": 168,
+          "h": 109,
+          "rot": -5,
+          "radius": 24,
           "tint": 1,
           "screws": [
             {
-              "x": 25,
-              "y": 42,
-              "color": "amber"
-            },
-            {
-              "x": 77,
-              "y": 42,
+              "x": 23,
+              "y": 23,
               "color": "lime"
             },
             {
-              "x": 132,
-              "y": 42,
-              "color": "lime"
+              "x": 145,
+              "y": 23,
+              "color": "teal"
             },
             {
-              "x": 184,
-              "y": 42,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 218,
-          "y": 815,
-          "w": 253,
-          "h": 89,
-          "rot": 14,
-          "radius": 45,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 63,
-              "y": 45,
-              "color": "amber"
-            },
-            {
-              "x": 190,
-              "y": 45,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 538,
-          "y": 810,
-          "w": 268,
-          "h": 70,
-          "rot": 14,
-          "radius": 35,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 48,
-              "y": 35,
-              "color": "lime"
-            },
-            {
-              "x": 134,
-              "y": 35,
+              "x": 23,
+              "y": 86,
               "color": "coral"
             },
             {
-              "x": 220,
-              "y": 35,
+              "x": 145,
+              "y": 86,
               "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 570,
-          "y": 834,
-          "w": 184,
+          "x": 575,
+          "y": 412,
+          "w": 185,
+          "h": 80,
+          "rot": 11,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 22,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 68,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 117,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 163,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 497,
+          "y": 812,
+          "w": 293,
+          "h": 80,
+          "rot": -10,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 53,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 147,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 463,
+          "y": 818,
+          "w": 257,
           "h": 74,
-          "rot": -4,
+          "rot": -21,
           "radius": 37,
-          "tint": 3,
+          "tint": 0,
           "screws": [
             {
-              "x": 33,
+              "x": 31,
               "y": 37,
               "color": "amber"
             },
             {
-              "x": 92,
+              "x": 95,
               "y": 37,
-              "color": "coral"
-            },
-            {
-              "x": 151,
-              "y": 37,
-              "color": "teal"
+              "color": "amber"
             }
           ]
         }
@@ -2057,29 +1878,1546 @@
     {
       "id": 13,
       "name": "Cool Current",
-      "boxSlots": 3,
       "colors": [
-        "pink",
-        "teal",
+        "violet",
+        "coral",
         "lime",
-        "coral"
+        "amber"
       ],
-      "seed": 2331676,
+      "seed": 2315838,
+      "boxQueue": [
+        "violet",
+        "violet",
+        "coral",
+        "coral",
+        "amber",
+        "lime"
+      ],
       "plates": [
         {
           "type": "bar",
-          "x": 499,
-          "y": 794,
-          "w": 296,
-          "h": 77,
-          "rot": 18,
-          "radius": 39,
+          "x": 212,
+          "y": 415,
+          "w": 199,
+          "h": 71,
+          "rot": 28,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 50,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 149,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 202,
+          "y": 352,
+          "w": 246,
+          "h": 76,
+          "rot": -22,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 44,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 123,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 202,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 215,
+          "y": 792,
+          "w": 179,
+          "h": 104,
+          "rot": 6,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 156,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 81,
+              "color": "coral"
+            },
+            {
+              "x": 156,
+              "y": 81,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 232,
+          "y": 766,
+          "w": 255,
+          "h": 73,
+          "rot": 1,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 31,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 94,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 161,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 224,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 483,
+          "y": 796,
+          "w": 176,
+          "h": 105,
+          "rot": 0,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 153,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 82,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 418,
+          "y": 799,
+          "w": 193,
+          "h": 73,
+          "rot": 26,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 48,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 145,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Violet Haze",
+      "colors": [
+        "coral",
+        "teal",
+        "violet",
+        "pink"
+      ],
+      "seed": 2400000,
+      "boxQueue": [
+        "teal",
+        "coral",
+        "violet",
+        "pink",
+        "coral",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 196,
+          "y": 811,
+          "w": 183,
+          "h": 127,
+          "rot": -5,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 160,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 104,
+              "color": "coral"
+            },
+            {
+              "x": 160,
+              "y": 104,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 191,
+          "y": 774,
+          "w": 159,
+          "h": 71,
+          "rot": 13,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 29,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 80,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 130,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 200,
+          "y": 456,
+          "w": 278,
+          "h": 60,
+          "rot": -6,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 50,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 139,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 228,
+              "y": 30,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 154,
+          "y": 463,
+          "w": 193,
+          "h": 63,
+          "rot": -6,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 35,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 97,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 158,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 527,
+          "y": 812,
+          "w": 270,
+          "h": 66,
+          "rot": 4,
+          "radius": 33,
           "tint": 2,
           "screws": [
             {
-              "x": 53,
-              "y": 39,
+              "x": 49,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 135,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 221,
+              "y": 33,
               "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 494,
+          "y": 796,
+          "w": 222,
+          "h": 61,
+          "rot": -10,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 27,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 82,
+              "y": 31,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Shard Stack",
+      "colors": [
+        "coral",
+        "pink",
+        "violet",
+        "teal"
+      ],
+      "seed": 2523757,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "coral",
+        "coral",
+        "violet",
+        "pink",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 524,
+          "y": 802,
+          "w": 253,
+          "h": 61,
+          "rot": 7,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 46,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 127,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 207,
+              "y": 31,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 490,
+          "y": 778,
+          "w": 231,
+          "h": 68,
+          "rot": -12,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 28,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 85,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 146,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 203,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 204,
+          "y": 807,
+          "w": 167,
+          "h": 134,
+          "rot": 18,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 144,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 111,
+              "color": "coral"
+            },
+            {
+              "x": 144,
+              "y": 111,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 138,
+          "y": 791,
+          "w": 158,
+          "h": 74,
+          "rot": -25,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 28,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 79,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 130,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 182,
+          "y": 456,
+          "w": 287,
+          "h": 64,
+          "rot": 13,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 52,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 144,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 235,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 147,
+          "y": 451,
+          "w": 230,
+          "h": 81,
+          "rot": -12,
+          "radius": 41,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 41,
+              "color": "pink"
+            },
+            {
+              "x": 85,
+              "y": 41,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 162,
+          "y": 418,
+          "w": 160,
+          "h": 71,
+          "rot": 9,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 29,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 80,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Paper Planes",
+      "colors": [
+        "teal",
+        "violet",
+        "coral",
+        "lime"
+      ],
+      "seed": 2600000,
+      "boxQueue": [
+        "violet",
+        "coral",
+        "lime",
+        "teal",
+        "violet",
+        "lime",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 211,
+          "y": 782,
+          "w": 272,
+          "h": 71,
+          "rot": -24,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 49,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 136,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 223,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 168,
+          "y": 794,
+          "w": 164,
+          "h": 67,
+          "rot": 7,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 82,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 134,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 502,
+          "y": 436,
+          "w": 280,
+          "h": 59,
+          "rot": 13,
+          "radius": 30,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 70,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 210,
+              "y": 30,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 409,
+          "y": 402,
+          "w": 248,
+          "h": 73,
+          "rot": 23,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 92,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 156,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 218,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 192,
+          "y": 449,
+          "w": 181,
+          "h": 131,
+          "rot": -3,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 158,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 108,
+              "color": "violet"
+            },
+            {
+              "x": 158,
+              "y": 108,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 262,
+          "y": 371,
+          "w": 194,
+          "h": 80,
+          "rot": -17,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 49,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 146,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 307,
+          "y": 489,
+          "w": 253,
+          "h": 59,
+          "rot": 3,
+          "radius": 30,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 46,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 127,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 207,
+              "y": 30,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Frosted Knot",
+      "colors": [
+        "lime",
+        "teal",
+        "pink",
+        "coral"
+      ],
+      "seed": 2707919,
+      "boxQueue": [
+        "teal",
+        "pink",
+        "lime",
+        "coral",
+        "teal",
+        "pink",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 196,
+          "y": 424,
+          "w": 157,
+          "h": 98,
+          "rot": 5,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 134,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 75,
+              "color": "pink"
+            },
+            {
+              "x": 134,
+              "y": 75,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 197,
+          "y": 468,
+          "w": 216,
+          "h": 81,
+          "rot": 10,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 39,
+              "y": 41,
+              "color": "coral"
+            },
+            {
+              "x": 108,
+              "y": 41,
+              "color": "lime"
+            },
+            {
+              "x": 177,
+              "y": 41,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 250,
+          "y": 488,
+          "w": 222,
+          "h": 59,
+          "rot": 12,
+          "radius": 30,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 56,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 167,
+              "y": 30,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 504,
+          "y": 811,
+          "w": 169,
+          "h": 134,
+          "rot": -19,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 146,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 111,
+              "color": "teal"
+            },
+            {
+              "x": 146,
+              "y": 111,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 546,
+          "y": 840,
+          "w": 257,
+          "h": 67,
+          "rot": 18,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 46,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 129,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 211,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 501,
+          "y": 404,
+          "w": 293,
+          "h": 74,
+          "rot": 24,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 53,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 147,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 240,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 558,
+          "y": 427,
+          "w": 214,
+          "h": 78,
+          "rot": -8,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 39,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 107,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Night Shift",
+      "colors": [
+        "coral",
+        "teal",
+        "pink",
+        "amber"
+      ],
+      "seed": 2807919,
+      "boxQueue": [
+        "teal",
+        "coral",
+        "coral",
+        "amber",
+        "amber",
+        "pink",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 506,
+          "y": 792,
+          "w": 225,
+          "h": 72,
+          "rot": -24,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 113,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 185,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 436,
+          "y": 790,
+          "w": 221,
+          "h": 63,
+          "rot": -5,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 27,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 82,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 139,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 194,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 488,
+          "y": 774,
+          "w": 204,
+          "h": 70,
+          "rot": 4,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 24,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 75,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 129,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 180,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 203,
+          "y": 427,
+          "w": 286,
+          "h": 70,
+          "rot": 24,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 51,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 143,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 235,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 226,
+          "y": 437,
+          "w": 257,
+          "h": 63,
+          "rot": 12,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 31,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 95,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 162,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 206,
+          "y": 783,
+          "w": 239,
+          "h": 65,
+          "rot": -5,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 29,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 88,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 191,
+          "y": 761,
+          "w": 225,
+          "h": 73,
+          "rot": -2,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 27,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 83,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Crystal Web",
+      "colors": [
+        "violet",
+        "pink",
+        "amber",
+        "lime"
+      ],
+      "seed": 2931676,
+      "boxQueue": [
+        "amber",
+        "violet",
+        "lime",
+        "pink",
+        "amber",
+        "violet",
+        "lime",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 182,
+          "y": 798,
+          "w": 278,
+          "h": 79,
+          "rot": -3,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 33,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 103,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 175,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 245,
+              "y": 40,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 221,
+          "y": 798,
+          "w": 193,
+          "h": 60,
+          "rot": -27,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 71,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 122,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 170,
+              "y": 30,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 268,
+          "y": 777,
+          "w": 211,
+          "h": 62,
+          "rot": 16,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 25,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 78,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 133,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 186,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 494,
+          "y": 433,
+          "w": 144,
+          "h": 118,
+          "rot": 3,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 121,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 95,
+              "color": "violet"
+            },
+            {
+              "x": 121,
+              "y": 95,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 449,
+          "y": 410,
+          "w": 256,
+          "h": 75,
+          "rot": -8,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 31,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 95,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 488,
+          "y": 417,
+          "w": 253,
+          "h": 72,
+          "rot": -29,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 46,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 127,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 215,
+          "y": 425,
+          "w": 210,
+          "h": 75,
+          "rot": 4,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 38,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 105,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 251,
+          "y": 450,
+          "w": 158,
+          "h": 66,
+          "rot": 14,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 79,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Mint Static",
+      "colors": [
+        "teal",
+        "violet",
+        "pink",
+        "amber"
+      ],
+      "seed": 3007919,
+      "boxQueue": [
+        "violet",
+        "teal",
+        "pink",
+        "amber",
+        "violet",
+        "teal",
+        "pink",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 521,
+          "y": 800,
+          "w": 240,
+          "h": 64,
+          "rot": 4,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 43,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 120,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 197,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 546,
+          "y": 801,
+          "w": 215,
+          "h": 76,
+          "rot": -7,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 39,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 108,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 176,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 207,
+          "y": 805,
+          "w": 235,
+          "h": 77,
+          "rot": 3,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 87,
+              "y": 39,
+              "color": "pink"
             },
             {
               "x": 148,
@@ -2087,7 +3425,7 @@
               "color": "pink"
             },
             {
-              "x": 243,
+              "x": 207,
               "y": 39,
               "color": "pink"
             }
@@ -2095,28 +3433,14538 @@
         },
         {
           "type": "bar",
-          "x": 232,
-          "y": 370,
-          "w": 236,
-          "h": 67,
-          "rot": -31,
-          "radius": 34,
+          "x": 276,
+          "y": 816,
+          "w": 190,
+          "h": 80,
+          "rot": 21,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 34,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 95,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 156,
+              "y": 40,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 223,
+          "y": 827,
+          "w": 239,
+          "h": 62,
+          "rot": 24,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 29,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 88,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 151,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 210,
+              "y": 31,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 193,
+          "y": 443,
+          "w": 269,
+          "h": 62,
+          "rot": 7,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 32,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 100,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 169,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 155,
+          "y": 411,
+          "w": 182,
+          "h": 65,
+          "rot": 23,
+          "radius": 32,
           "tint": 2,
+          "screws": [
+            {
+              "x": 33,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 91,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 206,
+          "y": 446,
+          "w": 160,
+          "h": 81,
+          "rot": 9,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 29,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 80,
+              "y": 41,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Prism Clash",
+      "colors": [
+        "teal",
+        "coral",
+        "amber",
+        "pink"
+      ],
+      "seed": 3131676,
+      "boxQueue": [
+        "teal",
+        "pink",
+        "amber",
+        "coral",
+        "teal",
+        "pink",
+        "amber",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 513,
+          "y": 403,
+          "w": 273,
+          "h": 78,
+          "rot": 22,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 68,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 205,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 492,
+          "y": 384,
+          "w": 165,
+          "h": 59,
+          "rot": -15,
+          "radius": 30,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 83,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 135,
+              "y": 30,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 212,
+          "y": 417,
+          "w": 203,
+          "h": 68,
+          "rot": 28,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 37,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 102,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 166,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 168,
+          "y": 370,
+          "w": 217,
+          "h": 63,
+          "rot": 22,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 26,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 80,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 137,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 191,
+              "y": 32,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 161,
+          "y": 436,
+          "w": 240,
+          "h": 79,
+          "rot": 20,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 120,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 197,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 524,
+          "y": 826,
+          "w": 230,
+          "h": 70,
+          "rot": -15,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 85,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 145,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 202,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 456,
+          "y": 820,
+          "w": 190,
+          "h": 65,
+          "rot": 21,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 70,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 120,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 441,
+          "y": 875,
+          "w": 255,
+          "h": 77,
+          "rot": -9,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 46,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 128,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Orbit Theory",
+      "colors": [
+        "amber",
+        "violet",
+        "teal",
+        "pink"
+      ],
+      "seed": 3207919,
+      "boxQueue": [
+        "amber",
+        "pink",
+        "teal",
+        "violet",
+        "amber",
+        "pink",
+        "teal",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 493,
+          "y": 444,
+          "w": 275,
+          "h": 69,
+          "rot": 25,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 50,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 138,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 226,
+              "y": 35,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 439,
+          "y": 417,
+          "w": 162,
+          "h": 64,
+          "rot": -2,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 19,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 60,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 102,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 143,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 205,
+          "y": 444,
+          "w": 189,
+          "h": 116,
+          "rot": 12,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 166,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 93,
+              "color": "teal"
+            },
+            {
+              "x": 166,
+              "y": 93,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 210,
+          "y": 476,
+          "w": 182,
+          "h": 73,
+          "rot": 16,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 46,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 137,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 174,
+          "y": 421,
+          "w": 218,
+          "h": 71,
+          "rot": 12,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 39,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 109,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 179,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 504,
+          "y": 793,
+          "w": 201,
+          "h": 77,
+          "rot": -13,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 36,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 101,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 165,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 528,
+          "y": 823,
+          "w": 203,
+          "h": 62,
+          "rot": 27,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 37,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 102,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 166,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 438,
+          "y": 796,
+          "w": 167,
+          "h": 75,
+          "rot": 21,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 84,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Glitter Trap",
+      "colors": [
+        "violet",
+        "teal",
+        "amber",
+        "coral"
+      ],
+      "seed": 3307919,
+      "boxQueue": [
+        "amber",
+        "teal",
+        "coral",
+        "violet",
+        "amber",
+        "teal",
+        "coral",
+        "violet",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 200,
+          "y": 423,
+          "w": 290,
+          "h": 68,
+          "rot": -28,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 73,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 218,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 204,
+          "y": 353,
+          "w": 230,
+          "h": 68,
+          "rot": 5,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 115,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 189,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 529,
+          "y": 431,
+          "w": 161,
+          "h": 109,
+          "rot": -4,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 138,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 86,
+              "color": "violet"
+            },
+            {
+              "x": 138,
+              "y": 86,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 513,
+          "y": 371,
+          "w": 201,
+          "h": 81,
+          "rot": 10,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 24,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 74,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 127,
+              "y": 41,
+              "color": "teal"
+            },
+            {
+              "x": 177,
+              "y": 41,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 227,
+          "y": 793,
+          "w": 277,
+          "h": 71,
+          "rot": -17,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 50,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 139,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 227,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 295,
+          "y": 773,
+          "w": 208,
+          "h": 71,
+          "rot": -23,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 25,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 77,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 131,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 183,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 284,
+          "y": 805,
+          "w": 220,
+          "h": 74,
+          "rot": 1,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 40,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 110,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 180,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 533,
+          "y": 830,
+          "w": 284,
+          "h": 77,
+          "rot": 13,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 34,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 105,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 439,
+          "y": 819,
+          "w": 251,
+          "h": 79,
+          "rot": -17,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 93,
+              "y": 40,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Final Bloom",
+      "colors": [
+        "teal",
+        "amber",
+        "violet",
+        "lime"
+      ],
+      "seed": 3400000,
+      "boxQueue": [
+        "violet",
+        "amber",
+        "lime",
+        "teal",
+        "violet",
+        "amber",
+        "lime",
+        "teal",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 216,
+          "y": 829,
+          "w": 274,
+          "h": 65,
+          "rot": 11,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 101,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 173,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 241,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 208,
+          "y": 797,
+          "w": 235,
+          "h": 68,
+          "rot": 8,
+          "radius": 34,
+          "tint": 1,
           "screws": [
             {
               "x": 28,
               "y": 34,
-              "color": "pink"
+              "color": "amber"
             },
             {
               "x": 87,
               "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 148,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 207,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 534,
+          "y": 406,
+          "w": 178,
+          "h": 102,
+          "rot": -19,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 155,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 79,
+              "color": "teal"
+            },
+            {
+              "x": 155,
+              "y": 79,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 518,
+          "y": 451,
+          "w": 223,
+          "h": 72,
+          "rot": 24,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 27,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 83,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 140,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 196,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 194,
+          "y": 436,
+          "w": 148,
+          "h": 130,
+          "rot": 16,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 125,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 107,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 224,
+          "y": 376,
+          "w": 222,
+          "h": 71,
+          "rot": 6,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 27,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 82,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 165,
+          "y": 428,
+          "w": 217,
+          "h": 64,
+          "rot": -17,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 54,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 163,
+              "y": 32,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 508,
+          "y": 782,
+          "w": 200,
+          "h": 61,
+          "rot": 13,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 36,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 100,
+              "y": 31,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 532,
+          "y": 756,
+          "w": 175,
+          "h": 79,
+          "rot": 18,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 21,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 65,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Amber Bloom",
+      "colors": [
+        "lime",
+        "coral",
+        "pink",
+        "violet"
+      ],
+      "seed": 3500000,
+      "boxQueue": [
+        "coral",
+        "violet",
+        "pink",
+        "lime",
+        "coral",
+        "violet",
+        "pink",
+        "lime",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 186,
+          "y": 792,
+          "w": 179,
+          "h": 103,
+          "rot": 20,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
               "color": "pink"
+            },
+            {
+              "x": 156,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 80,
+              "color": "lime"
+            },
+            {
+              "x": 156,
+              "y": 80,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 183,
+          "y": 819,
+          "w": 173,
+          "h": 66,
+          "rot": 28,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 21,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 64,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 109,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 152,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 521,
+          "y": 428,
+          "w": 270,
+          "h": 69,
+          "rot": 5,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 68,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 203,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 441,
+          "y": 412,
+          "w": 183,
+          "h": 64,
+          "rot": -2,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 92,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 150,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 435,
+          "y": 435,
+          "w": 225,
+          "h": 77,
+          "rot": 23,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 27,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 83,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 142,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 198,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 525,
+          "y": 775,
+          "w": 284,
+          "h": 76,
+          "rot": -8,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 51,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 142,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 233,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 541,
+          "y": 801,
+          "w": 183,
+          "h": 70,
+          "rot": -10,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 33,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 92,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 150,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 197,
+          "y": 419,
+          "w": 168,
+          "h": 128,
+          "rot": 19,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 145,
+              "y": 23,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 309,
+          "y": 404,
+          "w": 183,
+          "h": 69,
+          "rot": 6,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 92,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Bold Bloom",
+      "colors": [
+        "pink",
+        "amber",
+        "violet",
+        "coral",
+        "lime"
+      ],
+      "seed": 3600000,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "coral",
+        "lime",
+        "amber",
+        "pink",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 184,
+          "y": 456,
+          "w": 181,
+          "h": 113,
+          "rot": -10,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 158,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 90,
+              "color": "coral"
+            },
+            {
+              "x": 158,
+              "y": 90,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 201,
+          "y": 421,
+          "w": 244,
+          "h": 80,
+          "rot": 22,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 29,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 90,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 154,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 215,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 507,
+          "y": 783,
+          "w": 232,
+          "h": 72,
+          "rot": 5,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 42,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 116,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 190,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 454,
+          "y": 807,
+          "w": 225,
+          "h": 73,
+          "rot": 10,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 56,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 169,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 467,
+          "y": 840,
+          "w": 231,
+          "h": 71,
+          "rot": -20,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 42,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 116,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 189,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 490,
+          "y": 429,
+          "w": 221,
+          "h": 66,
+          "rot": 18,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 55,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 166,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 420,
+          "y": 390,
+          "w": 177,
+          "h": 76,
+          "rot": -3,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 32,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 89,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 145,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Clever Bloom",
+      "colors": [
+        "lime",
+        "violet",
+        "amber",
+        "pink",
+        "coral"
+      ],
+      "seed": 3715838,
+      "boxQueue": [
+        "violet",
+        "pink",
+        "pink",
+        "amber",
+        "violet",
+        "lime",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 204,
+          "y": 414,
+          "w": 231,
+          "h": 61,
+          "rot": -25,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 28,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 85,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 146,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 203,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 236,
+          "y": 429,
+          "w": 178,
+          "h": 65,
+          "rot": -21,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 45,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 134,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 270,
+          "y": 397,
+          "w": 228,
+          "h": 77,
+          "rot": 21,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 41,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 114,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 187,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 210,
+          "y": 812,
+          "w": 215,
+          "h": 67,
+          "rot": -12,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 39,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 108,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 176,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 298,
+          "y": 794,
+          "w": 216,
+          "h": 73,
+          "rot": -11,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 54,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 162,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 485,
+          "y": 820,
+          "w": 210,
+          "h": 79,
+          "rot": -7,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 38,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 105,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 172,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 541,
+          "y": 829,
+          "w": 167,
+          "h": 68,
+          "rot": 3,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 20,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 62,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 105,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 147,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Coral Bloom",
+      "colors": [
+        "pink",
+        "teal",
+        "amber",
+        "lime",
+        "violet"
+      ],
+      "seed": 3800000,
+      "boxQueue": [
+        "pink",
+        "amber",
+        "teal",
+        "violet",
+        "lime",
+        "amber",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 191,
+          "y": 806,
+          "w": 201,
+          "h": 76,
+          "rot": -6,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 36,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 101,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 165,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 276,
+          "y": 773,
+          "w": 238,
+          "h": 75,
+          "rot": -20,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 119,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 195,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 543,
+          "y": 420,
+          "w": 262,
+          "h": 79,
+          "rot": -4,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 47,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 131,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 215,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 568,
+          "y": 410,
+          "w": 198,
+          "h": 63,
+          "rot": -22,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 24,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 73,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 125,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 174,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 553,
+          "y": 387,
+          "w": 240,
+          "h": 71,
+          "rot": -15,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 120,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 197,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 501,
+          "y": 806,
+          "w": 269,
+          "h": 77,
+          "rot": -14,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 32,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 100,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 169,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 446,
+          "y": 795,
+          "w": 166,
+          "h": 67,
+          "rot": -13,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 83,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Crafty Bloom",
+      "colors": [
+        "amber",
+        "pink",
+        "violet",
+        "lime",
+        "teal"
+      ],
+      "seed": 3900000,
+      "boxQueue": [
+        "amber",
+        "pink",
+        "violet",
+        "amber",
+        "pink",
+        "lime",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 226,
+          "y": 782,
+          "w": 248,
+          "h": 78,
+          "rot": -18,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 45,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 124,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 203,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 274,
+          "y": 754,
+          "w": 256,
+          "h": 68,
+          "rot": 6,
+          "radius": 34,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 128,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 210,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 292,
+          "y": 781,
+          "w": 169,
+          "h": 73,
+          "rot": -6,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 85,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 139,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 538,
+          "y": 409,
+          "w": 152,
+          "h": 127,
+          "rot": 12,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 129,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 104,
+              "color": "teal"
+            },
+            {
+              "x": 129,
+              "y": 104,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 512,
+          "y": 456,
+          "w": 190,
+          "h": 69,
+          "rot": 7,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 70,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 120,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 167,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 219,
+          "y": 419,
+          "w": 188,
+          "h": 123,
+          "rot": -11,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 165,
+              "y": 23,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 347,
+          "y": 404,
+          "w": 215,
+          "h": 80,
+          "rot": 16,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 39,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 108,
+              "y": 40,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Crystal Bloom",
+      "colors": [
+        "amber",
+        "coral",
+        "lime",
+        "violet",
+        "teal"
+      ],
+      "seed": 4031676,
+      "boxQueue": [
+        "coral",
+        "coral",
+        "teal",
+        "amber",
+        "violet",
+        "lime",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 795,
+          "w": 220,
+          "h": 77,
+          "rot": 3,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 40,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 110,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 180,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 470,
+          "y": 779,
+          "w": 242,
+          "h": 64,
+          "rot": 8,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 44,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 121,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 198,
+              "y": 32,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 181,
+          "y": 441,
+          "w": 137,
+          "h": 113,
+          "rot": -12,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 114,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 90,
+              "color": "lime"
+            },
+            {
+              "x": 114,
+              "y": 90,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 162,
+          "y": 484,
+          "w": 234,
+          "h": 64,
+          "rot": -5,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 42,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 117,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 192,
+              "y": 32,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 202,
+          "y": 473,
+          "w": 200,
+          "h": 77,
+          "rot": -28,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 24,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 74,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 126,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 176,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 492,
+          "y": 403,
+          "w": 198,
+          "h": 79,
+          "rot": 8,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 36,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 99,
+              "y": 40,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 491,
+          "y": 378,
+          "w": 247,
+          "h": 66,
+          "rot": -15,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 62,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 185,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Echo Bloom",
+      "colors": [
+        "teal",
+        "pink",
+        "coral",
+        "violet",
+        "lime"
+      ],
+      "seed": 4107919,
+      "boxQueue": [
+        "lime",
+        "pink",
+        "coral",
+        "violet",
+        "teal",
+        "lime",
+        "coral",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 535,
+          "y": 799,
+          "w": 252,
+          "h": 81,
+          "rot": 28,
+          "radius": 41,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 30,
+              "y": 41,
+              "color": "violet"
+            },
+            {
+              "x": 93,
+              "y": 41,
+              "color": "violet"
+            },
+            {
+              "x": 159,
+              "y": 41,
+              "color": "coral"
+            },
+            {
+              "x": 222,
+              "y": 41,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 783,
+          "w": 229,
+          "h": 68,
+          "rot": 18,
+          "radius": 34,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 41,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 115,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 188,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 554,
+          "y": 813,
+          "w": 238,
+          "h": 64,
+          "rot": -12,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 119,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 195,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 201,
+          "y": 791,
+          "w": 237,
+          "h": 62,
+          "rot": -8,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 43,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 119,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 194,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 171,
+          "y": 784,
+          "w": 221,
+          "h": 81,
+          "rot": -6,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 55,
+              "y": 41,
+              "color": "teal"
+            },
+            {
+              "x": 166,
+              "y": 41,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 197,
+          "y": 430,
+          "w": 191,
+          "h": 80,
+          "rot": 13,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 34,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 96,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 157,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 161,
+          "y": 440,
+          "w": 187,
+          "h": 64,
+          "rot": -11,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 47,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 140,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 217,
+          "y": 390,
+          "w": 207,
+          "h": 76,
+          "rot": 20,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 25,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 77,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 130,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 182,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Final Bloom 1",
+      "colors": [
+        "coral",
+        "amber",
+        "teal",
+        "pink",
+        "violet"
+      ],
+      "seed": 4207919,
+      "boxQueue": [
+        "teal",
+        "pink",
+        "coral",
+        "violet",
+        "amber",
+        "teal",
+        "pink",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 534,
+          "y": 422,
+          "w": 181,
+          "h": 112,
+          "rot": 7,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 158,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 89,
+              "color": "pink"
+            },
+            {
+              "x": 158,
+              "y": 89,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 548,
+          "y": 462,
+          "w": 224,
+          "h": 61,
+          "rot": 27,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 40,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 112,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 184,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 520,
+          "y": 417,
+          "w": 178,
+          "h": 68,
+          "rot": 14,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 32,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 89,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 146,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 176,
+          "y": 803,
+          "w": 217,
+          "h": 74,
+          "rot": 0,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 39,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 109,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 178,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 189,
+          "y": 835,
+          "w": 203,
+          "h": 71,
+          "rot": 8,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 102,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 166,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 190,
+          "y": 808,
+          "w": 228,
+          "h": 68,
+          "rot": -15,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 114,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 187,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 505,
+          "y": 802,
+          "w": 282,
+          "h": 66,
+          "rot": -13,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 51,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 141,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 231,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 495,
+          "y": 828,
+          "w": 235,
+          "h": 60,
+          "rot": 12,
+          "radius": 31,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 59,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 176,
+              "y": 30,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Frosted Bloom",
+      "colors": [
+        "violet",
+        "lime",
+        "coral",
+        "amber",
+        "teal"
+      ],
+      "seed": 4434623,
+      "boxQueue": [
+        "coral",
+        "violet",
+        "teal",
+        "lime",
+        "coral",
+        "amber",
+        "violet",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 495,
+          "y": 818,
+          "w": 254,
+          "h": 78,
+          "rot": 4,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 94,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 160,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 224,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 521,
+          "y": 808,
+          "w": 221,
+          "h": 64,
+          "rot": -27,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 40,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 111,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 181,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 572,
+          "y": 786,
+          "w": 226,
+          "h": 69,
+          "rot": -7,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 27,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 84,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 142,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 199,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 486,
+          "y": 422,
+          "w": 235,
+          "h": 59,
+          "rot": 10,
+          "radius": 30,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 42,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 118,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 193,
+              "y": 30,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 534,
+          "y": 418,
+          "w": 200,
+          "h": 76,
+          "rot": -16,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 50,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 150,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 416,
+          "y": 473,
+          "w": 247,
+          "h": 60,
+          "rot": -23,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 44,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 124,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 203,
+              "y": 30,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 197,
+          "y": 448,
+          "w": 255,
+          "h": 65,
+          "rot": 5,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 128,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 209,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 148,
+          "y": 442,
+          "w": 163,
+          "h": 65,
+          "rot": -8,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 29,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 82,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Glass Bloom",
+      "colors": [
+        "lime",
+        "pink",
+        "violet",
+        "teal",
+        "amber"
+      ],
+      "seed": 4423757,
+      "boxQueue": [
+        "pink",
+        "lime",
+        "violet",
+        "amber",
+        "teal",
+        "lime",
+        "violet",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 181,
+          "y": 769,
+          "w": 212,
+          "h": 59,
+          "rot": 13,
+          "radius": 30,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 53,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 159,
+              "y": 30,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 218,
+          "y": 786,
+          "w": 200,
+          "h": 61,
+          "rot": -25,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 36,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 100,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 164,
+              "y": 31,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 244,
+          "y": 776,
+          "w": 185,
+          "h": 61,
+          "rot": 15,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 22,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 68,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 117,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 163,
+              "y": 31,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 519,
+          "y": 430,
+          "w": 280,
+          "h": 80,
+          "rot": 15,
+          "radius": 41,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 70,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 210,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 477,
+          "y": 394,
+          "w": 198,
+          "h": 63,
+          "rot": -26,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 36,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 99,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 162,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 493,
+          "y": 789,
+          "w": 246,
+          "h": 60,
+          "rot": -16,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 30,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 91,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 155,
+              "y": 30,
+              "color": "amber"
+            },
+            {
+              "x": 216,
+              "y": 30,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 483,
+          "y": 766,
+          "w": 167,
+          "h": 81,
+          "rot": 9,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 20,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 62,
+              "y": 41,
+              "color": "teal"
+            },
+            {
+              "x": 105,
+              "y": 41,
+              "color": "lime"
+            },
+            {
+              "x": 147,
+              "y": 41,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 576,
+          "y": 769,
+          "w": 232,
+          "h": 80,
+          "rot": 15,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 42,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 116,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Golden Bloom",
+      "colors": [
+        "violet",
+        "teal",
+        "amber",
+        "coral",
+        "pink"
+      ],
+      "seed": 4563352,
+      "boxQueue": [
+        "coral",
+        "pink",
+        "violet",
+        "teal",
+        "amber",
+        "pink",
+        "violet",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 513,
+          "y": 791,
+          "w": 268,
+          "h": 73,
+          "rot": -27,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 32,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 99,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 169,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 236,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 475,
+          "y": 820,
+          "w": 219,
+          "h": 78,
+          "rot": 9,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 55,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 164,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 228,
+          "y": 814,
+          "w": 195,
+          "h": 62,
+          "rot": -30,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 35,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 98,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 160,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 172,
+          "y": 867,
+          "w": 230,
+          "h": 68,
+          "rot": -24,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 85,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 145,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 202,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 203,
+          "y": 863,
+          "w": 246,
+          "h": 59,
+          "rot": 15,
+          "radius": 30,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 62,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 185,
+              "y": 30,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 202,
+          "y": 400,
+          "w": 151,
+          "h": 107,
+          "rot": -6,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 128,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 84,
+              "color": "coral"
+            },
+            {
+              "x": 128,
+              "y": 84,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 215,
+          "y": 370,
+          "w": 158,
+          "h": 72,
+          "rot": 28,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 19,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 58,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 100,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 335,
+          "y": 430,
+          "w": 214,
+          "h": 66,
+          "rot": -1,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 26,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 79,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Hidden Bloom",
+      "colors": [
+        "lime",
+        "coral",
+        "violet",
+        "teal",
+        "pink"
+      ],
+      "seed": 4655433,
+      "boxQueue": [
+        "teal",
+        "lime",
+        "pink",
+        "coral",
+        "violet",
+        "teal",
+        "lime",
+        "pink",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 535,
+          "y": 418,
+          "w": 269,
+          "h": 66,
+          "rot": 20,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 48,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 135,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 221,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 506,
+          "y": 403,
+          "w": 164,
+          "h": 71,
+          "rot": 7,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 30,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 82,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 134,
+              "y": 36,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 206,
+          "y": 409,
+          "w": 295,
+          "h": 67,
+          "rot": 10,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 53,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 148,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 242,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 308,
+          "y": 410,
+          "w": 257,
+          "h": 61,
+          "rot": -8,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 31,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 95,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 162,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 226,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 294,
+          "y": 443,
+          "w": 239,
+          "h": 60,
+          "rot": -9,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 60,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 179,
+              "y": 30,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 203,
+          "y": 789,
+          "w": 223,
+          "h": 60,
+          "rot": -13,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 27,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 83,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 140,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 196,
+              "y": 30,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 220,
+          "y": 746,
+          "w": 191,
+          "h": 77,
+          "rot": 9,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 71,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 120,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 168,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 543,
+          "y": 795,
+          "w": 214,
+          "h": 72,
+          "rot": -14,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 54,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 161,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 563,
+          "y": 770,
+          "w": 229,
+          "h": 74,
+          "rot": 0,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 27,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 85,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Loose Bloom",
+      "colors": [
+        "teal",
+        "amber",
+        "coral",
+        "pink",
+        "violet"
+      ],
+      "seed": 4866299,
+      "boxQueue": [
+        "coral",
+        "pink",
+        "violet",
+        "teal",
+        "amber",
+        "coral",
+        "pink",
+        "violet",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 537,
+          "y": 815,
+          "w": 174,
+          "h": 130,
+          "rot": 0,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 151,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 107,
+              "color": "pink"
+            },
+            {
+              "x": 151,
+              "y": 107,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 538,
+          "y": 763,
+          "w": 177,
+          "h": 78,
+          "rot": 1,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 32,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 89,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 145,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 444,
+          "y": 803,
+          "w": 225,
+          "h": 68,
+          "rot": -27,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 27,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 83,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 142,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 198,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 490,
+          "y": 434,
+          "w": 182,
+          "h": 123,
+          "rot": 2,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 159,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 100,
+              "color": "pink"
+            },
+            {
+              "x": 159,
+              "y": 100,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 491,
+          "y": 394,
+          "w": 214,
+          "h": 69,
+          "rot": 16,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 26,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 79,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 135,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 188,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 200,
+          "y": 824,
+          "w": 138,
+          "h": 123,
+          "rot": -12,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 115,
+              "y": 23,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 235,
+          "y": 833,
+          "w": 221,
+          "h": 63,
+          "rot": -21,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 55,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 166,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 202,
+          "y": 436,
+          "w": 272,
+          "h": 76,
+          "rot": -23,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 68,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 204,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 264,
+          "y": 386,
+          "w": 206,
+          "h": 77,
+          "rot": -3,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 37,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 103,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Lucky Bloom",
+      "colors": [
+        "amber",
+        "pink",
+        "teal",
+        "lime",
+        "coral"
+      ],
+      "seed": 4800000,
+      "boxQueue": [
+        "coral",
+        "amber",
+        "pink",
+        "teal",
+        "lime",
+        "coral",
+        "amber",
+        "pink",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 193,
+          "y": 803,
+          "w": 166,
+          "h": 100,
+          "rot": 8,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 143,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 77,
+              "color": "amber"
+            },
+            {
+              "x": 143,
+              "y": 77,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 239,
+          "y": 809,
+          "w": 175,
+          "h": 64,
+          "rot": 2,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 32,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 88,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 144,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 528,
+          "y": 791,
+          "w": 199,
+          "h": 62,
+          "rot": -23,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 36,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 100,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 163,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 553,
+          "y": 765,
+          "w": 189,
+          "h": 73,
+          "rot": -20,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 47,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 142,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 225,
+          "y": 434,
+          "w": 241,
+          "h": 75,
+          "rot": -19,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 60,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 181,
+              "y": 38,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 154,
+          "y": 414,
+          "w": 177,
+          "h": 76,
+          "rot": 29,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 32,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 89,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 145,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 495,
+          "y": 444,
+          "w": 152,
+          "h": 118,
+          "rot": -11,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 129,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 95,
+              "color": "pink"
+            },
+            {
+              "x": 129,
+              "y": 95,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 398,
+          "y": 471,
+          "w": 172,
+          "h": 80,
+          "rot": -17,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 21,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 64,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 108,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 151,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 424,
+          "y": 459,
+          "w": 161,
+          "h": 65,
+          "rot": 2,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 29,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 81,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Mint Bloom",
+      "colors": [
+        "pink",
+        "lime",
+        "violet",
+        "coral",
+        "teal"
+      ],
+      "seed": 4915838,
+      "boxQueue": [
+        "lime",
+        "teal",
+        "violet",
+        "coral",
+        "pink",
+        "teal",
+        "violet",
+        "coral",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 180,
+          "y": 805,
+          "w": 140,
+          "h": 97,
+          "rot": 3,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 117,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 74,
+              "color": "coral"
+            },
+            {
+              "x": 117,
+              "y": 74,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 151,
+          "y": 802,
+          "w": 221,
+          "h": 65,
+          "rot": 15,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 55,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 166,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 527,
+          "y": 790,
+          "w": 185,
+          "h": 108,
+          "rot": -1,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 162,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 85,
+              "color": "teal"
+            },
+            {
+              "x": 162,
+              "y": 85,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 497,
+          "y": 809,
+          "w": 214,
+          "h": 65,
+          "rot": 18,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 39,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 107,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 175,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 523,
+          "y": 419,
+          "w": 176,
+          "h": 105,
+          "rot": -11,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 153,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 82,
+              "color": "pink"
+            },
+            {
+              "x": 153,
+              "y": 82,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 527,
+          "y": 375,
+          "w": 254,
+          "h": 63,
+          "rot": -15,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 127,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 208,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 194,
+          "y": 421,
+          "w": 266,
+          "h": 74,
+          "rot": 17,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 32,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 98,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 168,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 225,
+          "y": 397,
+          "w": 253,
+          "h": 72,
+          "rot": -3,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 46,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 127,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 294,
+          "y": 403,
+          "w": 183,
+          "h": 79,
+          "rot": -8,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 46,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 137,
+              "y": 40,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Nested Bloom",
+      "colors": [
+        "lime",
+        "amber",
+        "pink",
+        "teal",
+        "violet"
+      ],
+      "seed": 5182137,
+      "boxQueue": [
+        "amber",
+        "lime",
+        "teal",
+        "violet",
+        "pink",
+        "amber",
+        "lime",
+        "teal",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 189,
+          "y": 814,
+          "w": 238,
+          "h": 74,
+          "rot": 11,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 43,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 119,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 195,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 173,
+          "y": 840,
+          "w": 191,
+          "h": 71,
+          "rot": -2,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 71,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 120,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 168,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 530,
+          "y": 794,
+          "w": 255,
+          "h": 79,
+          "rot": -1,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 128,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 209,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 461,
+          "y": 783,
+          "w": 208,
+          "h": 80,
+          "rot": -6,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 25,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 77,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 131,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 183,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 491,
+          "y": 407,
+          "w": 185,
+          "h": 131,
+          "rot": 19,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 162,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 108,
+              "color": "amber"
+            },
+            {
+              "x": 162,
+              "y": 108,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 492,
+          "y": 374,
+          "w": 189,
+          "h": 70,
+          "rot": 17,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 47,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 142,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 484,
+          "y": 347,
+          "w": 214,
+          "h": 68,
+          "rot": 20,
+          "radius": 34,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 26,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 79,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 135,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 207,
+          "y": 437,
+          "w": 199,
+          "h": 76,
+          "rot": -12,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 36,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 100,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 173,
+          "y": 418,
+          "w": 253,
+          "h": 60,
+          "rot": -7,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 127,
+              "y": 30,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Painted Bloom",
+      "colors": [
+        "pink",
+        "lime",
+        "violet",
+        "teal",
+        "coral"
+      ],
+      "seed": 5361327,
+      "boxQueue": [
+        "lime",
+        "teal",
+        "coral",
+        "pink",
+        "violet",
+        "lime",
+        "teal",
+        "coral",
+        "pink",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 201,
+          "y": 422,
+          "w": 138,
+          "h": 103,
+          "rot": 12,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 115,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 80,
+              "color": "coral"
+            },
+            {
+              "x": 115,
+              "y": 80,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 149,
+          "y": 412,
+          "w": 169,
+          "h": 74,
+          "rot": 4,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 85,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 139,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 193,
+          "y": 806,
+          "w": 294,
+          "h": 60,
+          "rot": 18,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 53,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 147,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 241,
+              "y": 30,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 207,
+          "y": 768,
+          "w": 258,
+          "h": 79,
+          "rot": -2,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 129,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 212,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 140,
+          "y": 749,
+          "w": 189,
+          "h": 67,
+          "rot": 14,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 34,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 95,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 155,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 521,
+          "y": 800,
+          "w": 243,
+          "h": 78,
+          "rot": -11,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 44,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 122,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 199,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 460,
+          "y": 818,
+          "w": 247,
+          "h": 62,
+          "rot": -22,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 44,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 124,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 203,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 500,
+          "y": 424,
+          "w": 273,
+          "h": 62,
+          "rot": -28,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 49,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 137,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 224,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 486,
+          "y": 384,
+          "w": 218,
+          "h": 76,
+          "rot": 19,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 26,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 81,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 137,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 508,
+          "y": 340,
+          "w": 206,
+          "h": 66,
+          "rot": -8,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 103,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Quiet Bloom",
+      "colors": [
+        "lime",
+        "teal",
+        "violet",
+        "pink",
+        "coral"
+      ],
+      "seed": 5500922,
+      "boxQueue": [
+        "violet",
+        "pink",
+        "lime",
+        "coral",
+        "teal",
+        "violet",
+        "pink",
+        "lime",
+        "coral",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 210,
+          "y": 790,
+          "w": 199,
+          "h": 80,
+          "rot": -13,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 24,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 74,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 125,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 175,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 249,
+          "y": 768,
+          "w": 198,
+          "h": 68,
+          "rot": -24,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 36,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 99,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 162,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 292,
+          "y": 809,
+          "w": 232,
+          "h": 72,
+          "rot": 5,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 58,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 174,
+              "y": 36,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 186,
+          "y": 433,
+          "w": 150,
+          "h": 104,
+          "rot": 7,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 127,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 81,
+              "color": "teal"
+            },
+            {
+              "x": 127,
+              "y": 81,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 162,
+          "y": 466,
+          "w": 180,
+          "h": 78,
+          "rot": 12,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 22,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 67,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 113,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 158,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 530,
+          "y": 808,
+          "w": 217,
+          "h": 77,
+          "rot": 30,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 54,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 163,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 562,
+          "y": 775,
+          "w": 194,
+          "h": 68,
+          "rot": 7,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 35,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 97,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 159,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 544,
+          "y": 437,
+          "w": 196,
+          "h": 77,
+          "rot": -13,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 49,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 147,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 575,
+          "y": 470,
+          "w": 193,
+          "h": 65,
+          "rot": 10,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 71,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 122,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 170,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 583,
+          "y": 444,
+          "w": 194,
+          "h": 67,
+          "rot": 10,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 49,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 146,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Rapid Bloom",
+      "colors": [
+        "teal",
+        "violet",
+        "pink",
+        "amber",
+        "lime"
+      ],
+      "seed": 5783059,
+      "boxQueue": [
+        "pink",
+        "amber",
+        "lime",
+        "violet",
+        "teal",
+        "pink",
+        "amber",
+        "lime",
+        "violet",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 205,
+          "y": 428,
+          "w": 249,
+          "h": 60,
+          "rot": 30,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 92,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 157,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 219,
+              "y": 30,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 179,
+          "y": 434,
+          "w": 230,
+          "h": 65,
+          "rot": -11,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 41,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 115,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 189,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 126,
+          "y": 359,
+          "w": 189,
+          "h": 72,
+          "rot": 29,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 34,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 95,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 155,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 498,
+          "y": 451,
+          "w": 204,
+          "h": 81,
+          "rot": -4,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 24,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 75,
+              "y": 41,
+              "color": "teal"
+            },
+            {
+              "x": 129,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 180,
+              "y": 41,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 490,
+          "y": 426,
+          "w": 188,
+          "h": 63,
+          "rot": 4,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 70,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 118,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 165,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 583,
+          "y": 421,
+          "w": 186,
+          "h": 69,
+          "rot": 0,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 33,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 93,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 153,
+              "y": 35,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 218,
+          "y": 802,
+          "w": 156,
+          "h": 108,
+          "rot": 11,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 133,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 85,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 247,
+          "y": 776,
+          "w": 233,
+          "h": 72,
+          "rot": 15,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 42,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 117,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 502,
+          "y": 808,
+          "w": 213,
+          "h": 71,
+          "rot": -26,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 26,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 79,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 405,
+          "y": 827,
+          "w": 240,
+          "h": 80,
+          "rot": 13,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 43,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 120,
+              "y": 40,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Rusted Bloom",
+      "colors": [
+        "coral",
+        "violet",
+        "pink",
+        "lime",
+        "teal"
+      ],
+      "seed": 5566299,
+      "boxQueue": [
+        "coral",
+        "pink",
+        "lime",
+        "violet",
+        "teal",
+        "coral",
+        "pink",
+        "lime",
+        "violet",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 526,
+          "y": 437,
+          "w": 288,
+          "h": 77,
+          "rot": -29,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 107,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 181,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 253,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 459,
+          "w": 172,
+          "h": 70,
+          "rot": -18,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 31,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 86,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 141,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 491,
+          "y": 478,
+          "w": 169,
+          "h": 73,
+          "rot": -19,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 85,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 139,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 186,
+          "y": 424,
+          "w": 284,
+          "h": 77,
+          "rot": -16,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 34,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 105,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 179,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 250,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 235,
+          "y": 439,
+          "w": 251,
+          "h": 64,
+          "rot": -5,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 63,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 188,
+              "y": 32,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 516,
+          "y": 824,
+          "w": 276,
+          "h": 62,
+          "rot": -5,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 50,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 138,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 226,
+              "y": 31,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 474,
+          "y": 819,
+          "w": 203,
+          "h": 66,
+          "rot": -1,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 51,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 152,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 191,
+          "y": 798,
+          "w": 189,
+          "h": 109,
+          "rot": 5,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 166,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 86,
+              "color": "teal"
+            },
+            {
+              "x": 166,
+              "y": 86,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 158,
+          "y": 808,
+          "w": 180,
+          "h": 65,
+          "rot": 23,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 32,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 90,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 148,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 282,
+          "y": 817,
+          "w": 180,
+          "h": 78,
+          "rot": -28,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 32,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 90,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Secret Bloom",
+      "colors": [
+        "lime",
+        "pink",
+        "teal",
+        "violet",
+        "amber"
+      ],
+      "seed": 6212710,
+      "boxQueue": [
+        "teal",
+        "violet",
+        "amber",
+        "lime",
+        "pink",
+        "teal",
+        "violet",
+        "amber",
+        "lime",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 222,
+          "y": 434,
+          "w": 234,
+          "h": 77,
+          "rot": -24,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 28,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 87,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 147,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 206,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 310,
+          "y": 435,
+          "w": 217,
+          "h": 77,
+          "rot": -4,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 39,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 109,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 178,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 195,
+          "y": 440,
+          "w": 162,
+          "h": 68,
+          "rot": -9,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 122,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 213,
+          "y": 827,
+          "w": 239,
+          "h": 77,
+          "rot": 11,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 120,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 196,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 254,
+          "y": 818,
+          "w": 241,
+          "h": 78,
+          "rot": -12,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 29,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 89,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 152,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 212,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 505,
+          "y": 776,
+          "w": 266,
+          "h": 64,
+          "rot": -3,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 48,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 133,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 218,
+              "y": 32,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 540,
+          "y": 783,
+          "w": 239,
+          "h": 65,
+          "rot": 23,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 29,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 88,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 151,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 210,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 533,
+          "y": 428,
+          "w": 268,
+          "h": 72,
+          "rot": -14,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 48,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 134,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 220,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 509,
+          "y": 412,
+          "w": 245,
+          "h": 65,
+          "rot": -13,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 44,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 123,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 449,
+          "y": 443,
+          "w": 186,
+          "h": 78,
+          "rot": 4,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 93,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Silver Bloom",
+      "colors": [
+        "pink",
+        "amber",
+        "violet",
+        "coral",
+        "lime"
+      ],
+      "seed": 5600000,
+      "boxQueue": [
+        "lime",
+        "violet",
+        "violet",
+        "amber",
+        "amber",
+        "coral",
+        "pink",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 530,
+          "y": 448,
+          "w": 197,
+          "h": 68,
+          "rot": 18,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 49,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 148,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 572,
+          "y": 456,
+          "w": 236,
+          "h": 68,
+          "rot": -6,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 28,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 87,
+              "y": 34,
+              "color": "violet"
             },
             {
               "x": 149,
               "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 208,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 519,
+          "y": 440,
+          "w": 174,
+          "h": 65,
+          "rot": -10,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 31,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 87,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 143,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 199,
+          "y": 796,
+          "w": 259,
+          "h": 68,
+          "rot": 19,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 31,
+              "y": 34,
               "color": "lime"
+            },
+            {
+              "x": 96,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 163,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 228,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 178,
+          "y": 784,
+          "w": 160,
+          "h": 65,
+          "rot": 17,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 29,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 80,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 131,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 504,
+          "y": 796,
+          "w": 195,
+          "h": 78,
+          "rot": -10,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 35,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 98,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 160,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 532,
+          "y": 802,
+          "w": 210,
+          "h": 81,
+          "rot": 11,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 38,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 105,
+              "y": 41,
+              "color": "coral"
+            },
+            {
+              "x": 172,
+              "y": 41,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 486,
+          "y": 768,
+          "w": 175,
+          "h": 71,
+          "rot": 9,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 21,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 65,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Steady Bloom",
+      "colors": [
+        "amber",
+        "pink",
+        "teal",
+        "lime",
+        "coral"
+      ],
+      "seed": 5771271,
+      "boxQueue": [
+        "teal",
+        "lime",
+        "coral",
+        "pink",
+        "amber",
+        "teal",
+        "lime",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 489,
+          "y": 794,
+          "w": 196,
+          "h": 76,
+          "rot": 18,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 35,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 98,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 161,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 399,
+          "y": 783,
+          "w": 234,
+          "h": 79,
+          "rot": 1,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 28,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 87,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 147,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 206,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 449,
+          "y": 818,
+          "w": 176,
+          "h": 65,
+          "rot": -30,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 32,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 88,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 144,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 188,
+          "y": 450,
+          "w": 145,
+          "h": 136,
+          "rot": 4,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 122,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 113,
+              "color": "teal"
+            },
+            {
+              "x": 122,
+              "y": 113,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 167,
+          "y": 487,
+          "w": 209,
+          "h": 65,
+          "rot": 5,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 38,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 105,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 171,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 167,
+          "y": 441,
+          "w": 197,
+          "h": 65,
+          "rot": 25,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 24,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 73,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 124,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 196,
+          "y": 791,
+          "w": 212,
+          "h": 65,
+          "rot": -13,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 38,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 106,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 232,
+          "y": 778,
+          "w": 187,
+          "h": 68,
+          "rot": 22,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 34,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 94,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Sunken Bloom",
+      "colors": [
+        "pink",
+        "violet",
+        "amber",
+        "coral",
+        "lime"
+      ],
+      "seed": 5847514,
+      "boxQueue": [
+        "violet",
+        "amber",
+        "violet",
+        "pink",
+        "coral",
+        "lime",
+        "pink",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 489,
+          "y": 433,
+          "w": 201,
+          "h": 77,
+          "rot": 19,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 24,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 74,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 127,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 177,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 521,
+          "y": 418,
+          "w": 201,
+          "h": 65,
+          "rot": -23,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 24,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 74,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 127,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 177,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 395,
+          "y": 417,
+          "w": 222,
+          "h": 63,
+          "rot": 18,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 40,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 111,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 182,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 195,
+          "y": 777,
+          "w": 254,
+          "h": 79,
+          "rot": 8,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 127,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 208,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 170,
+          "y": 785,
+          "w": 164,
+          "h": 74,
+          "rot": -20,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 30,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 82,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 134,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 255,
+          "y": 786,
+          "w": 180,
+          "h": 68,
+          "rot": 18,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 22,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 67,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 113,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 237,
+          "y": 430,
+          "w": 254,
+          "h": 65,
+          "rot": 1,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 94,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 346,
+          "y": 374,
+          "w": 255,
+          "h": 76,
+          "rot": 10,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 46,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 128,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Tangled Bloom",
+      "colors": [
+        "pink",
+        "lime",
+        "teal",
+        "coral",
+        "amber"
+      ],
+      "seed": 5979190,
+      "boxQueue": [
+        "amber",
+        "pink",
+        "pink",
+        "teal",
+        "teal",
+        "lime",
+        "lime",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 195,
+          "y": 803,
+          "w": 207,
+          "h": 80,
+          "rot": -2,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 52,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 155,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 145,
+          "y": 803,
+          "w": 221,
+          "h": 68,
+          "rot": 9,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 40,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 111,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 181,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 181,
+          "y": 849,
+          "w": 208,
+          "h": 67,
+          "rot": -19,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 104,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 171,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 513,
+          "y": 775,
+          "w": 266,
+          "h": 63,
+          "rot": 19,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 48,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 133,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 218,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 493,
+          "y": 756,
+          "w": 188,
+          "h": 74,
+          "rot": 3,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 70,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 118,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 165,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 573,
+          "y": 773,
+          "w": 215,
+          "h": 69,
+          "rot": 23,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 39,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 108,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 176,
+              "y": 35,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 204,
+          "y": 421,
+          "w": 231,
+          "h": 77,
+          "rot": -13,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 28,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 85,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 146,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 203,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 317,
+          "y": 365,
+          "w": 208,
+          "h": 76,
+          "rot": -25,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 52,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 156,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Tilted Bloom",
+      "colors": [
+        "lime",
+        "pink",
+        "teal",
+        "coral",
+        "violet"
+      ],
+      "seed": 6015838,
+      "boxQueue": [
+        "violet",
+        "lime",
+        "coral",
+        "pink",
+        "teal",
+        "violet",
+        "lime",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 212,
+          "y": 432,
+          "w": 164,
+          "h": 127,
+          "rot": 12,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 141,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 104,
+              "color": "lime"
+            },
+            {
+              "x": 141,
+              "y": 104,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 184,
+          "y": 476,
+          "w": 178,
+          "h": 70,
+          "rot": -15,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 32,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 89,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 146,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 200,
+          "y": 393,
+          "w": 248,
+          "h": 66,
+          "rot": 2,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 62,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 186,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 181,
+          "y": 807,
+          "w": 149,
+          "h": 123,
+          "rot": 20,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 126,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 100,
+              "color": "teal"
+            },
+            {
+              "x": 126,
+              "y": 100,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 185,
+          "y": 763,
+          "w": 196,
+          "h": 76,
+          "rot": 8,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 49,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 147,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 225,
+          "y": 740,
+          "w": 236,
+          "h": 73,
+          "rot": -15,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 28,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 87,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 149,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 208,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 521,
+          "y": 796,
+          "w": 214,
+          "h": 69,
+          "rot": -9,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 26,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 79,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 135,
+              "y": 35,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 447,
+          "y": 796,
+          "w": 202,
+          "h": 74,
+          "rot": 10,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 24,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 75,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Tiny Bloom",
+      "colors": [
+        "pink",
+        "violet",
+        "teal",
+        "lime",
+        "coral"
+      ],
+      "seed": 6147514,
+      "boxQueue": [
+        "violet",
+        "teal",
+        "lime",
+        "pink",
+        "coral",
+        "violet",
+        "lime",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 542,
+          "y": 805,
+          "w": 291,
+          "h": 62,
+          "rot": -7,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 52,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 146,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 239,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 479,
+          "y": 809,
+          "w": 203,
+          "h": 76,
+          "rot": -11,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 24,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 75,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 128,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 179,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 426,
+          "y": 855,
+          "w": 256,
+          "h": 76,
+          "rot": -16,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 46,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 128,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 210,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 192,
+          "y": 418,
+          "w": 258,
+          "h": 68,
+          "rot": -19,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 65,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 194,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 219,
+          "y": 431,
+          "w": 176,
+          "h": 61,
+          "rot": -5,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 32,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 88,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 144,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 269,
+          "y": 428,
+          "w": 245,
+          "h": 59,
+          "rot": -19,
+          "radius": 30,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 44,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 123,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 201,
+              "y": 30,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 212,
+          "y": 815,
+          "w": 203,
+          "h": 70,
+          "rot": -3,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 24,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 75,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 128,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 179,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 223,
+          "y": 846,
+          "w": 205,
+          "h": 76,
+          "rot": 2,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 25,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 76,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Twisted Bloom",
+      "colors": [
+        "violet",
+        "amber",
+        "coral",
+        "lime",
+        "teal"
+      ],
+      "seed": 6200000,
+      "boxQueue": [
+        "violet",
+        "coral",
+        "lime",
+        "amber",
+        "teal",
+        "violet",
+        "lime",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 538,
+          "y": 816,
+          "w": 192,
+          "h": 114,
+          "rot": 12,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 169,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 91,
+              "color": "violet"
+            },
+            {
+              "x": 169,
+              "y": 91,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 816,
+          "w": 185,
+          "h": 73,
+          "rot": 18,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 22,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 68,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 117,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 163,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 549,
+          "y": 810,
+          "w": 159,
+          "h": 60,
+          "rot": -1,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 40,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 119,
+              "y": 30,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 508,
+          "y": 439,
+          "w": 193,
+          "h": 80,
+          "rot": -30,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 71,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 122,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 170,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 482,
+          "y": 436,
+          "w": 170,
+          "h": 69,
+          "rot": -7,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 43,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 128,
+              "y": 35,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 220,
+          "y": 443,
+          "w": 293,
+          "h": 64,
+          "rot": 30,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 35,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 108,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 185,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 258,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 234,
+          "y": 409,
+          "w": 242,
+          "h": 65,
+          "rot": 10,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 44,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 121,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 245,
+          "y": 444,
+          "w": 239,
+          "h": 79,
+          "rot": -8,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 43,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 120,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Violet Bloom",
+      "colors": [
+        "lime",
+        "pink",
+        "coral",
+        "teal",
+        "violet"
+      ],
+      "seed": 6434623,
+      "boxQueue": [
+        "lime",
+        "coral",
+        "teal",
+        "violet",
+        "pink",
+        "coral",
+        "teal",
+        "violet",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 174,
+          "y": 435,
+          "w": 164,
+          "h": 131,
+          "rot": -13,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 141,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 108,
+              "color": "pink"
+            },
+            {
+              "x": 141,
+              "y": 108,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 167,
+          "y": 474,
+          "w": 187,
+          "h": 74,
+          "rot": 4,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 22,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 69,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 118,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 165,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 535,
+          "y": 784,
+          "w": 284,
+          "h": 70,
+          "rot": -22,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 71,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 213,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 562,
+          "y": 765,
+          "w": 257,
+          "h": 78,
+          "rot": 18,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 46,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 129,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 211,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 229,
+          "y": 793,
+          "w": 137,
+          "h": 107,
+          "rot": -18,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 114,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 84,
+              "color": "teal"
+            },
+            {
+              "x": 114,
+              "y": 84,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 272,
+          "y": 835,
+          "w": 183,
+          "h": 65,
+          "rot": -4,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 22,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 68,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 115,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 161,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 521,
+          "y": 413,
+          "w": 293,
+          "h": 61,
+          "rot": 12,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 108,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 553,
+          "y": 395,
+          "w": 221,
+          "h": 64,
+          "rot": -9,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 40,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 111,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 507,
+          "y": 402,
+          "w": 196,
+          "h": 69,
+          "rot": -15,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 24,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 73,
+              "y": 35,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Winding Bloom",
+      "colors": [
+        "pink",
+        "coral",
+        "amber",
+        "teal",
+        "violet"
+      ],
+      "seed": 6613813,
+      "boxQueue": [
+        "violet",
+        "teal",
+        "amber",
+        "pink",
+        "coral",
+        "violet",
+        "teal",
+        "amber",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 201,
+          "y": 440,
+          "w": 176,
+          "h": 116,
+          "rot": -8,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 153,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 93,
+              "color": "pink"
+            },
+            {
+              "x": 153,
+              "y": 93,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 217,
+          "y": 489,
+          "w": 239,
+          "h": 72,
+          "rot": 0,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 120,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 196,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 492,
+          "y": 809,
+          "w": 181,
+          "h": 130,
+          "rot": -2,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 158,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 107,
+              "color": "pink"
+            },
+            {
+              "x": 158,
+              "y": 107,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 480,
+          "y": 758,
+          "w": 171,
+          "h": 80,
+          "rot": -13,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 21,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 63,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 108,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 150,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 443,
+          "y": 800,
+          "w": 253,
+          "h": 75,
+          "rot": 18,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 63,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 190,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 197,
+          "y": 819,
+          "w": 156,
+          "h": 131,
+          "rot": 6,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 133,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 108,
+              "color": "amber"
+            },
+            {
+              "x": 133,
+              "y": 108,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 225,
+          "y": 799,
+          "w": 207,
+          "h": 77,
+          "rot": -7,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 37,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 104,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 513,
+          "y": 442,
+          "w": 238,
+          "h": 77,
+          "rot": 6,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 60,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 179,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 519,
+          "y": 472,
+          "w": 171,
+          "h": 73,
+          "rot": 11,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 43,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 128,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "name": "Amber Bolt",
+      "colors": [
+        "coral",
+        "amber",
+        "teal",
+        "lime",
+        "violet"
+      ],
+      "seed": 6555433,
+      "boxQueue": [
+        "teal",
+        "amber",
+        "coral",
+        "violet",
+        "lime",
+        "teal",
+        "amber",
+        "coral",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 189,
+          "y": 826,
+          "w": 241,
+          "h": 68,
+          "rot": 16,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 60,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 181,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 159,
+          "y": 837,
+          "w": 167,
+          "h": 80,
+          "rot": 29,
+          "radius": 41,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 20,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 62,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 105,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 147,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 510,
+          "y": 404,
+          "w": 244,
+          "h": 68,
+          "rot": 0,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 44,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 122,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 200,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 556,
+          "y": 419,
+          "w": 169,
+          "h": 73,
+          "rot": 3,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 30,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 85,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 139,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 222,
+          "y": 418,
+          "w": 292,
+          "h": 67,
+          "rot": -27,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 53,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 146,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 239,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 208,
+          "y": 444,
+          "w": 166,
+          "h": 62,
+          "rot": -16,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 83,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 136,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 511,
+          "y": 824,
+          "w": 179,
+          "h": 121,
+          "rot": 2,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 156,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 98,
+              "color": "lime"
+            },
+            {
+              "x": 156,
+              "y": 98,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 503,
+          "y": 792,
+          "w": 221,
+          "h": 63,
+          "rot": -11,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 27,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 82,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 139,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 506,
+          "y": 829,
+          "w": 173,
+          "h": 60,
+          "rot": 15,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 43,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 130,
+              "y": 30,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Bold Bolt",
+      "colors": [
+        "teal",
+        "coral",
+        "pink",
+        "amber",
+        "violet"
+      ],
+      "seed": 6607919,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "teal",
+        "amber",
+        "coral",
+        "violet",
+        "pink",
+        "amber",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 514,
+          "y": 800,
+          "w": 152,
+          "h": 123,
+          "rot": -16,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 129,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 100,
+              "color": "violet"
+            },
+            {
+              "x": 129,
+              "y": 100,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 566,
+          "y": 853,
+          "w": 195,
+          "h": 63,
+          "rot": -8,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 35,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 98,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 160,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 205,
+          "y": 432,
+          "w": 185,
+          "h": 109,
+          "rot": 0,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 162,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 86,
+              "color": "amber"
+            },
+            {
+              "x": 162,
+              "y": 86,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 166,
+          "y": 442,
+          "w": 227,
+          "h": 79,
+          "rot": 26,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 41,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 114,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 186,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 160,
+          "y": 409,
+          "w": 186,
+          "h": 61,
+          "rot": 15,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 33,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 93,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 153,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 501,
+          "y": 441,
+          "w": 221,
+          "h": 63,
+          "rot": 19,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 27,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 82,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 139,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 194,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 432,
+          "y": 441,
+          "w": 211,
+          "h": 68,
+          "rot": 14,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 38,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 106,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 185,
+          "y": 797,
+          "w": 212,
+          "h": 72,
+          "rot": 16,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 38,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 106,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 205,
+          "y": 781,
+          "w": 204,
+          "h": 69,
+          "rot": -2,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 37,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 102,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Clever Bolt",
+      "colors": [
+        "pink",
+        "violet",
+        "lime",
+        "coral",
+        "amber"
+      ],
+      "seed": 6810866,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "amber",
+        "lime",
+        "coral",
+        "pink",
+        "violet",
+        "amber",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 518,
+          "y": 802,
+          "w": 290,
+          "h": 74,
+          "rot": 22,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 35,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 107,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 183,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 255,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 435,
+          "y": 791,
+          "w": 219,
+          "h": 65,
+          "rot": 5,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 39,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 110,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 180,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 201,
+          "y": 415,
+          "w": 209,
+          "h": 63,
+          "rot": -14,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 38,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 105,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 171,
+              "y": 32,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 164,
+          "y": 423,
+          "w": 181,
+          "h": 79,
+          "rot": 15,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 45,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 136,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 495,
+          "y": 430,
+          "w": 219,
+          "h": 80,
+          "rot": -5,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 39,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 110,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 180,
+              "y": 40,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 506,
+          "y": 408,
+          "w": 186,
+          "h": 60,
+          "rot": -6,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 93,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 153,
+              "y": 30,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 210,
+          "y": 792,
+          "w": 291,
+          "h": 77,
+          "rot": -16,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 52,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 146,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 239,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 294,
+          "y": 729,
+          "w": 237,
+          "h": 79,
+          "rot": 21,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 119,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 194,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 387,
+          "y": 764,
+          "w": 185,
+          "h": 66,
+          "rot": 17,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 33,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 93,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 152,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Coral Bolt",
+      "colors": [
+        "lime",
+        "teal",
+        "coral",
+        "violet",
+        "amber"
+      ],
+      "seed": 6926704,
+      "boxQueue": [
+        "amber",
+        "coral",
+        "teal",
+        "violet",
+        "lime",
+        "amber",
+        "coral",
+        "teal",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 511,
+          "y": 819,
+          "w": 230,
+          "h": 64,
+          "rot": -20,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 58,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 173,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 474,
+          "y": 866,
+          "w": 183,
+          "h": 60,
+          "rot": 5,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 33,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 92,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 150,
+              "y": 30,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 526,
+          "y": 445,
+          "w": 191,
+          "h": 103,
+          "rot": -13,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 168,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 80,
+              "color": "lime"
+            },
+            {
+              "x": 168,
+              "y": 80,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 551,
+          "y": 493,
+          "w": 194,
+          "h": 69,
+          "rot": -14,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 97,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 159,
+              "y": 35,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 454,
+          "y": 453,
+          "w": 203,
+          "h": 79,
+          "rot": 23,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 24,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 75,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 128,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 179,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 218,
+          "y": 808,
+          "w": 145,
+          "h": 113,
+          "rot": -1,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 122,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 90,
+              "color": "amber"
+            },
+            {
+              "x": 122,
+              "y": 90,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 189,
+          "y": 860,
+          "w": 168,
+          "h": 77,
+          "rot": -11,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 30,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 84,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 138,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 211,
+          "y": 421,
+          "w": 255,
+          "h": 68,
+          "rot": 11,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 46,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 128,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 241,
+          "y": 416,
+          "w": 188,
+          "h": 75,
+          "rot": -7,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 70,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Crafty Bolt",
+      "colors": [
+        "violet",
+        "teal",
+        "pink",
+        "coral",
+        "amber"
+      ],
+      "seed": 7026704,
+      "boxQueue": [
+        "coral",
+        "teal",
+        "pink",
+        "violet",
+        "pink",
+        "amber",
+        "teal",
+        "amber",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 520,
+          "y": 402,
+          "w": 281,
+          "h": 66,
+          "rot": -27,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 34,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 104,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 177,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 247,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 549,
+          "y": 403,
+          "w": 183,
+          "h": 66,
+          "rot": 15,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 22,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 68,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 115,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 161,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 200,
+          "y": 779,
+          "w": 185,
+          "h": 112,
+          "rot": -9,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 162,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 89,
+              "color": "pink"
+            },
+            {
+              "x": 162,
+              "y": 89,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 193,
+          "y": 743,
+          "w": 176,
+          "h": 76,
+          "rot": 5,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 21,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 65,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 111,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 155,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 190,
+          "y": 411,
+          "w": 169,
+          "h": 124,
+          "rot": 16,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 146,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 101,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 204,
+          "y": 364,
+          "w": 189,
+          "h": 81,
+          "rot": 26,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 34,
+              "y": 41,
+              "color": "teal"
+            },
+            {
+              "x": 95,
+              "y": 41,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 187,
+          "y": 391,
+          "w": 237,
+          "h": 72,
+          "rot": 11,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 43,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 119,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 487,
+          "y": 774,
+          "w": 211,
+          "h": 61,
+          "rot": -17,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 38,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 106,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 449,
+          "y": 771,
+          "w": 218,
+          "h": 70,
+          "rot": -26,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 39,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 109,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Crystal Bolt",
+      "colors": [
+        "amber",
+        "teal",
+        "coral",
+        "violet",
+        "pink"
+      ],
+      "seed": 7087109,
+      "boxQueue": [
+        "coral",
+        "pink",
+        "amber",
+        "teal",
+        "violet",
+        "coral",
+        "pink",
+        "amber",
+        "teal",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 214,
+          "y": 796,
+          "w": 190,
+          "h": 113,
+          "rot": 14,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 167,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 90,
+              "color": "teal"
+            },
+            {
+              "x": 167,
+              "y": 90,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 211,
+          "y": 832,
+          "w": 241,
+          "h": 68,
+          "rot": -3,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 121,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 198,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 174,
+          "y": 767,
+          "w": 179,
+          "h": 61,
+          "rot": -20,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 21,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 66,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 113,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 158,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 503,
+          "y": 806,
+          "w": 199,
+          "h": 70,
+          "rot": -14,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 24,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 74,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 125,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 175,
+              "y": 35,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 551,
+          "y": 792,
+          "w": 221,
+          "h": 64,
+          "rot": 19,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 40,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 111,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 181,
+              "y": 32,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 200,
+          "y": 419,
+          "w": 232,
+          "h": 69,
+          "rot": -1,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 28,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 86,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 146,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 204,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 289,
+          "y": 416,
+          "w": 180,
+          "h": 79,
+          "rot": -29,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 32,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 90,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 499,
+          "y": 400,
+          "w": 156,
+          "h": 121,
+          "rot": 14,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 133,
+              "y": 23,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 468,
+          "y": 378,
+          "w": 205,
+          "h": 73,
+          "rot": 11,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 37,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 103,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 442,
+          "y": 357,
+          "w": 164,
+          "h": 73,
+          "rot": 21,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 20,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 61,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Echo Bolt",
+      "colors": [
+        "violet",
+        "lime",
+        "teal",
+        "pink",
+        "amber"
+      ],
+      "seed": 7234623,
+      "boxQueue": [
+        "lime",
+        "amber",
+        "violet",
+        "teal",
+        "pink",
+        "teal",
+        "lime",
+        "pink",
+        "amber",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 503,
+          "y": 431,
+          "w": 278,
+          "h": 71,
+          "rot": 17,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 50,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 139,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 228,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 466,
+          "y": 432,
+          "w": 160,
+          "h": 74,
+          "rot": 18,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 19,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 59,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 101,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 141,
+              "y": 37,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 535,
+          "y": 817,
+          "w": 208,
+          "h": 68,
+          "rot": -15,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 52,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 156,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 501,
+          "y": 796,
+          "w": 226,
+          "h": 62,
+          "rot": -5,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 27,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 84,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 142,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 199,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 443,
+          "y": 830,
+          "w": 255,
+          "h": 77,
+          "rot": -13,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 46,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 128,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 209,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 207,
+          "y": 453,
+          "w": 239,
+          "h": 60,
+          "rot": 24,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 29,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 88,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 151,
+              "y": 30,
+              "color": "amber"
+            },
+            {
+              "x": 210,
+              "y": 30,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 252,
+          "y": 451,
+          "w": 224,
+          "h": 74,
+          "rot": 27,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 40,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 112,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 184,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 212,
+          "y": 438,
+          "w": 161,
+          "h": 66,
+          "rot": 20,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 40,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 121,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 212,
+          "y": 784,
+          "w": 179,
+          "h": 113,
+          "rot": -5,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 156,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 90,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 213,
+          "y": 812,
+          "w": 177,
+          "h": 80,
+          "rot": -7,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 44,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 133,
+              "y": 40,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Final Bolt",
+      "colors": [
+        "amber",
+        "pink",
+        "violet",
+        "coral",
+        "lime"
+      ],
+      "seed": 7239595,
+      "boxQueue": [
+        "coral",
+        "amber",
+        "violet",
+        "lime",
+        "pink",
+        "coral",
+        "amber",
+        "violet",
+        "lime",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 502,
+          "y": 409,
+          "w": 222,
+          "h": 66,
+          "rot": 1,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 56,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 167,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 479,
+          "y": 374,
+          "w": 212,
+          "h": 61,
+          "rot": 25,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 25,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 78,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 134,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 187,
+              "y": 31,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 431,
+          "y": 339,
+          "w": 239,
+          "h": 75,
+          "rot": 16,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 43,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 120,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 196,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 531,
+          "y": 814,
+          "w": 188,
+          "h": 102,
+          "rot": 4,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 165,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 79,
+              "color": "amber"
+            },
+            {
+              "x": 165,
+              "y": 79,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 600,
+          "y": 819,
+          "w": 167,
+          "h": 80,
+          "rot": -19,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 20,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 62,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 105,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 147,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 578,
+          "y": 837,
+          "w": 167,
+          "h": 77,
+          "rot": 28,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 84,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 137,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 218,
+          "y": 444,
+          "w": 231,
+          "h": 61,
+          "rot": 29,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 58,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 173,
+              "y": 31,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 180,
+          "y": 398,
+          "w": 210,
+          "h": 67,
+          "rot": -4,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 38,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 105,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 172,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 182,
+          "y": 815,
+          "w": 149,
+          "h": 121,
+          "rot": 0,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 126,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 98,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 158,
+          "y": 798,
+          "w": 160,
+          "h": 80,
+          "rot": -27,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 19,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 59,
+              "y": 40,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "name": "Frosted Bolt",
+      "colors": [
+        "lime",
+        "teal",
+        "coral",
+        "pink",
+        "amber"
+      ],
+      "seed": 7323757,
+      "boxQueue": [
+        "pink",
+        "amber",
+        "coral",
+        "lime",
+        "teal",
+        "pink",
+        "amber",
+        "coral",
+        "lime",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 537,
+          "y": 433,
+          "w": 189,
+          "h": 122,
+          "rot": -9,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 166,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 99,
+              "color": "teal"
+            },
+            {
+              "x": 166,
+              "y": 99,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 531,
+          "y": 467,
+          "w": 207,
+          "h": 63,
+          "rot": 10,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 25,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 77,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 130,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 182,
+              "y": 32,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 554,
+          "y": 506,
+          "w": 194,
+          "h": 67,
+          "rot": 21,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 35,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 97,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 159,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 209,
+          "y": 806,
+          "w": 142,
+          "h": 120,
+          "rot": -16,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 119,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 97,
+              "color": "amber"
+            },
+            {
+              "x": 119,
+              "y": 97,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 202,
+          "y": 855,
+          "w": 226,
+          "h": 71,
+          "rot": 8,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 57,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 170,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 496,
+          "y": 829,
+          "w": 291,
+          "h": 62,
+          "rot": -2,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 73,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 218,
+              "y": 31,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 576,
+          "y": 841,
+          "w": 224,
+          "h": 65,
+          "rot": -25,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 27,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 83,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 141,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 197,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 556,
+          "y": 821,
+          "w": 178,
+          "h": 59,
+          "rot": 3,
+          "radius": 30,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 45,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 134,
+              "y": 30,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 228,
+          "y": 442,
+          "w": 254,
+          "h": 76,
+          "rot": 15,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 94,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 160,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 198,
+          "y": 468,
+          "w": 206,
+          "h": 67,
+          "rot": -24,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 37,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 103,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "name": "Glass Bolt",
+      "colors": [
+        "teal",
+        "pink",
+        "violet",
+        "lime",
+        "coral"
+      ],
+      "seed": 7732598,
+      "boxQueue": [
+        "violet",
+        "lime",
+        "pink",
+        "coral",
+        "teal",
+        "violet",
+        "lime",
+        "pink",
+        "coral",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 519,
+          "y": 434,
+          "w": 213,
+          "h": 76,
+          "rot": -6,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 38,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 107,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 175,
+              "y": 38,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 466,
+          "y": 444,
+          "w": 199,
+          "h": 74,
+          "rot": 3,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 24,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 74,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 125,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 175,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 187,
+          "y": 799,
+          "w": 253,
+          "h": 70,
+          "rot": 16,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 127,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 207,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 158,
+          "y": 794,
+          "w": 216,
+          "h": 70,
+          "rot": 19,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 39,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 108,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 177,
+              "y": 35,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 149,
+          "y": 825,
+          "w": 214,
+          "h": 71,
+          "rot": 21,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 39,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 107,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 175,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 200,
+          "y": 416,
+          "w": 233,
+          "h": 66,
+          "rot": -25,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 58,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 175,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 143,
+          "y": 469,
+          "w": 213,
+          "h": 69,
+          "rot": 10,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 26,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 79,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 134,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 187,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 541,
+          "y": 807,
+          "w": 170,
+          "h": 133,
+          "rot": -4,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 147,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 110,
+              "color": "teal"
+            },
+            {
+              "x": 147,
+              "y": 110,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 561,
+          "y": 855,
+          "w": 201,
+          "h": 81,
+          "rot": -20,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 24,
+              "y": 41,
+              "color": "teal"
+            },
+            {
+              "x": 74,
+              "y": 41,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 520,
+          "y": 790,
+          "w": 198,
+          "h": 62,
+          "rot": 27,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 36,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 99,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "name": "Golden Bolt",
+      "colors": [
+        "violet",
+        "amber",
+        "lime",
+        "coral",
+        "teal"
+      ],
+      "seed": 7808841,
+      "boxQueue": [
+        "coral",
+        "amber",
+        "teal",
+        "lime",
+        "violet",
+        "coral",
+        "amber",
+        "teal",
+        "lime",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 523,
+          "y": 820,
+          "w": 272,
+          "h": 61,
+          "rot": -26,
+          "radius": 31,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 33,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 101,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 171,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 239,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 508,
+          "y": 798,
+          "w": 161,
+          "h": 64,
+          "rot": -24,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 40,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 121,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 462,
+          "y": 814,
+          "w": 223,
+          "h": 79,
+          "rot": 0,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 40,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 112,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 183,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 192,
+          "y": 429,
+          "w": 280,
+          "h": 68,
+          "rot": 3,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 50,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 140,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 230,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 297,
+          "y": 420,
+          "w": 235,
+          "h": 68,
+          "rot": 7,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 28,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 87,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 148,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 207,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 359,
+          "y": 440,
+          "w": 208,
+          "h": 68,
+          "rot": -6,
+          "radius": 34,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 104,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 171,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 179,
+          "y": 803,
+          "w": 185,
+          "h": 122,
+          "rot": 19,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 162,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 99,
+              "color": "violet"
+            },
+            {
+              "x": 162,
+              "y": 99,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 148,
+          "y": 830,
+          "w": 191,
+          "h": 72,
+          "rot": 20,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 34,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 96,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 157,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 525,
+          "y": 435,
+          "w": 165,
+          "h": 104,
+          "rot": 17,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 142,
+              "y": 23,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 432,
+          "y": 450,
+          "w": 239,
+          "h": 68,
+          "rot": -27,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 43,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 120,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "name": "Hidden Bolt",
+      "colors": [
+        "violet",
+        "lime",
+        "amber",
+        "coral",
+        "teal"
+      ],
+      "seed": 8621551,
+      "boxQueue": [
+        "lime",
+        "teal",
+        "amber",
+        "violet",
+        "coral",
+        "lime",
+        "teal",
+        "amber",
+        "violet",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 210,
+          "y": 801,
+          "w": 151,
+          "h": 124,
+          "rot": 9,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 128,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 101,
+              "color": "violet"
+            },
+            {
+              "x": 128,
+              "y": 101,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 271,
+          "y": 778,
+          "w": 257,
+          "h": 80,
+          "rot": 10,
+          "radius": 41,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 46,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 129,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 211,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 234,
+          "y": 425,
+          "w": 160,
+          "h": 115,
+          "rot": -15,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 137,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 92,
+              "color": "violet"
+            },
+            {
+              "x": 137,
+              "y": 92,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 261,
+          "y": 463,
+          "w": 223,
+          "h": 78,
+          "rot": -2,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 27,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 83,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 140,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 196,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 349,
+          "y": 430,
+          "w": 215,
+          "h": 60,
+          "rot": -10,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 39,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 108,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 176,
+              "y": 30,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 524,
+          "y": 443,
+          "w": 262,
+          "h": 80,
+          "rot": 21,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 47,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 131,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 215,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 550,
+          "y": 464,
+          "w": 208,
+          "h": 61,
+          "rot": 23,
+          "radius": 31,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 52,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 156,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 518,
+          "y": 502,
+          "w": 257,
+          "h": 70,
+          "rot": 2,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 129,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 211,
+              "y": 35,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 541,
+          "y": 807,
+          "w": 176,
+          "h": 127,
+          "rot": -10,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 153,
+              "y": 23,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 510,
+          "y": 837,
+          "w": 232,
+          "h": 64,
+          "rot": 14,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 28,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 86,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Loose Bolt",
+      "colors": [
+        "coral",
+        "teal",
+        "violet",
+        "pink",
+        "amber"
+      ],
+      "seed": 7977165,
+      "boxQueue": [
+        "amber",
+        "teal",
+        "pink",
+        "violet",
+        "coral",
+        "amber",
+        "teal",
+        "pink",
+        "violet",
+        "coral",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 195,
+          "y": 432,
+          "w": 191,
+          "h": 131,
+          "rot": -17,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 168,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 108,
+              "color": "teal"
+            },
+            {
+              "x": 168,
+              "y": 108,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 134,
+          "y": 462,
+          "w": 168,
+          "h": 77,
+          "rot": 25,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 30,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 84,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 138,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 170,
+          "y": 492,
+          "w": 250,
+          "h": 73,
+          "rot": 0,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 45,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 125,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 205,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 510,
+          "y": 413,
+          "w": 268,
+          "h": 68,
+          "rot": -24,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 67,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 201,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 581,
+          "y": 413,
+          "w": 189,
+          "h": 70,
+          "rot": -12,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 34,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 95,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 155,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 542,
+          "y": 407,
+          "w": 222,
+          "h": 76,
+          "rot": -14,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 27,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 82,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 140,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 195,
+              "y": 38,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 195,
+          "y": 822,
+          "w": 238,
+          "h": 75,
+          "rot": 19,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 43,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 119,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 195,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 198,
+          "y": 790,
+          "w": 186,
+          "h": 80,
+          "rot": -14,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 22,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 69,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 117,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 164,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 524,
+          "y": 814,
+          "w": 146,
+          "h": 129,
+          "rot": 13,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 123,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 106,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 497,
+          "y": 774,
+          "w": 248,
+          "h": 71,
+          "rot": 14,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 45,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 124,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 456,
+          "y": 741,
+          "w": 230,
+          "h": 67,
+          "rot": -6,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 28,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 85,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "name": "Lucky Bolt",
+      "colors": [
+        "violet",
+        "coral",
+        "teal",
+        "lime",
+        "pink"
+      ],
+      "seed": 7974218,
+      "boxQueue": [
+        "lime",
+        "teal",
+        "coral",
+        "pink",
+        "violet",
+        "lime",
+        "teal",
+        "coral",
+        "pink",
+        "violet",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 510,
+          "y": 791,
+          "w": 286,
+          "h": 70,
+          "rot": -24,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 34,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 106,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 180,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 252,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 516,
+          "y": 825,
+          "w": 211,
+          "h": 77,
+          "rot": -26,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 38,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 106,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 173,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 569,
+          "y": 810,
+          "w": 231,
+          "h": 77,
+          "rot": 5,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 58,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 173,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 506,
+          "y": 426,
+          "w": 281,
+          "h": 70,
+          "rot": 7,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 51,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 141,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 230,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 455,
+          "y": 440,
+          "w": 177,
+          "h": 69,
+          "rot": 12,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 32,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 89,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 145,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 517,
+          "y": 442,
+          "w": 170,
+          "h": 79,
+          "rot": -3,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 128,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 193,
+          "y": 811,
+          "w": 192,
+          "h": 77,
+          "rot": 23,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 96,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 157,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 148,
+          "y": 806,
+          "w": 178,
+          "h": 73,
+          "rot": 2,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 21,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 66,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 112,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 157,
+              "y": 37,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 211,
+          "y": 406,
+          "w": 138,
+          "h": 137,
+          "rot": 12,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 115,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 114,
+              "color": "coral"
+            },
+            {
+              "x": 115,
+              "y": 114,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 242,
+          "y": 366,
+          "w": 162,
+          "h": 63,
+          "rot": 12,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 29,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 81,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 133,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 316,
+          "y": 460,
+          "w": 245,
+          "h": 60,
+          "rot": -17,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 29,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 91,
+              "y": 30,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Mint Bolt",
+      "colors": [
+        "violet",
+        "coral",
+        "pink",
+        "lime",
+        "teal"
+      ],
+      "seed": 8105894,
+      "boxQueue": [
+        "violet",
+        "lime",
+        "pink",
+        "teal",
+        "coral",
+        "violet",
+        "lime",
+        "pink",
+        "teal",
+        "coral",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 220,
+          "y": 439,
+          "w": 242,
+          "h": 68,
+          "rot": -25,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 61,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 182,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 186,
+          "y": 466,
+          "w": 252,
+          "h": 79,
+          "rot": 2,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 93,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 159,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 222,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 185,
+          "y": 440,
+          "w": 226,
+          "h": 77,
+          "rot": -6,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 27,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 84,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 142,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 199,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 539,
+          "y": 421,
+          "w": 180,
+          "h": 114,
+          "rot": 11,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 157,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 91,
+              "color": "coral"
+            },
+            {
+              "x": 157,
+              "y": 91,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 502,
+          "y": 417,
+          "w": 255,
+          "h": 60,
+          "rot": -16,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 128,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 209,
+              "y": 30,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 585,
+          "y": 411,
+          "w": 187,
+          "h": 65,
+          "rot": -21,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 47,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 140,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 518,
+          "y": 806,
+          "w": 174,
+          "h": 128,
+          "rot": 21,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 151,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 105,
+              "color": "teal"
+            },
+            {
+              "x": 151,
+              "y": 105,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 493,
+          "y": 859,
+          "w": 159,
+          "h": 73,
+          "rot": 21,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 29,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 80,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 130,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 364,
+          "y": 840,
+          "w": 205,
+          "h": 63,
+          "rot": -9,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 103,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 168,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 222,
+          "y": 806,
+          "w": 202,
+          "h": 72,
+          "rot": -18,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 24,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 75,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 253,
+          "y": 772,
+          "w": 206,
+          "h": 74,
+          "rot": -4,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 25,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 76,
+              "y": 37,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Nested Bolt",
+      "colors": [
+        "coral",
+        "teal",
+        "amber",
+        "violet",
+        "lime"
+      ],
+      "seed": 8293003,
+      "boxQueue": [
+        "lime",
+        "amber",
+        "teal",
+        "coral",
+        "violet",
+        "lime",
+        "amber",
+        "teal",
+        "coral",
+        "violet",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 497,
+          "y": 817,
+          "w": 185,
+          "h": 97,
+          "rot": -13,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 162,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 74,
+              "color": "lime"
+            },
+            {
+              "x": 162,
+              "y": 74,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 552,
+          "y": 818,
+          "w": 169,
+          "h": 80,
+          "rot": -19,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 30,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 85,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 139,
+              "y": 40,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 580,
+          "y": 807,
+          "w": 224,
+          "h": 71,
+          "rot": -7,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 40,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 112,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 184,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 498,
+          "y": 413,
+          "w": 279,
+          "h": 68,
+          "rot": 17,
+          "radius": 34,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 70,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 209,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 539,
+          "y": 444,
+          "w": 243,
+          "h": 63,
+          "rot": -2,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 44,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 122,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 199,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 464,
+          "y": 443,
+          "w": 225,
+          "h": 81,
+          "rot": -2,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 56,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 169,
+              "y": 41,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 201,
+          "y": 414,
+          "w": 260,
+          "h": 77,
+          "rot": 15,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 31,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 96,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 164,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 229,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 226,
+          "y": 409,
+          "w": 219,
+          "h": 63,
+          "rot": -13,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 39,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 110,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 180,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 177,
+          "y": 804,
+          "w": 143,
+          "h": 136,
+          "rot": 11,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 120,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 113,
+              "color": "lime"
+            },
+            {
+              "x": 120,
+              "y": 113,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 201,
+          "y": 864,
+          "w": 253,
+          "h": 69,
+          "rot": 17,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 127,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 207,
+              "y": 35,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 247,
+          "y": 869,
+          "w": 208,
+          "h": 66,
+          "rot": -10,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 37,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 104,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "name": "Painted Bolt",
+      "colors": [
+        "violet",
+        "teal",
+        "coral",
+        "pink",
+        "lime",
+        "amber"
+      ],
+      "seed": 8100000,
+      "boxQueue": [
+        "teal",
+        "amber",
+        "coral",
+        "pink",
+        "violet",
+        "lime",
+        "amber",
+        "pink",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 539,
+          "y": 448,
+          "w": 230,
+          "h": 69,
+          "rot": 4,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 28,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 85,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 145,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 202,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 571,
+          "y": 412,
+          "w": 248,
+          "h": 62,
+          "rot": -11,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 62,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 186,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 432,
+          "w": 203,
+          "h": 74,
+          "rot": -26,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 37,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 102,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 166,
+              "y": 37,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 204,
+          "y": 441,
+          "w": 263,
+          "h": 63,
+          "rot": 16,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 47,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 132,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 216,
+              "y": 32,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 288,
+          "y": 445,
+          "w": 191,
+          "h": 68,
+          "rot": 13,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 71,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 120,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 168,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 197,
+          "y": 779,
+          "w": 290,
+          "h": 72,
+          "rot": -3,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 107,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 183,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 255,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 311,
+          "y": 773,
+          "w": 179,
+          "h": 59,
+          "rot": 8,
+          "radius": 30,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 21,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 66,
+              "y": 30,
+              "color": "amber"
+            },
+            {
+              "x": 113,
+              "y": 30,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 501,
+          "y": 819,
+          "w": 292,
+          "h": 67,
+          "rot": -20,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 73,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 219,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 485,
+          "y": 799,
+          "w": 176,
+          "h": 76,
+          "rot": -9,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 32,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 88,
+              "y": 38,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Quiet Bolt",
+      "colors": [
+        "lime",
+        "violet",
+        "coral",
+        "teal",
+        "pink",
+        "amber"
+      ],
+      "seed": 8207919,
+      "boxQueue": [
+        "teal",
+        "coral",
+        "violet",
+        "amber",
+        "pink",
+        "lime",
+        "coral",
+        "amber",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 538,
+          "y": 398,
+          "w": 261,
+          "h": 75,
+          "rot": -24,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 31,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 97,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 164,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 230,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 485,
+          "y": 424,
+          "w": 242,
+          "h": 63,
+          "rot": 21,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 61,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 182,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 212,
+          "y": 805,
+          "w": 187,
+          "h": 135,
+          "rot": 7,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 164,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 112,
+              "color": "lime"
+            },
+            {
+              "x": 164,
+              "y": 112,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 203,
+          "y": 763,
+          "w": 245,
+          "h": 68,
+          "rot": 11,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 44,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 123,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 201,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 500,
+          "y": 817,
+          "w": 218,
+          "h": 64,
+          "rot": 28,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 39,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 109,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 179,
+              "y": 32,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 505,
+          "y": 841,
+          "w": 161,
+          "h": 71,
+          "rot": -18,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 40,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 121,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 187,
+          "y": 445,
+          "w": 221,
+          "h": 77,
+          "rot": 27,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 40,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 111,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 181,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 140,
+          "y": 425,
+          "w": 166,
+          "h": 75,
+          "rot": 14,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 83,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 136,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 254,
+          "y": 449,
+          "w": 186,
+          "h": 61,
+          "rot": 27,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 22,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 69,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 117,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Rapid Bolt",
+      "colors": [
+        "lime",
+        "amber",
+        "coral",
+        "teal",
+        "pink",
+        "violet"
+      ],
+      "seed": 8300000,
+      "boxQueue": [
+        "lime",
+        "teal",
+        "pink",
+        "coral",
+        "amber",
+        "violet",
+        "teal",
+        "pink",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 534,
+          "y": 449,
+          "w": 189,
+          "h": 98,
+          "rot": 7,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 166,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 75,
+              "color": "teal"
+            },
+            {
+              "x": 166,
+              "y": 75,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 505,
+          "y": 431,
+          "w": 233,
+          "h": 60,
+          "rot": 24,
+          "radius": 31,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 86,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 147,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 205,
+              "y": 30,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 209,
+          "y": 456,
+          "w": 227,
+          "h": 60,
+          "rot": -20,
+          "radius": 31,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 41,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 114,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 186,
+              "y": 30,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 328,
+          "y": 433,
+          "w": 223,
+          "h": 70,
+          "rot": -30,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 40,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 112,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 183,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 523,
+          "y": 804,
+          "w": 226,
+          "h": 65,
+          "rot": -13,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 113,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 185,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 425,
+          "y": 813,
+          "w": 212,
+          "h": 66,
+          "rot": -7,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 38,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 106,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 174,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 224,
+          "y": 806,
+          "w": 247,
+          "h": 77,
+          "rot": -6,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 44,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 124,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 203,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 348,
+          "y": 844,
+          "w": 196,
+          "h": 65,
+          "rot": 19,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 49,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 147,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 351,
+          "y": 873,
+          "w": 168,
+          "h": 65,
+          "rot": -8,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 20,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 62,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "name": "Rusted Bolt",
+      "colors": [
+        "coral",
+        "violet",
+        "amber",
+        "pink",
+        "teal",
+        "lime"
+      ],
+      "seed": 8400000,
+      "boxQueue": [
+        "lime",
+        "amber",
+        "teal",
+        "coral",
+        "violet",
+        "pink",
+        "amber",
+        "teal",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 203,
+          "y": 795,
+          "w": 229,
+          "h": 60,
+          "rot": 2,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 27,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 85,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 144,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 202,
+              "y": 30,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 174,
+          "y": 813,
+          "w": 207,
+          "h": 81,
+          "rot": -4,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 25,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 77,
+              "y": 41,
+              "color": "coral"
+            },
+            {
+              "x": 130,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 182,
+              "y": 41,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 176,
+          "y": 849,
+          "w": 185,
+          "h": 68,
+          "rot": 17,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 93,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 152,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 496,
+          "y": 459,
+          "w": 187,
+          "h": 111,
+          "rot": 7,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 164,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 88,
+              "color": "violet"
+            },
+            {
+              "x": 164,
+              "y": 88,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 505,
+          "y": 434,
+          "w": 254,
+          "h": 69,
+          "rot": -16,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 64,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 191,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 518,
+          "y": 785,
+          "w": 145,
+          "h": 122,
+          "rot": -12,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 122,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 99,
+              "color": "teal"
+            },
+            {
+              "x": 122,
+              "y": 99,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 508,
+          "y": 808,
+          "w": 164,
+          "h": 75,
+          "rot": -3,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 20,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 61,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 220,
+          "y": 443,
+          "w": 189,
+          "h": 135,
+          "rot": -14,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 166,
+              "y": 23,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 335,
+          "y": 474,
+          "w": 204,
+          "h": 76,
+          "rot": -12,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 37,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 102,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "name": "Secret Bolt",
+      "colors": [
+        "coral",
+        "violet",
+        "amber",
+        "lime",
+        "teal",
+        "pink"
+      ],
+      "seed": 8500000,
+      "boxQueue": [
+        "teal",
+        "pink",
+        "coral",
+        "violet",
+        "amber",
+        "lime",
+        "teal",
+        "violet",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 189,
+          "y": 440,
+          "w": 254,
+          "h": 67,
+          "rot": 10,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 46,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 127,
+              "y": 34,
+              "color": "amber"
             },
             {
               "x": 208,
@@ -2127,140 +17975,216 @@
         },
         {
           "type": "bar",
-          "x": 153,
-          "y": 392,
-          "w": 197,
-          "h": 81,
-          "rot": 10,
-          "radius": 41,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 35,
-              "y": 41,
-              "color": "teal"
-            },
-            {
-              "x": 99,
-              "y": 41,
-              "color": "lime"
-            },
-            {
-              "x": 162,
-              "y": 41,
-              "color": "pink"
-            }
-          ]
-        },
-        {
-          "type": "card",
-          "x": 224,
-          "y": 781,
-          "w": 193,
-          "h": 110,
-          "rot": 19,
-          "radius": 27,
+          "x": 162,
+          "y": 427,
+          "w": 218,
+          "h": 63,
+          "rot": 6,
+          "radius": 32,
           "tint": 0,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "lime"
+              "x": 39,
+              "y": 32,
+              "color": "violet"
             },
             {
-              "x": 167,
-              "y": 26,
+              "x": 109,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 179,
+              "y": 32,
               "color": "teal"
-            },
-            {
-              "x": 26,
-              "y": 84,
-              "color": "coral"
-            },
-            {
-              "x": 167,
-              "y": 84,
-              "color": "pink"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 201,
-          "y": 805,
-          "w": 189,
-          "h": 73,
-          "rot": 28,
+          "x": 512,
+          "y": 433,
+          "w": 230,
+          "h": 74,
+          "rot": -19,
           "radius": 37,
           "tint": 4,
           "screws": [
             {
-              "x": 34,
+              "x": 41,
               "y": 37,
-              "color": "teal"
+              "color": "pink"
             },
             {
-              "x": 95,
+              "x": 115,
               "y": 37,
-              "color": "coral"
+              "color": "violet"
             },
             {
-              "x": 155,
+              "x": 189,
               "y": 37,
-              "color": "lime"
+              "color": "pink"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 492,
-          "y": 345,
-          "w": 316,
-          "h": 77,
-          "rot": -26,
-          "radius": 39,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 57,
-              "y": 39,
-              "color": "coral"
-            },
-            {
-              "x": 158,
-              "y": 39,
-              "color": "teal"
-            },
-            {
-              "x": 259,
-              "y": 39,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 348,
-          "y": 338,
-          "w": 190,
-          "h": 80,
-          "rot": -17,
-          "radius": 40,
+          "x": 520,
+          "y": 460,
+          "w": 176,
+          "h": 72,
+          "rot": -5,
+          "radius": 36,
           "tint": 3,
           "screws": [
             {
-              "x": 34,
-              "y": 40,
-              "color": "lime"
+              "x": 21,
+              "y": 36,
+              "color": "amber"
             },
             {
-              "x": 95,
-              "y": 40,
+              "x": 65,
+              "y": 36,
               "color": "teal"
             },
             {
-              "x": 156,
-              "y": 40,
+              "x": 111,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 155,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 217,
+          "y": 814,
+          "w": 254,
+          "h": 68,
+          "rot": -28,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 46,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 127,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 208,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 179,
+          "y": 842,
+          "w": 166,
+          "h": 64,
+          "rot": -30,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 30,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 83,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 136,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 261,
+          "y": 787,
+          "w": 166,
+          "h": 66,
+          "rot": -16,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 83,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 136,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 533,
+          "y": 787,
+          "w": 203,
+          "h": 75,
+          "rot": 30,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 102,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 166,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 547,
+          "y": 763,
+          "w": 194,
+          "h": 72,
+          "rot": -18,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 49,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 146,
+              "y": 36,
               "color": "coral"
             }
           ]
@@ -2268,169 +18192,1334 @@
       ]
     },
     {
-      "id": 14,
-      "name": "Violet Haze",
-      "boxSlots": 3,
+      "id": 76,
+      "name": "Silver Bolt",
       "colors": [
         "coral",
-        "amber",
+        "violet",
+        "pink",
         "lime",
-        "teal"
+        "teal",
+        "amber"
       ],
-      "seed": 2423757,
+      "seed": 8607919,
+      "boxQueue": [
+        "lime",
+        "pink",
+        "teal",
+        "violet",
+        "amber",
+        "coral",
+        "pink",
+        "teal",
+        "violet"
+      ],
       "plates": [
         {
-          "type": "bar",
-          "x": 508,
-          "y": 343,
-          "w": 278,
-          "h": 73,
-          "rot": 16,
-          "radius": 37,
+          "type": "card",
+          "x": 210,
+          "y": 796,
+          "w": 171,
+          "h": 113,
+          "rot": -13,
+          "radius": 24,
           "tint": 1,
           "screws": [
             {
-              "x": 70,
-              "y": 37,
-              "color": "coral"
+              "x": 23,
+              "y": 23,
+              "color": "pink"
             },
             {
-              "x": 209,
-              "y": 37,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 529,
-          "y": 302,
-          "w": 219,
-          "h": 75,
-          "rot": 27,
-          "radius": 38,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 39,
-              "y": 38,
-              "color": "lime"
-            },
-            {
-              "x": 110,
-              "y": 38,
-              "color": "coral"
-            },
-            {
-              "x": 180,
-              "y": 38,
+              "x": 148,
+              "y": 23,
               "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 193,
-          "y": 794,
-          "w": 243,
-          "h": 80,
-          "rot": 4,
-          "radius": 40,
-          "tint": 4,
-          "screws": [
+            },
             {
-              "x": 44,
-              "y": 40,
+              "x": 23,
+              "y": 90,
               "color": "teal"
             },
             {
-              "x": 122,
-              "y": 40,
-              "color": "coral"
+              "x": 148,
+              "y": 90,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 187,
+          "y": 814,
+          "w": 164,
+          "h": 76,
+          "rot": 15,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 30,
+              "y": 38,
+              "color": "lime"
             },
             {
-              "x": 199,
-              "y": 40,
-              "color": "lime"
+              "x": 82,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 134,
+              "y": 38,
+              "color": "violet"
             }
           ]
         },
         {
           "type": "bar",
           "x": 501,
-          "y": 764,
-          "w": 264,
-          "h": 89,
-          "rot": -9,
-          "radius": 45,
+          "y": 457,
+          "w": 209,
+          "h": 68,
+          "rot": -25,
+          "radius": 34,
           "tint": 3,
           "screws": [
             {
-              "x": 32,
-              "y": 45,
-              "color": "lime"
+              "x": 25,
+              "y": 34,
+              "color": "violet"
             },
             {
-              "x": 98,
-              "y": 45,
+              "x": 77,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 132,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 184,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 437,
+          "y": 462,
+          "w": 230,
+          "h": 71,
+          "rot": -21,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 41,
+              "y": 36,
               "color": "teal"
             },
             {
-              "x": 166,
-              "y": 45,
+              "x": 115,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 189,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 185,
+          "y": 418,
+          "w": 194,
+          "h": 68,
+          "rot": 12,
+          "radius": 34,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 49,
+              "y": 34,
               "color": "lime"
             },
             {
-              "x": 232,
-              "y": 45,
+              "x": 146,
+              "y": 34,
               "color": "teal"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 443,
-          "y": 737,
-          "w": 210,
-          "h": 88,
-          "rot": 18,
-          "radius": 44,
-          "tint": 4,
+          "x": 196,
+          "y": 458,
+          "w": 198,
+          "h": 72,
+          "rot": 16,
+          "radius": 36,
+          "tint": 2,
           "screws": [
             {
-              "x": 53,
-              "y": 44,
-              "color": "lime"
+              "x": 36,
+              "y": 36,
+              "color": "amber"
             },
             {
-              "x": 158,
-              "y": 44,
+              "x": 99,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 162,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 189,
+          "y": 488,
+          "w": 229,
+          "h": 74,
+          "rot": 30,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 57,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 172,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 507,
+          "y": 776,
+          "w": 212,
+          "h": 74,
+          "rot": -16,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 38,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 106,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 174,
+              "y": 37,
               "color": "coral"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 213,
-          "y": 351,
-          "w": 216,
+          "x": 519,
+          "y": 750,
+          "w": 209,
+          "h": 66,
+          "rot": -17,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 38,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 105,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 171,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Steady Bolt",
+      "colors": [
+        "coral",
+        "lime",
+        "amber",
+        "teal",
+        "violet",
+        "pink"
+      ],
+      "seed": 8700000,
+      "boxQueue": [
+        "lime",
+        "violet",
+        "pink",
+        "coral",
+        "teal",
+        "amber",
+        "violet",
+        "teal",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 187,
+          "y": 421,
+          "w": 234,
+          "h": 77,
+          "rot": -20,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 28,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 87,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 147,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 206,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 132,
+          "y": 433,
+          "w": 192,
+          "h": 61,
+          "rot": -14,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 35,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 96,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 157,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 534,
+          "y": 789,
+          "w": 159,
+          "h": 105,
+          "rot": 15,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 136,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 82,
+              "color": "lime"
+            },
+            {
+              "x": 136,
+              "y": 82,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 530,
+          "y": 838,
+          "w": 241,
+          "h": 75,
+          "rot": 8,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 60,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 181,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 506,
+          "y": 441,
+          "w": 202,
+          "h": 69,
+          "rot": -4,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 24,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 75,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 127,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 178,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 462,
+          "y": 446,
+          "w": 198,
+          "h": 77,
+          "rot": 3,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 36,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 99,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 162,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 180,
+          "y": 792,
+          "w": 221,
+          "h": 77,
+          "rot": -25,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 55,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 166,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 150,
+          "y": 760,
+          "w": 166,
+          "h": 79,
+          "rot": 10,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 83,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 136,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 196,
+          "y": 779,
+          "w": 234,
           "h": 72,
-          "rot": -19,
+          "rot": 20,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 42,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 117,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name": "Sunken Bolt",
+      "colors": [
+        "amber",
+        "violet",
+        "coral",
+        "teal",
+        "pink",
+        "lime"
+      ],
+      "seed": 8800000,
+      "boxQueue": [
+        "lime",
+        "teal",
+        "coral",
+        "violet",
+        "pink",
+        "amber",
+        "lime",
+        "coral",
+        "violet",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 214,
+          "y": 448,
+          "w": 293,
+          "h": 64,
+          "rot": 18,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 53,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 147,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 240,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 241,
+          "y": 476,
+          "w": 228,
+          "h": 77,
+          "rot": 25,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 41,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 114,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 187,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 801,
+          "w": 238,
+          "h": 77,
+          "rot": -1,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 29,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 88,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 150,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 209,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 525,
+          "y": 831,
+          "w": 186,
+          "h": 63,
+          "rot": 1,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 33,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 93,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 153,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 516,
+          "y": 785,
+          "w": 256,
+          "h": 77,
+          "rot": -24,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 46,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 128,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 210,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 195,
+          "y": 789,
+          "w": 210,
+          "h": 70,
+          "rot": -20,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 38,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 105,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 172,
+              "y": 35,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 187,
+          "y": 816,
+          "w": 248,
+          "h": 73,
+          "rot": -11,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 45,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 124,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 203,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 238,
+          "y": 824,
+          "w": 192,
+          "h": 61,
+          "rot": -23,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 35,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 96,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 157,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 539,
+          "y": 450,
+          "w": 218,
+          "h": 60,
+          "rot": 6,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 55,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 164,
+              "y": 30,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 511,
+          "y": 471,
+          "w": 174,
+          "h": 72,
+          "rot": -13,
           "radius": 36,
           "tint": 3,
           "screws": [
             {
-              "x": 39,
+              "x": 21,
               "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 64,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 110,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name": "Tangled Bolt",
+      "colors": [
+        "teal",
+        "amber",
+        "pink",
+        "lime",
+        "coral",
+        "violet"
+      ],
+      "seed": 8900000,
+      "boxQueue": [
+        "amber",
+        "violet",
+        "coral",
+        "pink",
+        "teal",
+        "lime",
+        "amber",
+        "violet",
+        "coral",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 532,
+          "y": 408,
+          "w": 268,
+          "h": 79,
+          "rot": 7,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 48,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 134,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 220,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 572,
+          "y": 433,
+          "w": 158,
+          "h": 77,
+          "rot": -14,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 19,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 58,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 100,
+              "y": 39,
               "color": "amber"
             },
             {
-              "x": 108,
-              "y": 36,
+              "x": 139,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 550,
+          "y": 396,
+          "w": 167,
+          "h": 80,
+          "rot": 12,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 84,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 137,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 183,
+          "y": 443,
+          "w": 275,
+          "h": 60,
+          "rot": 24,
+          "radius": 31,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 33,
+              "y": 30,
               "color": "amber"
             },
             {
-              "x": 177,
+              "x": 102,
+              "y": 30,
+              "color": "amber"
+            },
+            {
+              "x": 173,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 242,
+              "y": 30,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 162,
+          "y": 405,
+          "w": 240,
+          "h": 60,
+          "rot": 22,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 43,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 120,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 197,
+              "y": 30,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 191,
+          "y": 396,
+          "w": 235,
+          "h": 73,
+          "rot": -21,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 28,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 87,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 148,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 207,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 196,
+          "y": 821,
+          "w": 213,
+          "h": 79,
+          "rot": -15,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 38,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 107,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 175,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 170,
+          "y": 821,
+          "w": 243,
+          "h": 66,
+          "rot": -24,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 44,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 122,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 516,
+          "y": 812,
+          "w": 182,
+          "h": 113,
+          "rot": 12,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 159,
+              "y": 23,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 544,
+          "y": 830,
+          "w": 211,
+          "h": 70,
+          "rot": -9,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 53,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 158,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Tilted Bolt",
+      "colors": [
+        "violet",
+        "teal",
+        "lime",
+        "amber",
+        "pink",
+        "coral"
+      ],
+      "seed": 9000000,
+      "boxQueue": [
+        "teal",
+        "lime",
+        "coral",
+        "pink",
+        "violet",
+        "amber",
+        "teal",
+        "lime",
+        "coral",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 193,
+          "y": 785,
+          "w": 284,
+          "h": 78,
+          "rot": 30,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 51,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 142,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 233,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 250,
+          "y": 818,
+          "w": 205,
+          "h": 76,
+          "rot": 16,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 37,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 103,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 168,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 210,
+          "y": 433,
+          "w": 225,
+          "h": 78,
+          "rot": 24,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 27,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 83,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 142,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 198,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 175,
+          "y": 423,
+          "w": 189,
+          "h": 68,
+          "rot": 22,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 70,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 119,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 166,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 188,
+          "y": 448,
+          "w": 241,
+          "h": 69,
+          "rot": -19,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 29,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 89,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 152,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 212,
+              "y": 35,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 543,
+          "y": 419,
+          "w": 273,
+          "h": 71,
+          "rot": 19,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 49,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 137,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 224,
               "y": 36,
               "color": "teal"
             }
@@ -2438,13 +19527,2225 @@
         },
         {
           "type": "bar",
-          "x": 153,
-          "y": 367,
-          "w": 225,
-          "h": 72,
-          "rot": -9,
-          "radius": 36,
+          "x": 455,
+          "y": 413,
+          "w": 221,
+          "h": 67,
+          "rot": 17,
+          "radius": 33,
           "tint": 3,
+          "screws": [
+            {
+              "x": 40,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 111,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 181,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 524,
+          "y": 787,
+          "w": 218,
+          "h": 81,
+          "rot": 24,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 26,
+              "y": 41,
+              "color": "teal"
+            },
+            {
+              "x": 81,
+              "y": 41,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 492,
+          "y": 782,
+          "w": 226,
+          "h": 74,
+          "rot": 13,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 41,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 113,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 495,
+          "y": 813,
+          "w": 181,
+          "h": 76,
+          "rot": -12,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 22,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 67,
+              "y": 38,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Tiny Bolt",
+      "colors": [
+        "teal",
+        "pink",
+        "lime",
+        "coral",
+        "amber",
+        "violet"
+      ],
+      "seed": 9100000,
+      "boxQueue": [
+        "pink",
+        "coral",
+        "lime",
+        "teal",
+        "amber",
+        "violet",
+        "pink",
+        "lime",
+        "amber",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 205,
+          "y": 773,
+          "w": 167,
+          "h": 136,
+          "rot": 14,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 144,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 113,
+              "color": "pink"
+            },
+            {
+              "x": 144,
+              "y": 113,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 224,
+          "y": 749,
+          "w": 210,
+          "h": 75,
+          "rot": 22,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 38,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 105,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 172,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 236,
+          "y": 422,
+          "w": 245,
+          "h": 66,
+          "rot": 12,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 29,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 91,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 154,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 216,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 294,
+          "y": 414,
+          "w": 209,
+          "h": 72,
+          "rot": -1,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 25,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 77,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 132,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 184,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 218,
+          "y": 455,
+          "w": 181,
+          "h": 63,
+          "rot": -14,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 45,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 136,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 534,
+          "y": 777,
+          "w": 150,
+          "h": 107,
+          "rot": 1,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 127,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 84,
+              "color": "lime"
+            },
+            {
+              "x": 127,
+              "y": 84,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 528,
+          "y": 747,
+          "w": 185,
+          "h": 68,
+          "rot": 7,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 22,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 68,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 117,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 493,
+          "y": 715,
+          "w": 222,
+          "h": 71,
+          "rot": 28,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 40,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 111,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 499,
+          "y": 405,
+          "w": 168,
+          "h": 121,
+          "rot": 4,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 145,
+              "y": 23,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 383,
+          "y": 400,
+          "w": 247,
+          "h": 68,
+          "rot": -24,
+          "radius": 34,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 44,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 124,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "name": "Twisted Bolt",
+      "colors": [
+        "coral",
+        "amber",
+        "pink",
+        "lime",
+        "violet",
+        "teal"
+      ],
+      "seed": 9200000,
+      "boxQueue": [
+        "amber",
+        "coral",
+        "pink",
+        "teal",
+        "lime",
+        "violet",
+        "pink",
+        "teal",
+        "lime",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 207,
+          "y": 410,
+          "w": 223,
+          "h": 63,
+          "rot": -23,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 56,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 167,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 202,
+          "y": 368,
+          "w": 160,
+          "h": 75,
+          "rot": 29,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 29,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 80,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 131,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 185,
+          "y": 809,
+          "w": 279,
+          "h": 68,
+          "rot": -10,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 50,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 140,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 229,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 189,
+          "y": 838,
+          "w": 243,
+          "h": 77,
+          "rot": 20,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 44,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 122,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 199,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 180,
+          "y": 790,
+          "w": 246,
+          "h": 64,
+          "rot": 16,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 44,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 123,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 202,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 531,
+          "y": 798,
+          "w": 198,
+          "h": 66,
+          "rot": -15,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 50,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 149,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 433,
+          "y": 842,
+          "w": 250,
+          "h": 69,
+          "rot": -11,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 93,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 158,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 220,
+              "y": 35,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 404,
+          "y": 799,
+          "w": 197,
+          "h": 74,
+          "rot": 19,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 24,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 73,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 124,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 173,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 520,
+          "y": 437,
+          "w": 196,
+          "h": 62,
+          "rot": -17,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 35,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 98,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 161,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 537,
+          "y": 456,
+          "w": 247,
+          "h": 64,
+          "rot": 9,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 91,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 156,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "name": "Violet Bolt",
+      "colors": [
+        "pink",
+        "lime",
+        "coral",
+        "teal",
+        "violet",
+        "amber"
+      ],
+      "seed": 9300000,
+      "boxQueue": [
+        "violet",
+        "pink",
+        "amber",
+        "coral",
+        "teal",
+        "lime",
+        "violet",
+        "coral",
+        "teal",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 194,
+          "y": 415,
+          "w": 162,
+          "h": 114,
+          "rot": -15,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 139,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 91,
+              "color": "coral"
+            },
+            {
+              "x": 139,
+              "y": 91,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 208,
+          "y": 383,
+          "w": 188,
+          "h": 73,
+          "rot": 21,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 70,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 118,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 165,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 519,
+          "y": 436,
+          "w": 239,
+          "h": 62,
+          "rot": -19,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 60,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 179,
+              "y": 31,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 470,
+          "y": 419,
+          "w": 229,
+          "h": 66,
+          "rot": -3,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 41,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 115,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 188,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 499,
+          "y": 798,
+          "w": 247,
+          "h": 72,
+          "rot": 17,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 44,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 124,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 203,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 454,
+          "y": 786,
+          "w": 181,
+          "h": 68,
+          "rot": 25,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 33,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 91,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 148,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 487,
+          "y": 794,
+          "w": 195,
+          "h": 60,
+          "rot": 12,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 98,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 160,
+              "y": 30,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 213,
+          "y": 803,
+          "w": 210,
+          "h": 80,
+          "rot": -3,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 25,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 78,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 132,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 185,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 231,
+          "y": 784,
+          "w": 198,
+          "h": 67,
+          "rot": 6,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 24,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 73,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 318,
+          "y": 794,
+          "w": 238,
+          "h": 64,
+          "rot": 29,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 60,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 179,
+              "y": 32,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "name": "Winding Bolt",
+      "colors": [
+        "violet",
+        "pink",
+        "coral",
+        "amber",
+        "teal",
+        "lime"
+      ],
+      "seed": 9400000,
+      "boxQueue": [
+        "amber",
+        "violet",
+        "lime",
+        "pink",
+        "coral",
+        "teal",
+        "amber",
+        "violet",
+        "pink",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 519,
+          "y": 427,
+          "w": 147,
+          "h": 128,
+          "rot": 8,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 124,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 105,
+              "color": "violet"
+            },
+            {
+              "x": 124,
+              "y": 105,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 551,
+          "y": 378,
+          "w": 240,
+          "h": 75,
+          "rot": -2,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 43,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 120,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 197,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 495,
+          "y": 374,
+          "w": 204,
+          "h": 74,
+          "rot": 28,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 102,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 167,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 198,
+          "y": 792,
+          "w": 149,
+          "h": 132,
+          "rot": -18,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 126,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 109,
+              "color": "amber"
+            },
+            {
+              "x": 126,
+              "y": 109,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 221,
+          "y": 799,
+          "w": 200,
+          "h": 70,
+          "rot": 11,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 36,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 100,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 164,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 218,
+          "y": 425,
+          "w": 146,
+          "h": 98,
+          "rot": -16,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 123,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 75,
+              "color": "coral"
+            },
+            {
+              "x": 123,
+              "y": 75,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 149,
+          "y": 442,
+          "w": 171,
+          "h": 71,
+          "rot": 24,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 31,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 86,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 140,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 509,
+          "y": 817,
+          "w": 237,
+          "h": 68,
+          "rot": 26,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 43,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 119,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 473,
+          "y": 806,
+          "w": 184,
+          "h": 74,
+          "rot": 19,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 22,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 68,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 494,
+          "y": 875,
+          "w": 218,
+          "h": 67,
+          "rot": -23,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 26,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 81,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "name": "Amber Bolts",
+      "colors": [
+        "violet",
+        "lime",
+        "teal",
+        "coral",
+        "pink",
+        "amber"
+      ],
+      "seed": 9500000,
+      "boxQueue": [
+        "lime",
+        "violet",
+        "pink",
+        "teal",
+        "amber",
+        "coral",
+        "lime",
+        "violet",
+        "teal",
+        "amber",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 207,
+          "y": 791,
+          "w": 195,
+          "h": 80,
+          "rot": -10,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 35,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 98,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 160,
+              "y": 40,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 238,
+          "y": 783,
+          "w": 203,
+          "h": 81,
+          "rot": 19,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 41,
+              "color": "lime"
+            },
+            {
+              "x": 102,
+              "y": 41,
+              "color": "violet"
+            },
+            {
+              "x": 166,
+              "y": 41,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 208,
+          "y": 757,
+          "w": 161,
+          "h": 65,
+          "rot": 6,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 29,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 81,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 132,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 189,
+          "y": 443,
+          "w": 148,
+          "h": 116,
+          "rot": -8,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 125,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 93,
+              "color": "amber"
+            },
+            {
+              "x": 125,
+              "y": 93,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 198,
+          "y": 416,
+          "w": 226,
+          "h": 71,
+          "rot": -17,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 27,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 84,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 142,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 199,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 169,
+          "y": 469,
+          "w": 213,
+          "h": 76,
+          "rot": -25,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 38,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 107,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 175,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 409,
+          "w": 212,
+          "h": 68,
+          "rot": 21,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 38,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 106,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 174,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 533,
+          "y": 429,
+          "w": 211,
+          "h": 77,
+          "rot": -8,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 38,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 106,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 173,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 499,
+          "y": 393,
+          "w": 244,
+          "h": 66,
+          "rot": -5,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 44,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 122,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 200,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 504,
+          "y": 800,
+          "w": 162,
+          "h": 122,
+          "rot": 2,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 139,
+              "y": 23,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 552,
+          "y": 810,
+          "w": 228,
+          "h": 64,
+          "rot": -12,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 114,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "name": "Bold Bolts",
+      "colors": [
+        "coral",
+        "pink",
+        "amber",
+        "lime",
+        "violet",
+        "teal"
+      ],
+      "seed": 9600000,
+      "boxQueue": [
+        "amber",
+        "coral",
+        "teal",
+        "lime",
+        "pink",
+        "violet",
+        "coral",
+        "teal",
+        "lime",
+        "pink",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 200,
+          "y": 792,
+          "w": 267,
+          "h": 74,
+          "rot": -8,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 32,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 99,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 168,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 235,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 194,
+          "y": 820,
+          "w": 219,
+          "h": 67,
+          "rot": -25,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 39,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 110,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 180,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 298,
+          "y": 788,
+          "w": 239,
+          "h": 77,
+          "rot": -5,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 29,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 88,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 151,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 210,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 532,
+          "y": 454,
+          "w": 179,
+          "h": 124,
+          "rot": 18,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 156,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 101,
+              "color": "teal"
+            },
+            {
+              "x": 156,
+              "y": 101,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 536,
+          "y": 492,
+          "w": 196,
+          "h": 71,
+          "rot": -5,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 98,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 161,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 503,
+          "y": 432,
+          "w": 255,
+          "h": 76,
+          "rot": 21,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 31,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 94,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 161,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 224,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 537,
+          "y": 800,
+          "w": 140,
+          "h": 97,
+          "rot": -5,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 117,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 74,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 421,
+          "y": 800,
+          "w": 184,
+          "h": 78,
+          "rot": 27,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 22,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 68,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 228,
+          "y": 426,
+          "w": 156,
+          "h": 132,
+          "rot": 16,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 133,
+              "y": 23,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 260,
+          "y": 382,
+          "w": 170,
+          "h": 63,
+          "rot": 12,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 20,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 63,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 171,
+          "y": 359,
+          "w": 198,
+          "h": 80,
+          "rot": -8,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 24,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 73,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "name": "Clever Bolts",
+      "colors": [
+        "violet",
+        "amber",
+        "lime",
+        "coral",
+        "teal",
+        "pink"
+      ],
+      "seed": 9700000,
+      "boxQueue": [
+        "teal",
+        "coral",
+        "pink",
+        "amber",
+        "violet",
+        "lime",
+        "coral",
+        "pink",
+        "amber",
+        "violet",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 540,
+          "y": 804,
+          "w": 153,
+          "h": 120,
+          "rot": -9,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 130,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 97,
+              "color": "pink"
+            },
+            {
+              "x": 130,
+              "y": 97,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 518,
+          "y": 753,
+          "w": 166,
+          "h": 73,
+          "rot": -8,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 83,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 136,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 436,
+          "y": 766,
+          "w": 256,
+          "h": 68,
+          "rot": 0,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 31,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 95,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 161,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 225,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 190,
+          "y": 786,
+          "w": 254,
+          "h": 68,
+          "rot": 21,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 64,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 191,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 288,
+          "y": 811,
+          "w": 165,
+          "h": 68,
+          "rot": 13,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 30,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 83,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 135,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 378,
+          "y": 801,
+          "w": 215,
+          "h": 63,
+          "rot": 10,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 39,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 108,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 176,
+              "y": 32,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 525,
+          "y": 413,
+          "w": 293,
+          "h": 69,
+          "rot": -26,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 108,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 185,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 258,
+              "y": 35,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 454,
+          "y": 466,
+          "w": 170,
+          "h": 79,
+          "rot": -24,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 20,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 63,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 107,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 150,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 526,
+          "y": 424,
+          "w": 238,
+          "h": 73,
+          "rot": -2,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 43,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 119,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 185,
+          "y": 432,
+          "w": 229,
+          "h": 72,
+          "rot": 28,
+          "radius": 36,
+          "tint": 1,
           "screws": [
             {
               "x": 27,
@@ -2452,326 +21753,267 @@
               "color": "amber"
             },
             {
-              "x": 83,
+              "x": 85,
               "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 149,
+          "y": 423,
+          "w": 249,
+          "h": 66,
+          "rot": -6,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 45,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 125,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Coral Bolts",
+      "colors": [
+        "lime",
+        "amber",
+        "teal",
+        "violet",
+        "coral",
+        "pink"
+      ],
+      "seed": 9807919,
+      "boxQueue": [
+        "violet",
+        "pink",
+        "lime",
+        "coral",
+        "amber",
+        "teal",
+        "violet",
+        "lime",
+        "coral",
+        "amber",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 417,
+          "w": 234,
+          "h": 78,
+          "rot": -4,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 39,
               "color": "teal"
             },
             {
-              "x": 142,
+              "x": 87,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 147,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 206,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 602,
+          "y": 389,
+          "w": 186,
+          "h": 72,
+          "rot": 10,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
               "y": 36,
               "color": "amber"
             },
             {
-              "x": 198,
+              "x": 93,
               "y": 36,
               "color": "coral"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "name": "Shard Stack",
-      "boxSlots": 4,
-      "colors": [
-        "violet",
-        "coral",
-        "lime",
-        "pink",
-        "teal"
-      ],
-      "seed": 3434442,
-      "plates": [
-        {
-          "type": "card",
-          "x": 225,
-          "y": 788,
-          "w": 168,
-          "h": 131,
-          "rot": -2,
-          "radius": 27,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "pink"
             },
             {
-              "x": 142,
-              "y": 26,
-              "color": "coral"
-            },
-            {
-              "x": 26,
-              "y": 105,
-              "color": "violet"
-            },
-            {
-              "x": 142,
-              "y": 105,
-              "color": "pink"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 495,
-          "y": 332,
-          "w": 321,
-          "h": 70,
-          "rot": 19,
-          "radius": 35,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 58,
-              "y": 35,
-              "color": "pink"
-            },
-            {
-              "x": 161,
-              "y": 35,
-              "color": "lime"
-            },
-            {
-              "x": 263,
-              "y": 35,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 450,
-          "y": 330,
-          "w": 189,
-          "h": 83,
-          "rot": -9,
-          "radius": 42,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 34,
-              "y": 42,
-              "color": "pink"
-            },
-            {
-              "x": 95,
-              "y": 42,
+              "x": 153,
+              "y": 36,
               "color": "teal"
-            },
-            {
-              "x": 155,
-              "y": 42,
-              "color": "lime"
             }
           ]
         },
         {
-          "type": "card",
-          "x": 513,
-          "y": 818,
-          "w": 197,
-          "h": 114,
-          "rot": -10,
-          "radius": 27,
+          "type": "bar",
+          "x": 547,
+          "y": 446,
+          "w": 181,
+          "h": 65,
+          "rot": 5,
+          "radius": 32,
           "tint": 4,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "teal"
+              "x": 45,
+              "y": 33,
+              "color": "coral"
             },
             {
-              "x": 171,
-              "y": 26,
-              "color": "violet"
-            },
-            {
-              "x": 26,
-              "y": 88,
-              "color": "lime"
-            },
-            {
-              "x": 171,
-              "y": 88,
-              "color": "violet"
+              "x": 136,
+              "y": 33,
+              "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 487,
-          "y": 810,
-          "w": 266,
+          "x": 190,
+          "y": 409,
+          "w": 207,
           "h": 69,
-          "rot": 19,
+          "rot": -12,
           "radius": 35,
-          "tint": 0,
+          "tint": 2,
           "screws": [
             {
-              "x": 32,
+              "x": 25,
               "y": 35,
-              "color": "teal"
-            },
-            {
-              "x": 98,
-              "y": 35,
-              "color": "coral"
-            },
-            {
-              "x": 168,
-              "y": 35,
-              "color": "lime"
-            },
-            {
-              "x": 234,
-              "y": 35,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "card",
-          "x": 236,
-          "y": 352,
-          "w": 204,
-          "h": 131,
-          "rot": 8,
-          "radius": 27,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "coral"
-            },
-            {
-              "x": 178,
-              "y": 26,
-              "color": "teal"
-            },
-            {
-              "x": 26,
-              "y": 105,
               "color": "pink"
             },
             {
-              "x": 178,
-              "y": 105,
-              "color": "violet"
+              "x": 77,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 130,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 182,
+              "y": 35,
+              "color": "pink"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 238,
-          "y": 394,
-          "w": 182,
-          "h": 86,
-          "rot": -7,
-          "radius": 43,
-          "tint": 3,
+          "x": 235,
+          "y": 449,
+          "w": 177,
+          "h": 74,
+          "rot": 22,
+          "radius": 37,
+          "tint": 4,
           "screws": [
             {
-              "x": 22,
-              "y": 43,
-              "color": "teal"
+              "x": 21,
+              "y": 37,
+              "color": "lime"
             },
             {
-              "x": 67,
-              "y": 43,
+              "x": 65,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 112,
+              "y": 37,
               "color": "coral"
             },
             {
-              "x": 115,
-              "y": 43,
-              "color": "teal"
-            },
-            {
-              "x": 160,
-              "y": 43,
-              "color": "lime"
+              "x": 156,
+              "y": 37,
+              "color": "amber"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": 16,
-      "name": "Paper Planes",
-      "boxSlots": 4,
-      "colors": [
-        "violet",
-        "coral",
-        "pink",
-        "amber",
-        "lime"
-      ],
-      "seed": 2916760,
-      "plates": [
+        },
         {
           "type": "bar",
-          "x": 200,
-          "y": 811,
-          "w": 307,
-          "h": 82,
-          "rot": -26,
+          "x": 268,
+          "y": 456,
+          "w": 170,
+          "h": 80,
+          "rot": 8,
           "radius": 41,
           "tint": 4,
           "screws": [
             {
-              "x": 37,
-              "y": 41,
-              "color": "amber"
+              "x": 20,
+              "y": 40,
+              "color": "violet"
             },
             {
-              "x": 114,
-              "y": 41,
+              "x": 63,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 107,
+              "y": 40,
               "color": "lime"
             },
             {
-              "x": 193,
-              "y": 41,
-              "color": "lime"
-            },
-            {
-              "x": 270,
-              "y": 41,
-              "color": "lime"
+              "x": 150,
+              "y": 40,
+              "color": "violet"
             }
           ]
         },
         {
           "type": "card",
-          "x": 504,
-          "y": 374,
-          "w": 160,
-          "h": 114,
-          "rot": 16,
-          "radius": 27,
+          "x": 517,
+          "y": 809,
+          "w": 190,
+          "h": 124,
+          "rot": 14,
+          "radius": 24,
           "tint": 2,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "pink"
+              "x": 23,
+              "y": 23,
+              "color": "violet"
             },
             {
-              "x": 134,
-              "y": 26,
+              "x": 167,
+              "y": 23,
               "color": "lime"
             },
             {
-              "x": 26,
-              "y": 88,
+              "x": 23,
+              "y": 101,
               "color": "pink"
             },
             {
-              "x": 134,
-              "y": 88,
+              "x": 167,
+              "y": 101,
               "color": "amber"
             }
           ]
@@ -2779,31 +22021,877 @@
         {
           "type": "bar",
           "x": 531,
-          "y": 379,
-          "w": 266,
-          "h": 78,
-          "rot": -18,
+          "y": 860,
+          "w": 244,
+          "h": 72,
+          "rot": 29,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 61,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 183,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 204,
+          "y": 815,
+          "w": 156,
+          "h": 133,
+          "rot": -4,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 133,
+              "y": 23,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 228,
+          "y": 751,
+          "w": 182,
+          "h": 72,
+          "rot": -28,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 91,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 186,
+          "y": 784,
+          "w": 218,
+          "h": 77,
+          "rot": -6,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 26,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 81,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Crafty Bolts",
+      "colors": [
+        "violet",
+        "pink",
+        "amber",
+        "teal",
+        "lime",
+        "coral"
+      ],
+      "seed": 9907919,
+      "boxQueue": [
+        "amber",
+        "coral",
+        "lime",
+        "teal",
+        "violet",
+        "pink",
+        "amber",
+        "coral",
+        "lime",
+        "teal",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 527,
+          "y": 436,
+          "w": 154,
+          "h": 133,
+          "rot": 1,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 131,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 110,
+              "color": "amber"
+            },
+            {
+              "x": 131,
+              "y": 110,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 506,
+          "y": 474,
+          "w": 221,
+          "h": 75,
+          "rot": -21,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 55,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 166,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 469,
+          "y": 407,
+          "w": 219,
+          "h": 67,
+          "rot": -16,
+          "radius": 33,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 39,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 110,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 180,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 198,
+          "y": 419,
+          "w": 272,
+          "h": 65,
+          "rot": 29,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 101,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 171,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 239,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 191,
+          "y": 382,
+          "w": 233,
+          "h": 75,
+          "rot": -11,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 28,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 86,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 147,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 205,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 228,
+          "y": 375,
+          "w": 223,
+          "h": 67,
+          "rot": 20,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 27,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 83,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 140,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 196,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 218,
+          "y": 796,
+          "w": 184,
+          "h": 100,
+          "rot": -9,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 161,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 77,
+              "color": "pink"
+            },
+            {
+              "x": 161,
+              "y": 77,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 169,
+          "y": 801,
+          "w": 241,
+          "h": 77,
+          "rot": 15,
           "radius": 39,
           "tint": 4,
           "screws": [
             {
-              "x": 32,
+              "x": 43,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 121,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 527,
+          "y": 790,
+          "w": 235,
+          "h": 80,
+          "rot": 22,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 28,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 87,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 536,
+          "y": 767,
+          "w": 162,
+          "h": 72,
+          "rot": -5,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 29,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 81,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 450,
+          "y": 727,
+          "w": 235,
+          "h": 80,
+          "rot": 27,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 42,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 118,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Crystal Bolts",
+      "colors": [
+        "violet",
+        "coral",
+        "lime",
+        "teal",
+        "pink",
+        "amber"
+      ],
+      "seed": 10000000,
+      "boxQueue": [
+        "amber",
+        "lime",
+        "teal",
+        "violet",
+        "coral",
+        "pink",
+        "lime",
+        "teal",
+        "violet",
+        "coral",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 185,
+          "y": 427,
+          "w": 290,
+          "h": 65,
+          "rot": -16,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 73,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 218,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 224,
+          "y": 456,
+          "w": 257,
+          "h": 70,
+          "rot": 21,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 31,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 95,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 162,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 226,
+              "y": 35,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 170,
+          "y": 455,
+          "w": 222,
+          "h": 72,
+          "rot": -17,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 56,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 167,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 523,
+          "y": 803,
+          "w": 185,
+          "h": 98,
+          "rot": -11,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 162,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 75,
+              "color": "lime"
+            },
+            {
+              "x": 162,
+              "y": 75,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 527,
+          "y": 759,
+          "w": 215,
+          "h": 72,
+          "rot": -2,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 39,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 108,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 176,
+              "y": 36,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 506,
+          "y": 788,
+          "w": 179,
+          "h": 73,
+          "rot": 0,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 45,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 134,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 530,
+          "y": 428,
+          "w": 188,
+          "h": 98,
+          "rot": 12,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 165,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 75,
+              "color": "coral"
+            },
+            {
+              "x": 165,
+              "y": 75,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 537,
+          "y": 461,
+          "w": 213,
+          "h": 68,
+          "rot": -28,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 38,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 107,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 175,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 188,
+          "y": 811,
+          "w": 227,
+          "h": 78,
+          "rot": 20,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
               "y": 39,
               "color": "violet"
             },
             {
-              "x": 98,
+              "x": 114,
               "y": 39,
               "color": "violet"
             },
             {
-              "x": 168,
+              "x": 186,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 150,
+          "y": 784,
+          "w": 192,
+          "h": 77,
+          "rot": 22,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 35,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 96,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 157,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 186,
+          "y": 767,
+          "w": 203,
+          "h": 73,
+          "rot": -2,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 102,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 166,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Echo Bolts",
+      "colors": [
+        "coral",
+        "teal",
+        "amber",
+        "pink",
+        "lime",
+        "violet"
+      ],
+      "seed": 10100000,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "amber",
+        "teal",
+        "lime",
+        "coral",
+        "pink",
+        "violet",
+        "amber",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 501,
+          "y": 421,
+          "w": 189,
+          "h": 122,
+          "rot": -9,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 166,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 99,
+              "color": "pink"
+            },
+            {
+              "x": 166,
+              "y": 99,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 520,
+          "y": 440,
+          "w": 221,
+          "h": 75,
+          "rot": -13,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 40,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 111,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 181,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 474,
+          "y": 429,
+          "w": 218,
+          "h": 77,
+          "rot": -5,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 26,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 81,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 137,
               "y": 39,
               "color": "amber"
             },
             {
-              "x": 234,
+              "x": 192,
               "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 221,
+          "y": 415,
+          "w": 196,
+          "h": 75,
+          "rot": 11,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 49,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 147,
+              "y": 38,
               "color": "pink"
             }
           ]
@@ -2811,1294 +22899,368 @@
         {
           "type": "bar",
           "x": 213,
-          "y": 353,
-          "w": 252,
-          "h": 84,
-          "rot": 16,
-          "radius": 42,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 45,
-              "y": 42,
-              "color": "violet"
-            },
-            {
-              "x": 126,
-              "y": 42,
-              "color": "violet"
-            },
-            {
-              "x": 207,
-              "y": 42,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 240,
-          "y": 333,
-          "w": 241,
-          "h": 87,
-          "rot": 2,
-          "radius": 44,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 29,
-              "y": 44,
-              "color": "violet"
-            },
-            {
-              "x": 89,
-              "y": 44,
-              "color": "coral"
-            },
-            {
-              "x": 152,
-              "y": 44,
-              "color": "coral"
-            },
-            {
-              "x": 212,
-              "y": 44,
-              "color": "pink"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 487,
-          "y": 783,
-          "w": 259,
-          "h": 82,
-          "rot": 25,
-          "radius": 41,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 31,
-              "y": 41,
-              "color": "amber"
-            },
-            {
-              "x": 96,
-              "y": 41,
-              "color": "pink"
-            },
-            {
-              "x": 163,
-              "y": 41,
-              "color": "coral"
-            },
-            {
-              "x": 228,
-              "y": 41,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 530,
-          "y": 807,
-          "w": 282,
-          "h": 68,
-          "rot": 21,
-          "radius": 34,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 51,
-              "y": 34,
-              "color": "amber"
-            },
-            {
-              "x": 141,
-              "y": 34,
-              "color": "lime"
-            },
-            {
-              "x": 231,
-              "y": 34,
-              "color": "coral"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 17,
-      "name": "Frosted Knot",
-      "boxSlots": 4,
-      "colors": [
-        "coral",
-        "amber",
-        "lime",
-        "teal",
-        "violet"
-      ],
-      "seed": 2755433,
-      "plates": [
-        {
-          "type": "bar",
-          "x": 215,
-          "y": 359,
-          "w": 215,
-          "h": 70,
-          "rot": 12,
-          "radius": 35,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 26,
-              "y": 35,
-              "color": "lime"
-            },
-            {
-              "x": 80,
-              "y": 35,
-              "color": "teal"
-            },
-            {
-              "x": 135,
-              "y": 35,
-              "color": "violet"
-            },
-            {
-              "x": 189,
-              "y": 35,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 261,
-          "y": 359,
-          "w": 199,
-          "h": 71,
-          "rot": 26,
-          "radius": 36,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 36,
-              "y": 36,
-              "color": "violet"
-            },
-            {
-              "x": 100,
-              "y": 36,
-              "color": "amber"
-            },
-            {
-              "x": 163,
-              "y": 36,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "card",
-          "x": 198,
-          "y": 789,
-          "w": 155,
-          "h": 147,
-          "rot": -13,
-          "radius": 27,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "violet"
-            },
-            {
-              "x": 129,
-              "y": 26,
-              "color": "teal"
-            },
-            {
-              "x": 26,
-              "y": 121,
-              "color": "lime"
-            },
-            {
-              "x": 129,
-              "y": 121,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "card",
-          "x": 495,
-          "y": 790,
-          "w": 199,
-          "h": 110,
-          "rot": 1,
-          "radius": 27,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "amber"
-            },
-            {
-              "x": 173,
-              "y": 26,
-              "color": "teal"
-            },
-            {
-              "x": 26,
-              "y": 84,
-              "color": "amber"
-            },
-            {
-              "x": 173,
-              "y": 84,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 522,
-          "y": 805,
-          "w": 201,
-          "h": 84,
-          "rot": -26,
-          "radius": 42,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 36,
-              "y": 42,
-              "color": "lime"
-            },
-            {
-              "x": 101,
-              "y": 42,
-              "color": "coral"
-            },
-            {
-              "x": 165,
-              "y": 42,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "card",
-          "x": 494,
-          "y": 381,
-          "w": 156,
-          "h": 112,
-          "rot": -11,
-          "radius": 27,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "teal"
-            },
-            {
-              "x": 130,
-              "y": 26,
-              "color": "amber"
-            },
-            {
-              "x": 26,
-              "y": 86,
-              "color": "coral"
-            },
-            {
-              "x": 130,
-              "y": 86,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 526,
-          "y": 383,
-          "w": 280,
-          "h": 83,
-          "rot": -24,
-          "radius": 42,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 34,
-              "y": 42,
-              "color": "lime"
-            },
-            {
-              "x": 104,
-              "y": 42,
-              "color": "violet"
-            },
-            {
-              "x": 176,
-              "y": 42,
-              "color": "lime"
-            },
-            {
-              "x": 246,
-              "y": 42,
-              "color": "teal"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 18,
-      "name": "Night Shift",
-      "boxSlots": 4,
-      "colors": [
-        "pink",
-        "amber",
-        "coral",
-        "violet",
-        "teal"
-      ],
-      "seed": 2863352,
-      "plates": [
-        {
-          "type": "card",
-          "x": 188,
-          "y": 352,
-          "w": 204,
-          "h": 109,
-          "rot": -11,
-          "radius": 27,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "violet"
-            },
-            {
-              "x": 178,
-              "y": 26,
-              "color": "pink"
-            },
-            {
-              "x": 26,
-              "y": 83,
-              "color": "coral"
-            },
-            {
-              "x": 178,
-              "y": 83,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 227,
-          "y": 340,
-          "w": 272,
-          "h": 88,
-          "rot": 4,
-          "radius": 44,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 33,
-              "y": 44,
-              "color": "amber"
-            },
-            {
-              "x": 101,
-              "y": 44,
-              "color": "coral"
-            },
-            {
-              "x": 171,
-              "y": 44,
-              "color": "coral"
-            },
-            {
-              "x": 239,
-              "y": 44,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 484,
-          "y": 354,
-          "w": 306,
-          "h": 82,
-          "rot": -6,
-          "radius": 41,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 37,
-              "y": 41,
-              "color": "amber"
-            },
-            {
-              "x": 113,
-              "y": 41,
-              "color": "teal"
-            },
-            {
-              "x": 193,
-              "y": 41,
-              "color": "amber"
-            },
-            {
-              "x": 269,
-              "y": 41,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 199,
-          "y": 779,
-          "w": 321,
+          "y": 373,
+          "w": 202,
           "h": 77,
-          "rot": -25,
+          "rot": 28,
           "radius": 39,
-          "tint": 3,
+          "tint": 2,
           "screws": [
             {
-              "x": 39,
+              "x": 24,
               "y": 39,
-              "color": "violet"
+              "color": "pink"
             },
             {
-              "x": 119,
+              "x": 75,
               "y": 39,
               "color": "coral"
-            },
-            {
-              "x": 202,
-              "y": 39,
-              "color": "pink"
-            },
-            {
-              "x": 282,
-              "y": 39,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 240,
-          "y": 733,
-          "w": 275,
-          "h": 74,
-          "rot": 10,
-          "radius": 37,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 33,
-              "y": 37,
-              "color": "pink"
-            },
-            {
-              "x": 102,
-              "y": 37,
-              "color": "amber"
-            },
-            {
-              "x": 173,
-              "y": 37,
-              "color": "violet"
-            },
-            {
-              "x": 242,
-              "y": 37,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 510,
-          "y": 796,
-          "w": 253,
-          "h": 82,
-          "rot": 23,
-          "radius": 41,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 46,
-              "y": 41,
-              "color": "pink"
             },
             {
               "x": 127,
-              "y": 41,
+              "y": 39,
               "color": "amber"
             },
             {
-              "x": 207,
-              "y": 41,
-              "color": "teal"
+              "x": 178,
+              "y": 39,
+              "color": "violet"
             }
           ]
         },
         {
           "type": "bar",
           "x": 520,
-          "y": 822,
-          "w": 188,
-          "h": 87,
-          "rot": 15,
-          "radius": 44,
+          "y": 815,
+          "w": 294,
+          "h": 72,
+          "rot": -29,
+          "radius": 36,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 53,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 147,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 241,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 488,
+          "y": 839,
+          "w": 207,
+          "h": 72,
+          "rot": 16,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 37,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 104,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 170,
+              "y": 36,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 223,
+          "y": 817,
+          "w": 242,
+          "h": 68,
+          "rot": 13,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 61,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 182,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 203,
+          "y": 854,
+          "w": 177,
+          "h": 77,
+          "rot": 22,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 21,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 65,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 112,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 137,
+          "y": 809,
+          "w": 173,
+          "h": 61,
+          "rot": 6,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 31,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 87,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Final Bolts",
+      "colors": [
+        "violet",
+        "lime",
+        "coral",
+        "teal",
+        "pink",
+        "amber"
+      ],
+      "seed": 10200000,
+      "boxQueue": [
+        "lime",
+        "violet",
+        "coral",
+        "teal",
+        "pink",
+        "amber",
+        "lime",
+        "violet",
+        "pink",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 512,
+          "y": 787,
+          "w": 146,
+          "h": 134,
+          "rot": 6,
+          "radius": 24,
           "tint": 1,
           "screws": [
             {
               "x": 23,
-              "y": 44,
+              "y": 23,
               "color": "pink"
             },
             {
-              "x": 70,
-              "y": 44,
-              "color": "pink"
-            },
-            {
-              "x": 118,
-              "y": 44,
-              "color": "violet"
-            },
-            {
-              "x": 165,
-              "y": 44,
+              "x": 123,
+              "y": 23,
               "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 111,
+              "color": "teal"
+            },
+            {
+              "x": 123,
+              "y": 111,
+              "color": "violet"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": 19,
-      "name": "Crystal Web",
-      "boxSlots": 4,
-      "colors": [
-        "coral",
-        "amber",
-        "lime",
-        "teal",
-        "violet"
-      ],
-      "seed": 2915838,
-      "plates": [
+        },
         {
           "type": "bar",
-          "x": 528,
-          "y": 362,
-          "w": 260,
-          "h": 71,
-          "rot": 21,
-          "radius": 36,
+          "x": 496,
+          "y": 747,
+          "w": 170,
+          "h": 61,
+          "rot": -14,
+          "radius": 31,
           "tint": 4,
           "screws": [
             {
-              "x": 65,
-              "y": 36,
-              "color": "teal"
-            },
-            {
-              "x": 195,
-              "y": 36,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 512,
-          "y": 397,
-          "w": 224,
-          "h": 84,
-          "rot": -3,
-          "radius": 42,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 56,
-              "y": 42,
-              "color": "lime"
-            },
-            {
-              "x": 168,
-              "y": 42,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 205,
-          "y": 794,
-          "w": 241,
-          "h": 81,
-          "rot": 27,
-          "radius": 41,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 29,
-              "y": 41,
-              "color": "violet"
-            },
-            {
-              "x": 89,
-              "y": 41,
-              "color": "lime"
-            },
-            {
-              "x": 152,
-              "y": 41,
-              "color": "lime"
-            },
-            {
-              "x": 212,
-              "y": 41,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 189,
-          "y": 760,
-          "w": 278,
-          "h": 68,
-          "rot": 8,
-          "radius": 34,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 33,
-              "y": 34,
-              "color": "coral"
-            },
-            {
-              "x": 103,
-              "y": 34,
-              "color": "coral"
-            },
-            {
-              "x": 175,
-              "y": 34,
-              "color": "lime"
-            },
-            {
-              "x": 245,
-              "y": 34,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 526,
-          "y": 779,
-          "w": 243,
-          "h": 78,
-          "rot": 21,
-          "radius": 39,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 44,
-              "y": 39,
+              "x": 31,
+              "y": 31,
               "color": "amber"
             },
             {
-              "x": 122,
-              "y": 39,
-              "color": "coral"
-            },
-            {
-              "x": 199,
-              "y": 39,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 569,
-          "y": 803,
-          "w": 186,
-          "h": 72,
-          "rot": -2,
-          "radius": 36,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 33,
-              "y": 36,
+              "x": 85,
+              "y": 31,
               "color": "violet"
-            },
-            {
-              "x": 93,
-              "y": 36,
-              "color": "violet"
-            },
-            {
-              "x": 153,
-              "y": 36,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "card",
-          "x": 228,
-          "y": 336,
-          "w": 169,
-          "h": 141,
-          "rot": -16,
-          "radius": 27,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "teal"
-            },
-            {
-              "x": 143,
-              "y": 26,
-              "color": "amber"
-            },
-            {
-              "x": 26,
-              "y": 115,
-              "color": "teal"
-            },
-            {
-              "x": 143,
-              "y": 115,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 238,
-          "y": 285,
-          "w": 182,
-          "h": 67,
-          "rot": -1,
-          "radius": 34,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 22,
-              "y": 34,
-              "color": "lime"
-            },
-            {
-              "x": 67,
-              "y": 34,
-              "color": "teal"
-            },
-            {
-              "x": 115,
-              "y": 34,
-              "color": "amber"
-            },
-            {
-              "x": 160,
-              "y": 34,
-              "color": "violet"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 20,
-      "name": "Mint Static",
-      "boxSlots": 4,
-      "colors": [
-        "coral",
-        "amber",
-        "lime",
-        "teal",
-        "violet"
-      ],
-      "seed": 3031676,
-      "plates": [
-        {
-          "type": "bar",
-          "x": 211,
-          "y": 786,
-          "w": 313,
-          "h": 76,
-          "rot": -20,
-          "radius": 38,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 38,
-              "y": 38,
-              "color": "lime"
-            },
-            {
-              "x": 116,
-              "y": 38,
-              "color": "teal"
-            },
-            {
-              "x": 197,
-              "y": 38,
-              "color": "lime"
-            },
-            {
-              "x": 275,
-              "y": 38,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 189,
-          "y": 764,
-          "w": 220,
-          "h": 76,
-          "rot": -32,
-          "radius": 38,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 26,
-              "y": 38,
-              "color": "lime"
-            },
-            {
-              "x": 81,
-              "y": 38,
-              "color": "teal"
             },
             {
               "x": 139,
-              "y": 38,
-              "color": "violet"
-            },
-            {
-              "x": 194,
-              "y": 38,
-              "color": "lime"
+              "y": 31,
+              "color": "coral"
             }
           ]
         },
         {
           "type": "bar",
           "x": 489,
-          "y": 382,
-          "w": 213,
-          "h": 72,
-          "rot": -11,
-          "radius": 36,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 38,
-              "y": 36,
-              "color": "teal"
-            },
-            {
-              "x": 107,
-              "y": 36,
-              "color": "violet"
-            },
-            {
-              "x": 175,
-              "y": 36,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 512,
-          "y": 367,
-          "w": 199,
-          "h": 78,
-          "rot": -4,
-          "radius": 39,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 24,
-              "y": 39,
-              "color": "violet"
-            },
-            {
-              "x": 74,
-              "y": 39,
-              "color": "coral"
-            },
-            {
-              "x": 125,
-              "y": 39,
-              "color": "amber"
-            },
-            {
-              "x": 175,
-              "y": 39,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 219,
-          "y": 351,
-          "w": 271,
-          "h": 80,
-          "rot": 25,
-          "radius": 40,
-          "tint": 0,
-          "screws": [
-            {
-              "x": 33,
-              "y": 40,
-              "color": "teal"
-            },
-            {
-              "x": 100,
-              "y": 40,
-              "color": "coral"
-            },
-            {
-              "x": 171,
-              "y": 40,
-              "color": "coral"
-            },
-            {
-              "x": 238,
-              "y": 40,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 343,
-          "y": 353,
-          "w": 267,
-          "h": 79,
-          "rot": 12,
-          "radius": 40,
+          "y": 840,
+          "w": 250,
+          "h": 70,
+          "rot": 1,
+          "radius": 35,
           "tint": 2,
           "screws": [
             {
-              "x": 48,
-              "y": 40,
+              "x": 45,
+              "y": 35,
               "color": "amber"
             },
             {
-              "x": 134,
-              "y": 40,
-              "color": "amber"
+              "x": 125,
+              "y": 35,
+              "color": "teal"
             },
             {
-              "x": 219,
-              "y": 40,
-              "color": "violet"
+              "x": 205,
+              "y": 35,
+              "color": "pink"
             }
           ]
         },
         {
           "type": "card",
-          "x": 486,
-          "y": 770,
-          "w": 198,
-          "h": 110,
-          "rot": -13,
-          "radius": 27,
+          "x": 205,
+          "y": 412,
+          "w": 167,
+          "h": 104,
+          "rot": 17,
+          "radius": 24,
           "tint": 1,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "teal"
-            },
-            {
-              "x": 172,
-              "y": 26,
-              "color": "teal"
-            },
-            {
-              "x": 26,
-              "y": 84,
-              "color": "violet"
-            },
-            {
-              "x": 172,
-              "y": 84,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 349,
-          "y": 734,
-          "w": 231,
-          "h": 84,
-          "rot": -5,
-          "radius": 42,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 58,
-              "y": 42,
-              "color": "amber"
-            },
-            {
-              "x": 173,
-              "y": 42,
-              "color": "coral"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": 21,
-      "name": "Prism Clash",
-      "boxSlots": 4,
-      "colors": [
-        "coral",
-        "amber",
-        "lime",
-        "teal",
-        "violet"
-      ],
-      "seed": 3100000,
-      "plates": [
-        {
-          "type": "bar",
-          "x": 218,
-          "y": 381,
-          "w": 258,
-          "h": 86,
-          "rot": -29,
-          "radius": 43,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 46,
-              "y": 43,
-              "color": "violet"
-            },
-            {
-              "x": 129,
-              "y": 43,
+              "x": 23,
+              "y": 23,
               "color": "lime"
             },
             {
-              "x": 212,
-              "y": 43,
-              "color": "teal"
+              "x": 144,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 81,
+              "color": "amber"
+            },
+            {
+              "x": 144,
+              "y": 81,
+              "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 156,
-          "y": 390,
-          "w": 179,
-          "h": 67,
-          "rot": 24,
+          "x": 252,
+          "y": 379,
+          "w": 210,
+          "h": 68,
+          "rot": -4,
           "radius": 34,
           "tint": 0,
           "screws": [
             {
-              "x": 45,
+              "x": 38,
               "y": 34,
-              "color": "violet"
-            },
-            {
-              "x": 134,
-              "y": 34,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 515,
-          "y": 804,
-          "w": 293,
-          "h": 77,
-          "rot": -10,
-          "radius": 39,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 35,
-              "y": 39,
               "color": "amber"
             },
             {
-              "x": 108,
-              "y": 39,
-              "color": "violet"
-            },
-            {
-              "x": 185,
-              "y": 39,
-              "color": "amber"
-            },
-            {
-              "x": 258,
-              "y": 39,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 451,
-          "y": 849,
-          "w": 224,
-          "h": 83,
-          "rot": 3,
-          "radius": 42,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 40,
-              "y": 42,
-              "color": "teal"
-            },
-            {
-              "x": 112,
-              "y": 42,
-              "color": "teal"
-            },
-            {
-              "x": 184,
-              "y": 42,
-              "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 515,
-          "y": 364,
-          "w": 218,
-          "h": 75,
-          "rot": -20,
-          "radius": 38,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 39,
-              "y": 38,
-              "color": "coral"
-            },
-            {
-              "x": 109,
-              "y": 38,
-              "color": "violet"
-            },
-            {
-              "x": 179,
-              "y": 38,
+              "x": 105,
+              "y": 34,
               "color": "lime"
+            },
+            {
+              "x": 172,
+              "y": 34,
+              "color": "pink"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 585,
-          "y": 345,
-          "w": 193,
+          "x": 302,
+          "y": 436,
+          "w": 187,
           "h": 73,
-          "rot": -9,
+          "rot": 12,
           "radius": 37,
-          "tint": 0,
+          "tint": 2,
           "screws": [
             {
-              "x": 35,
+              "x": 34,
               "y": 37,
               "color": "lime"
             },
             {
-              "x": 97,
+              "x": 94,
               "y": 37,
-              "color": "coral"
+              "color": "pink"
             },
             {
-              "x": 158,
+              "x": 153,
               "y": 37,
-              "color": "coral"
-            }
-          ]
-        },
-        {
-          "type": "card",
-          "x": 212,
-          "y": 773,
-          "w": 203,
-          "h": 142,
-          "rot": -10,
-          "radius": 27,
-          "tint": 1,
-          "screws": [
-            {
-              "x": 26,
-              "y": 26,
-              "color": "amber"
-            },
-            {
-              "x": 177,
-              "y": 26,
-              "color": "amber"
-            },
-            {
-              "x": 26,
-              "y": 116,
-              "color": "lime"
-            },
-            {
-              "x": 177,
-              "y": 116,
-              "color": "teal"
+              "color": "pink"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 248,
-          "y": 815,
-          "w": 256,
-          "h": 70,
-          "rot": 0,
+          "x": 520,
+          "y": 418,
+          "w": 257,
+          "h": 69,
+          "rot": -4,
           "radius": 35,
-          "tint": 1,
+          "tint": 0,
           "screws": [
             {
               "x": 31,
@@ -4111,383 +23273,259 @@
               "color": "lime"
             },
             {
-              "x": 161,
+              "x": 162,
               "y": 35,
-              "color": "teal"
+              "color": "lime"
             },
             {
-              "x": 225,
+              "x": 226,
               "y": 35,
-              "color": "amber"
+              "color": "violet"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": 22,
-      "name": "Orbit Theory",
-      "boxSlots": 4,
-      "colors": [
-        "coral",
-        "amber",
-        "lime",
-        "teal",
-        "violet"
-      ],
-      "seed": 3247514,
-      "plates": [
+        },
+        {
+          "type": "bar",
+          "x": 543,
+          "y": 426,
+          "w": 177,
+          "h": 62,
+          "rot": -23,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 21,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 65,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
         {
           "type": "card",
-          "x": 507,
-          "y": 367,
-          "w": 190,
-          "h": 115,
-          "rot": 13,
-          "radius": 27,
+          "x": 213,
+          "y": 786,
+          "w": 154,
+          "h": 98,
+          "rot": -20,
+          "radius": 24,
           "tint": 1,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "lime"
-            },
-            {
-              "x": 164,
-              "y": 26,
-              "color": "violet"
-            },
-            {
-              "x": 26,
-              "y": 89,
+              "x": 23,
+              "y": 23,
               "color": "coral"
             },
             {
-              "x": 164,
-              "y": 89,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 506,
-          "y": 320,
-          "w": 287,
-          "h": 71,
-          "rot": 9,
-          "radius": 36,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 34,
-              "y": 36,
-              "color": "violet"
-            },
-            {
-              "x": 106,
-              "y": 36,
-              "color": "amber"
-            },
-            {
-              "x": 181,
-              "y": 36,
-              "color": "lime"
-            },
-            {
-              "x": 253,
-              "y": 36,
+              "x": 131,
+              "y": 23,
               "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 483,
-          "y": 796,
-          "w": 243,
+          "x": 215,
+          "y": 758,
+          "w": 212,
           "h": 75,
-          "rot": 0,
+          "rot": 27,
           "radius": 38,
           "tint": 4,
           "screws": [
             {
-              "x": 29,
-              "y": 38,
-              "color": "amber"
-            },
-            {
-              "x": 90,
-              "y": 38,
-              "color": "teal"
-            },
-            {
-              "x": 153,
-              "y": 38,
-              "color": "lime"
-            },
-            {
-              "x": 214,
+              "x": 38,
               "y": 38,
               "color": "violet"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 345,
-          "y": 774,
-          "w": 256,
-          "h": 77,
-          "rot": 21,
-          "radius": 39,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 64,
-              "y": 39,
-              "color": "coral"
             },
             {
-              "x": 192,
-              "y": 39,
-              "color": "amber"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 213,
-          "y": 788,
-          "w": 243,
-          "h": 80,
-          "rot": -5,
-          "radius": 40,
-          "tint": 4,
-          "screws": [
-            {
-              "x": 44,
-              "y": 40,
-              "color": "teal"
-            },
-            {
-              "x": 122,
-              "y": 40,
+              "x": 106,
+              "y": 38,
               "color": "violet"
-            },
-            {
-              "x": 199,
-              "y": 40,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 186,
-          "y": 778,
-          "w": 199,
-          "h": 81,
-          "rot": -23,
-          "radius": 41,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 24,
-              "y": 41,
-              "color": "amber"
-            },
-            {
-              "x": 74,
-              "y": 41,
-              "color": "coral"
-            },
-            {
-              "x": 125,
-              "y": 41,
-              "color": "coral"
-            },
-            {
-              "x": 175,
-              "y": 41,
-              "color": "teal"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 225,
-          "y": 390,
-          "w": 221,
-          "h": 87,
-          "rot": -15,
-          "radius": 44,
-          "tint": 2,
-          "screws": [
-            {
-              "x": 27,
-              "y": 44,
-              "color": "teal"
-            },
-            {
-              "x": 82,
-              "y": 44,
-              "color": "teal"
-            },
-            {
-              "x": 139,
-              "y": 44,
-              "color": "violet"
-            },
-            {
-              "x": 194,
-              "y": 44,
-              "color": "lime"
-            }
-          ]
-        },
-        {
-          "type": "bar",
-          "x": 218,
-          "y": 421,
-          "w": 282,
-          "h": 84,
-          "rot": 0,
-          "radius": 42,
-          "tint": 3,
-          "screws": [
-            {
-              "x": 71,
-              "y": 42,
-              "color": "amber"
-            },
-            {
-              "x": 212,
-              "y": 42,
-              "color": "coral"
             }
           ]
         }
       ]
     },
     {
-      "id": 23,
-      "name": "Glitter Trap",
-      "boxSlots": 4,
+      "id": 93,
+      "name": "Frosted Bolts",
       "colors": [
+        "violet",
         "pink",
+        "amber",
+        "lime",
+        "coral",
+        "teal"
+      ],
+      "seed": 10300000,
+      "boxQueue": [
+        "amber",
+        "violet",
+        "teal",
+        "pink",
+        "coral",
         "lime",
         "amber",
-        "teal",
+        "violet",
+        "pink",
         "coral"
       ],
-      "seed": 3395028,
       "plates": [
         {
-          "type": "card",
-          "x": 501,
-          "y": 764,
-          "w": 171,
-          "h": 151,
-          "rot": 6,
-          "radius": 27,
-          "tint": 1,
+          "type": "bar",
+          "x": 213,
+          "y": 806,
+          "w": 232,
+          "h": 65,
+          "rot": 1,
+          "radius": 32,
+          "tint": 3,
           "screws": [
             {
-              "x": 26,
-              "y": 26,
-              "color": "teal"
-            },
-            {
-              "x": 145,
-              "y": 26,
-              "color": "amber"
-            },
-            {
-              "x": 26,
-              "y": 125,
+              "x": 42,
+              "y": 33,
               "color": "lime"
             },
             {
-              "x": 145,
-              "y": 125,
-              "color": "coral"
+              "x": 116,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 190,
+              "y": 33,
+              "color": "violet"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 475,
-          "y": 727,
-          "w": 252,
-          "h": 86,
-          "rot": -26,
-          "radius": 43,
-          "tint": 1,
+          "x": 303,
+          "y": 793,
+          "w": 249,
+          "h": 68,
+          "rot": -10,
+          "radius": 34,
+          "tint": 4,
           "screws": [
             {
               "x": 45,
-              "y": 43,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 125,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 204,
+              "y": 34,
               "color": "coral"
-            },
-            {
-              "x": 126,
-              "y": 43,
-              "color": "amber"
-            },
-            {
-              "x": 207,
-              "y": 43,
-              "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 205,
-          "y": 341,
-          "w": 264,
-          "h": 89,
-          "rot": 15,
-          "radius": 45,
+          "x": 536,
+          "y": 442,
+          "w": 225,
+          "h": 76,
+          "rot": -22,
+          "radius": 38,
           "tint": 0,
           "screws": [
             {
-              "x": 32,
-              "y": 45,
-              "color": "coral"
+              "x": 41,
+              "y": 38,
+              "color": "violet"
             },
             {
-              "x": 98,
-              "y": 45,
-              "color": "pink"
+              "x": 113,
+              "y": 38,
+              "color": "violet"
             },
             {
-              "x": 166,
-              "y": 45,
-              "color": "lime"
+              "x": 185,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 582,
+          "y": 428,
+          "w": 190,
+          "h": 73,
+          "rot": -24,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 34,
+              "y": 37,
+              "color": "amber"
             },
             {
-              "x": 232,
-              "y": 45,
+              "x": 95,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 156,
+              "y": 37,
               "color": "pink"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 261,
-          "y": 354,
+          "x": 527,
+          "y": 454,
+          "w": 176,
+          "h": 81,
+          "rot": 6,
+          "radius": 41,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 32,
+              "y": 41,
+              "color": "coral"
+            },
+            {
+              "x": 88,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 144,
+              "y": 41,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 490,
+          "y": 792,
           "w": 248,
           "h": 81,
-          "rot": -19,
+          "rot": 1,
           "radius": 41,
           "tint": 4,
           "screws": [
             {
               "x": 45,
               "y": 41,
-              "color": "amber"
+              "color": "pink"
             },
             {
               "x": 124,
@@ -4497,123 +23535,4696 @@
             {
               "x": 203,
               "y": 41,
-              "color": "coral"
+              "color": "pink"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 213,
-          "y": 787,
-          "w": 272,
-          "h": 80,
-          "rot": -10,
+          "x": 466,
+          "y": 802,
+          "w": 194,
+          "h": 79,
+          "rot": 6,
           "radius": 40,
           "tint": 4,
           "screws": [
             {
-              "x": 33,
+              "x": 49,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 146,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 559,
+          "y": 826,
+          "w": 239,
+          "h": 68,
+          "rot": -14,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 29,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 88,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 151,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 210,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 199,
+          "y": 451,
+          "w": 258,
+          "h": 66,
+          "rot": -16,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 46,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 129,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 212,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 147,
+          "y": 462,
+          "w": 229,
+          "h": 64,
+          "rot": -11,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 41,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 115,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 188,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "name": "Glass Bolts",
+      "colors": [
+        "pink",
+        "coral",
+        "teal",
+        "violet",
+        "lime",
+        "amber"
+      ],
+      "seed": 10400000,
+      "boxQueue": [
+        "pink",
+        "lime",
+        "amber",
+        "coral",
+        "teal",
+        "violet",
+        "pink",
+        "lime",
+        "amber",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 508,
+          "y": 817,
+          "w": 208,
+          "h": 70,
+          "rot": -7,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 25,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 77,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 131,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 183,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 474,
+          "y": 812,
+          "w": 232,
+          "h": 67,
+          "rot": 20,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 42,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 116,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 190,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 175,
+          "y": 450,
+          "w": 217,
+          "h": 75,
+          "rot": 18,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 54,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 163,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 259,
+          "y": 461,
+          "w": 188,
+          "h": 68,
+          "rot": -20,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 34,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 94,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 154,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 219,
+          "y": 779,
+          "w": 272,
+          "h": 70,
+          "rot": 18,
+          "radius": 35,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 68,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 204,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 325,
+          "y": 732,
+          "w": 237,
+          "h": 78,
+          "rot": 19,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 88,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 149,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 209,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 302,
+          "y": 781,
+          "w": 245,
+          "h": 74,
+          "rot": -20,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 29,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 91,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 154,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 216,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 532,
+          "y": 426,
+          "w": 185,
+          "h": 136,
+          "rot": 9,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 162,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 113,
+              "color": "teal"
+            },
+            {
+              "x": 162,
+              "y": 113,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 505,
+          "y": 473,
+          "w": 200,
+          "h": 62,
+          "rot": 21,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 24,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 74,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 422,
+          "y": 462,
+          "w": 186,
+          "h": 77,
+          "rot": -9,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 22,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 69,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "name": "Golden Bolts",
+      "colors": [
+        "amber",
+        "lime",
+        "coral",
+        "violet",
+        "pink",
+        "teal"
+      ],
+      "seed": 10500000,
+      "boxQueue": [
+        "coral",
+        "teal",
+        "lime",
+        "violet",
+        "amber",
+        "pink",
+        "coral",
+        "teal",
+        "lime",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 220,
+          "y": 780,
+          "w": 220,
+          "h": 69,
+          "rot": 20,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 55,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 165,
+              "y": 35,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 159,
+          "y": 767,
+          "w": 212,
+          "h": 76,
+          "rot": 28,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 38,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 106,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 174,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 282,
+          "y": 810,
+          "w": 206,
+          "h": 80,
+          "rot": -26,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 25,
               "y": 40,
               "color": "teal"
             },
             {
-              "x": 101,
-              "y": 40,
-              "color": "lime"
-            },
-            {
-              "x": 171,
+              "x": 76,
               "y": 40,
               "color": "coral"
             },
             {
-              "x": 239,
+              "x": 130,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 181,
               "y": 40,
               "color": "amber"
             }
           ]
         },
         {
-          "type": "bar",
-          "x": 246,
-          "y": 795,
-          "w": 182,
-          "h": 84,
-          "rot": -23,
-          "radius": 42,
+          "type": "card",
+          "x": 499,
+          "y": 802,
+          "w": 149,
+          "h": 133,
+          "rot": 16,
+          "radius": 24,
           "tint": 1,
           "screws": [
             {
-              "x": 22,
-              "y": 42,
-              "color": "amber"
+              "x": 23,
+              "y": 23,
+              "color": "lime"
             },
             {
-              "x": 67,
-              "y": 42,
-              "color": "teal"
+              "x": 126,
+              "y": 23,
+              "color": "lime"
             },
             {
-              "x": 115,
-              "y": 42,
-              "color": "teal"
+              "x": 23,
+              "y": 110,
+              "color": "coral"
             },
             {
-              "x": 160,
-              "y": 42,
-              "color": "pink"
+              "x": 126,
+              "y": 110,
+              "color": "violet"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 512,
-          "y": 342,
-          "w": 242,
-          "h": 66,
-          "rot": 5,
-          "radius": 33,
+          "x": 447,
+          "y": 852,
+          "w": 224,
+          "h": 68,
+          "rot": 21,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 40,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 112,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 184,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 471,
+          "y": 840,
+          "w": 207,
+          "h": 78,
+          "rot": -25,
+          "radius": 40,
           "tint": 4,
           "screws": [
             {
-              "x": 29,
-              "y": 33,
+              "x": 37,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 104,
+              "y": 39,
               "color": "pink"
             },
             {
-              "x": 90,
-              "y": 33,
+              "x": 170,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 512,
+          "y": 451,
+          "w": 176,
+          "h": 124,
+          "rot": 6,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
               "color": "lime"
             },
             {
-              "x": 152,
-              "y": 33,
-              "color": "lime"
+              "x": 153,
+              "y": 23,
+              "color": "coral"
             },
             {
-              "x": 213,
-              "y": 33,
+              "x": 23,
+              "y": 101,
+              "color": "coral"
+            },
+            {
+              "x": 153,
+              "y": 101,
               "color": "lime"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 564,
-          "y": 322,
-          "w": 229,
-          "h": 71,
-          "rot": 28,
-          "radius": 36,
+          "x": 525,
+          "y": 490,
+          "w": 221,
+          "h": 61,
+          "rot": 10,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 27,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 82,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 139,
+              "y": 31,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 221,
+          "y": 443,
+          "w": 184,
+          "h": 131,
+          "rot": -8,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 161,
+              "y": 23,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 260,
+          "y": 485,
+          "w": 226,
+          "h": 77,
+          "rot": -7,
+          "radius": 39,
           "tint": 3,
           "screws": [
             {
               "x": 57,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 170,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "name": "Hidden Bolts",
+      "colors": [
+        "violet",
+        "pink",
+        "amber",
+        "lime",
+        "coral",
+        "teal"
+      ],
+      "seed": 10600000,
+      "boxQueue": [
+        "lime",
+        "teal",
+        "coral",
+        "pink",
+        "amber",
+        "violet",
+        "lime",
+        "teal",
+        "amber",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 178,
+          "y": 406,
+          "w": 221,
+          "h": 62,
+          "rot": -4,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 27,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 82,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 139,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 194,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 290,
+          "y": 358,
+          "w": 254,
+          "h": 75,
+          "rot": -20,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 94,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 160,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 224,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 214,
+          "y": 811,
+          "w": 274,
+          "h": 65,
+          "rot": -29,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 101,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 173,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 241,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 291,
+          "y": 792,
+          "w": 247,
+          "h": 69,
+          "rot": -16,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 62,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 185,
+              "y": 35,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 267,
+          "y": 797,
+          "w": 229,
+          "h": 81,
+          "rot": 25,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 41,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 115,
+              "y": 41,
+              "color": "teal"
+            },
+            {
+              "x": 188,
+              "y": 41,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 505,
+          "y": 423,
+          "w": 236,
+          "h": 61,
+          "rot": 11,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 59,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 177,
+              "y": 31,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 569,
+          "y": 411,
+          "w": 177,
+          "h": 63,
+          "rot": 5,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 32,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 89,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 145,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 507,
+          "y": 783,
+          "w": 199,
+          "h": 68,
+          "rot": -8,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 50,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 149,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 456,
+          "y": 808,
+          "w": 225,
+          "h": 62,
+          "rot": 13,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 27,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 83,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 142,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 198,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 459,
+          "y": 835,
+          "w": 224,
+          "h": 74,
+          "rot": -1,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 40,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 112,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "name": "Loose Bolts",
+      "colors": [
+        "coral",
+        "pink",
+        "amber",
+        "teal",
+        "violet",
+        "lime"
+      ],
+      "seed": 10700000,
+      "boxQueue": [
+        "violet",
+        "pink",
+        "coral",
+        "teal",
+        "amber",
+        "lime",
+        "violet",
+        "coral",
+        "teal",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 229,
+          "y": 419,
+          "w": 235,
+          "h": 62,
+          "rot": 19,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 87,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 148,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 207,
+              "y": 31,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 223,
+          "y": 452,
+          "w": 229,
+          "h": 61,
+          "rot": -21,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 115,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 188,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 251,
+          "y": 437,
+          "w": 170,
+          "h": 72,
+          "rot": -18,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 31,
               "y": 36,
               "color": "teal"
             },
             {
+              "x": 85,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 139,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 529,
+          "y": 806,
+          "w": 250,
+          "h": 61,
+          "rot": -24,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 63,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 188,
+              "y": 31,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 550,
+          "y": 759,
+          "w": 195,
+          "h": 73,
+          "rot": -26,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 35,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 98,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 160,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 480,
+          "y": 763,
+          "w": 188,
+          "h": 69,
+          "rot": -22,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 70,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 118,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 165,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 503,
+          "y": 441,
+          "w": 228,
+          "h": 77,
+          "rot": -28,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 27,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 84,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 144,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 201,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 419,
+          "y": 472,
+          "w": 169,
+          "h": 79,
+          "rot": 13,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 85,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 139,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 195,
+          "y": 783,
+          "w": 252,
+          "h": 74,
+          "rot": 23,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 63,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 189,
+              "y": 37,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 223,
+          "y": 812,
+          "w": 174,
+          "h": 69,
+          "rot": -18,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 31,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 87,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "name": "Lucky Bolts",
+      "colors": [
+        "violet",
+        "pink",
+        "coral",
+        "amber",
+        "lime",
+        "teal"
+      ],
+      "seed": 10800000,
+      "boxQueue": [
+        "lime",
+        "coral",
+        "amber",
+        "teal",
+        "pink",
+        "violet",
+        "lime",
+        "amber",
+        "pink",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 231,
+          "y": 458,
+          "w": 211,
+          "h": 71,
+          "rot": -5,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 25,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 78,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 133,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 186,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 136,
+          "y": 436,
+          "w": 167,
+          "h": 71,
+          "rot": 9,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 20,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 62,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 105,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 147,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 517,
+          "y": 439,
+          "w": 210,
+          "h": 64,
+          "rot": -14,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 53,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 158,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 513,
+          "y": 465,
+          "w": 174,
+          "h": 72,
+          "rot": 3,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 31,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 87,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 143,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 206,
+          "y": 820,
+          "w": 151,
+          "h": 103,
+          "rot": 0,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 128,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 80,
+              "color": "pink"
+            },
+            {
+              "x": 128,
+              "y": 80,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 221,
+          "y": 783,
+          "w": 243,
+          "h": 77,
+          "rot": 13,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 29,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 90,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 153,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 214,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 225,
+          "y": 824,
+          "w": 211,
+          "h": 81,
+          "rot": 18,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 25,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 78,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 133,
+              "y": 41,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 493,
+          "y": 790,
+          "w": 170,
+          "h": 122,
+          "rot": -12,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 147,
+              "y": 23,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 382,
+          "y": 838,
+          "w": 218,
+          "h": 65,
+          "rot": 17,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 39,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 109,
+              "y": 33,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 279,
+          "y": 868,
+          "w": 191,
+          "h": 75,
+          "rot": -2,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 48,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 143,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name": "Mint Bolts",
+      "colors": [
+        "coral",
+        "pink",
+        "amber",
+        "teal",
+        "lime",
+        "violet"
+      ],
+      "seed": 10900000,
+      "boxQueue": [
+        "lime",
+        "violet",
+        "coral",
+        "amber",
+        "teal",
+        "pink",
+        "violet",
+        "coral",
+        "amber",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 235,
+          "y": 807,
+          "w": 256,
+          "h": 76,
+          "rot": -10,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 46,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 128,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 210,
+              "y": 38,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 330,
+          "y": 779,
+          "w": 246,
+          "h": 70,
+          "rot": 1,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 62,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 185,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 299,
+          "y": 759,
+          "w": 172,
+          "h": 77,
+          "rot": 4,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 21,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 64,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 108,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 151,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 528,
+          "y": 809,
+          "w": 187,
+          "h": 102,
+          "rot": 15,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 164,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 79,
+              "color": "amber"
+            },
+            {
+              "x": 164,
+              "y": 79,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 425,
+          "y": 828,
+          "w": 185,
+          "h": 77,
+          "rot": -30,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 33,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 93,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 152,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 227,
+          "y": 406,
+          "w": 293,
+          "h": 72,
+          "rot": -7,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 53,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 147,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 240,
+              "y": 36,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 272,
+          "y": 415,
+          "w": 195,
+          "h": 63,
+          "rot": -11,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 35,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 98,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 160,
+              "y": 32,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 498,
+          "y": 405,
+          "w": 152,
+          "h": 98,
+          "rot": -3,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 129,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 75,
+              "color": "teal"
+            },
+            {
+              "x": 129,
+              "y": 75,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 536,
+          "y": 415,
+          "w": 209,
+          "h": 62,
+          "rot": 0,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 52,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 157,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 562,
+          "y": 415,
+          "w": 254,
+          "h": 74,
+          "rot": 8,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 127,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "name": "Nested Bolts",
+      "colors": [
+        "coral",
+        "violet",
+        "teal",
+        "lime",
+        "amber",
+        "pink"
+      ],
+      "seed": 11000000,
+      "boxQueue": [
+        "coral",
+        "violet",
+        "teal",
+        "pink",
+        "amber",
+        "lime",
+        "coral",
+        "violet",
+        "amber",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 207,
+          "y": 406,
+          "w": 248,
+          "h": 78,
+          "rot": 0,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 45,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 124,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 203,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 300,
+          "y": 384,
+          "w": 209,
+          "h": 68,
+          "rot": -4,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 25,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 77,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 132,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 184,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 530,
+          "y": 786,
+          "w": 233,
+          "h": 75,
+          "rot": -8,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 42,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 117,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 191,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 535,
+          "y": 818,
+          "w": 210,
+          "h": 81,
+          "rot": 22,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 25,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 78,
+              "y": 41,
+              "color": "lime"
+            },
+            {
+              "x": 132,
+              "y": 41,
+              "color": "violet"
+            },
+            {
+              "x": 185,
+              "y": 41,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 596,
+          "y": 822,
+          "w": 194,
+          "h": 64,
+          "rot": 3,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 72,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 122,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 171,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 498,
+          "y": 415,
+          "w": 265,
+          "h": 74,
+          "rot": 11,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 48,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 133,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 217,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 528,
+          "y": 437,
+          "w": 237,
+          "h": 81,
+          "rot": -27,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 43,
+              "y": 41,
+              "color": "coral"
+            },
+            {
+              "x": 119,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 194,
+              "y": 41,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 436,
+          "y": 390,
+          "w": 228,
+          "h": 60,
+          "rot": 25,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 41,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 114,
+              "y": 30,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 216,
+          "y": 796,
+          "w": 165,
+          "h": 136,
+          "rot": 10,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 142,
+              "y": 23,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 171,
+          "y": 843,
+          "w": 233,
+          "h": 75,
+          "rot": -14,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 42,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 117,
+              "y": 38,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "name": "Painted Bolts",
+      "colors": [
+        "teal",
+        "violet",
+        "lime",
+        "coral",
+        "amber",
+        "pink"
+      ],
+      "seed": 11107919,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "amber",
+        "teal",
+        "lime",
+        "coral",
+        "pink",
+        "violet",
+        "amber",
+        "teal",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 219,
+          "y": 450,
+          "w": 217,
+          "h": 75,
+          "rot": -22,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 39,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 109,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 178,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 175,
+          "y": 457,
+          "w": 159,
+          "h": 80,
+          "rot": -23,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 29,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 80,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 130,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 214,
+          "y": 492,
+          "w": 195,
+          "h": 69,
+          "rot": 13,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 72,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 123,
+              "y": 35,
+              "color": "lime"
+            },
+            {
               "x": 172,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 529,
+          "y": 803,
+          "w": 196,
+          "h": 65,
+          "rot": -28,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 24,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 73,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 123,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 172,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 470,
+          "y": 848,
+          "w": 189,
+          "h": 73,
+          "rot": -14,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 34,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 95,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 155,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 423,
+          "y": 847,
+          "w": 195,
+          "h": 70,
+          "rot": 12,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 35,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 98,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 160,
+              "y": 35,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 420,
+          "w": 220,
+          "h": 71,
+          "rot": -1,
+          "radius": 36,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 26,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 81,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 139,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 194,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 559,
+          "y": 424,
+          "w": 188,
+          "h": 79,
+          "rot": 14,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 70,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 118,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 165,
+              "y": 40,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 193,
+          "y": 794,
+          "w": 212,
+          "h": 77,
+          "rot": 16,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 25,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 78,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 134,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 172,
+          "y": 759,
+          "w": 210,
+          "h": 63,
+          "rot": -17,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 38,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 105,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Quiet Bolts",
+      "colors": [
+        "violet",
+        "coral",
+        "lime",
+        "amber",
+        "teal",
+        "pink"
+      ],
+      "seed": 11223757,
+      "boxQueue": [
+        "violet",
+        "amber",
+        "lime",
+        "pink",
+        "teal",
+        "coral",
+        "violet",
+        "amber",
+        "lime",
+        "pink",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 195,
+          "y": 816,
+          "w": 263,
+          "h": 64,
+          "rot": 14,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 47,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 132,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 216,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 226,
+          "y": 825,
+          "w": 174,
+          "h": 68,
+          "rot": -21,
+          "radius": 34,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 31,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 87,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 143,
+              "y": 34,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 225,
+          "y": 849,
+          "w": 213,
+          "h": 77,
+          "rot": 14,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 26,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 79,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 134,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 187,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 205,
+          "y": 409,
+          "w": 204,
+          "h": 77,
+          "rot": 14,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 51,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 153,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 168,
+          "y": 387,
+          "w": 164,
+          "h": 77,
+          "rot": -14,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 20,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 61,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 103,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 144,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 250,
+          "y": 385,
+          "w": 160,
+          "h": 77,
+          "rot": -28,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 19,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 59,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 101,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 141,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 520,
+          "y": 413,
+          "w": 160,
+          "h": 98,
+          "rot": -17,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 137,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 75,
+              "color": "violet"
+            },
+            {
+              "x": 137,
+              "y": 75,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 421,
+          "y": 391,
+          "w": 225,
+          "h": 75,
+          "rot": 26,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 27,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 83,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 142,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 198,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 500,
+          "y": 784,
+          "w": 293,
+          "h": 68,
+          "rot": -5,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 53,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 147,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 240,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 587,
+          "y": 766,
+          "w": 212,
+          "h": 62,
+          "rot": 1,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 25,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 78,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Rapid Bolts",
+      "colors": [
+        "pink",
+        "lime",
+        "teal",
+        "amber",
+        "coral",
+        "violet"
+      ],
+      "seed": 11300000,
+      "boxQueue": [
+        "lime",
+        "teal",
+        "violet",
+        "amber",
+        "coral",
+        "pink",
+        "lime",
+        "teal",
+        "violet",
+        "coral",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 213,
+          "y": 449,
+          "w": 153,
+          "h": 115,
+          "rot": 0,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 130,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 92,
+              "color": "coral"
+            },
+            {
+              "x": 130,
+              "y": 92,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 184,
+          "y": 456,
+          "w": 234,
+          "h": 62,
+          "rot": 6,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 42,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 117,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 192,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 538,
+          "y": 819,
+          "w": 247,
+          "h": 63,
+          "rot": 14,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 44,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 124,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 203,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 530,
+          "y": 785,
+          "w": 225,
+          "h": 73,
+          "rot": -17,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 41,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 113,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 185,
+              "y": 37,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 505,
+          "y": 777,
+          "w": 191,
+          "h": 61,
+          "rot": 5,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 48,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 143,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 229,
+          "y": 787,
+          "w": 294,
+          "h": 63,
+          "rot": -13,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 35,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 109,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 185,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 259,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 299,
+          "y": 767,
+          "w": 218,
+          "h": 72,
+          "rot": -5,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 26,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 81,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 137,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 192,
+              "y": 36,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 359,
+          "y": 769,
+          "w": 202,
+          "h": 80,
+          "rot": -13,
+          "radius": 41,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 24,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 75,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 127,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 178,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 516,
+          "y": 423,
+          "w": 170,
+          "h": 128,
+          "rot": -12,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 147,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 105,
+              "color": "pink"
+            },
+            {
+              "x": 147,
+              "y": 105,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 382,
+          "w": 160,
+          "h": 78,
+          "rot": -2,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 19,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 59,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Rusted Bolts",
+      "colors": [
+        "amber",
+        "violet",
+        "pink",
+        "teal",
+        "lime",
+        "coral"
+      ],
+      "seed": 11407919,
+      "boxQueue": [
+        "teal",
+        "lime",
+        "pink",
+        "coral",
+        "amber",
+        "violet",
+        "teal",
+        "lime",
+        "pink",
+        "amber",
+        "violet"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 204,
+          "y": 804,
+          "w": 155,
+          "h": 108,
+          "rot": 17,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 132,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 85,
+              "color": "violet"
+            },
+            {
+              "x": 132,
+              "y": 85,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 214,
+          "y": 755,
+          "w": 218,
+          "h": 76,
+          "rot": 2,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 39,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 109,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 179,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 271,
+          "y": 814,
+          "w": 258,
+          "h": 78,
+          "rot": 22,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 46,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 129,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 212,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 542,
+          "y": 808,
+          "w": 205,
+          "h": 77,
+          "rot": 9,
+          "radius": 39,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 25,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 76,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 129,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 180,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 443,
+          "y": 767,
+          "w": 178,
+          "h": 74,
+          "rot": 28,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 21,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 66,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 112,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 157,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 496,
+          "y": 443,
+          "w": 263,
+          "h": 65,
+          "rot": -21,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 47,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 132,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 216,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 560,
+          "y": 409,
+          "w": 175,
+          "h": 64,
+          "rot": -5,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 21,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 65,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 110,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 154,
+              "y": 32,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 457,
+          "y": 404,
+          "w": 205,
+          "h": 60,
+          "rot": 26,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 37,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 103,
+              "y": 30,
+              "color": "teal"
+            },
+            {
+              "x": 168,
+              "y": 30,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 209,
+          "y": 416,
+          "w": 264,
+          "h": 68,
+          "rot": 18,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 32,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 98,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 166,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 333,
+          "y": 464,
+          "w": 251,
+          "h": 73,
+          "rot": 0,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 30,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 93,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Secret Bolts",
+      "colors": [
+        "pink",
+        "amber",
+        "teal",
+        "coral",
+        "violet",
+        "lime"
+      ],
+      "seed": 11500000,
+      "boxQueue": [
+        "coral",
+        "teal",
+        "violet",
+        "pink",
+        "lime",
+        "amber",
+        "coral",
+        "teal",
+        "violet",
+        "lime",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 524,
+          "y": 800,
+          "w": 157,
+          "h": 115,
+          "rot": 19,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 134,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 92,
+              "color": "teal"
+            },
+            {
+              "x": 134,
+              "y": 92,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 533,
+          "y": 764,
+          "w": 234,
+          "h": 71,
+          "rot": 12,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 42,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 117,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 192,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 200,
+          "y": 430,
+          "w": 180,
+          "h": 133,
+          "rot": -1,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 157,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 110,
+              "color": "lime"
+            },
+            {
+              "x": 157,
+              "y": 110,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 209,
+          "y": 372,
+          "w": 201,
+          "h": 62,
+          "rot": 7,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 50,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 151,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 316,
+          "y": 353,
+          "w": 175,
+          "h": 66,
+          "rot": -2,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 21,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 65,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 110,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 154,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 182,
+          "y": 818,
+          "w": 159,
+          "h": 117,
+          "rot": 15,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 136,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 94,
+              "color": "amber"
+            },
+            {
+              "x": 136,
+              "y": 94,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 171,
+          "y": 777,
+          "w": 194,
+          "h": 66,
+          "rot": -5,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 35,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 97,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 159,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 196,
+          "y": 777,
+          "w": 192,
+          "h": 65,
+          "rot": -27,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 71,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 121,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 169,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 495,
+          "y": 413,
+          "w": 248,
+          "h": 68,
+          "rot": 17,
+          "radius": 34,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 45,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 124,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 203,
+              "y": 34,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 559,
+          "y": 411,
+          "w": 248,
+          "h": 76,
+          "rot": -6,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 62,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 186,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Silver Bolts",
+      "colors": [
+        "violet",
+        "teal",
+        "lime",
+        "amber",
+        "pink",
+        "coral"
+      ],
+      "seed": 11600000,
+      "boxQueue": [
+        "lime",
+        "amber",
+        "pink",
+        "violet",
+        "coral",
+        "teal",
+        "lime",
+        "amber",
+        "pink",
+        "violet",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 506,
+          "y": 434,
+          "w": 258,
+          "h": 70,
+          "rot": -6,
+          "radius": 35,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 31,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 95,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 163,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 227,
+              "y": 35,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 483,
+          "y": 416,
+          "w": 243,
+          "h": 69,
+          "rot": 2,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 44,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 122,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 199,
+              "y": 35,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 196,
+          "y": 810,
+          "w": 164,
+          "h": 131,
+          "rot": 6,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 141,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 108,
+              "color": "teal"
+            },
+            {
+              "x": 141,
+              "y": 108,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 220,
+          "y": 812,
+          "w": 233,
+          "h": 79,
+          "rot": 15,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 28,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 86,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 147,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 205,
+              "y": 40,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 319,
+          "y": 826,
+          "w": 258,
+          "h": 62,
+          "rot": -16,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 46,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 129,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 212,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 215,
+          "y": 449,
+          "w": 158,
+          "h": 101,
+          "rot": 15,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 135,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 78,
+              "color": "pink"
+            },
+            {
+              "x": 135,
+              "y": 78,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 232,
+          "y": 470,
+          "w": 179,
+          "h": 73,
+          "rot": 4,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 32,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 90,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 147,
+              "y": 37,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 310,
+          "y": 486,
+          "w": 254,
+          "h": 76,
+          "rot": -1,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 30,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 94,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 160,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 224,
+              "y": 38,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 524,
+          "y": 813,
+          "w": 152,
+          "h": 120,
+          "rot": -10,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 129,
+              "y": 23,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 545,
+          "y": 790,
+          "w": 182,
+          "h": 73,
+          "rot": 19,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 22,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 67,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "name": "Steady Bolts",
+      "colors": [
+        "pink",
+        "amber",
+        "coral",
+        "teal",
+        "lime",
+        "violet"
+      ],
+      "seed": 11707919,
+      "boxQueue": [
+        "lime",
+        "coral",
+        "teal",
+        "amber",
+        "pink",
+        "violet",
+        "lime",
+        "coral",
+        "teal",
+        "amber",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 231,
+          "y": 828,
+          "w": 262,
+          "h": 74,
+          "rot": -29,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 66,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 197,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 158,
+          "y": 864,
+          "w": 215,
+          "h": 62,
+          "rot": -9,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 39,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 108,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 176,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 209,
+          "y": 836,
+          "w": 182,
+          "h": 65,
+          "rot": -15,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 22,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 67,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 115,
+              "y": 33,
+              "color": "pink"
+            },
+            {
+              "x": 160,
+              "y": 33,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 498,
+          "y": 432,
+          "w": 192,
+          "h": 122,
+          "rot": 0,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 169,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 99,
+              "color": "pink"
+            },
+            {
+              "x": 169,
+              "y": 99,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 482,
+          "y": 463,
+          "w": 201,
+          "h": 63,
+          "rot": 3,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 24,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 74,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 127,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 177,
+              "y": 32,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 521,
+          "y": 817,
+          "w": 192,
+          "h": 119,
+          "rot": 18,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 169,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 96,
+              "color": "teal"
+            },
+            {
+              "x": 169,
+              "y": 96,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 527,
+          "y": 842,
+          "w": 190,
+          "h": 78,
+          "rot": 23,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 48,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 143,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 403,
+          "y": 821,
+          "w": 198,
+          "h": 67,
+          "rot": 3,
+          "radius": 33,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 36,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 99,
+              "y": 34,
+              "color": "teal"
+            },
+            {
+              "x": 162,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 210,
+          "y": 410,
+          "w": 140,
+          "h": 104,
+          "rot": 10,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 117,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 81,
+              "color": "teal"
+            },
+            {
+              "x": 117,
+              "y": 81,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 182,
+          "y": 395,
+          "w": 194,
+          "h": 75,
+          "rot": 25,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 35,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 97,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 159,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Sunken Bolts",
+      "colors": [
+        "lime",
+        "amber",
+        "violet",
+        "coral",
+        "teal",
+        "pink"
+      ],
+      "seed": 11815838,
+      "boxQueue": [
+        "teal",
+        "amber",
+        "pink",
+        "violet",
+        "lime",
+        "coral",
+        "teal",
+        "amber",
+        "violet",
+        "lime",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 503,
+          "y": 412,
+          "w": 250,
+          "h": 70,
+          "rot": -1,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 93,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 158,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 220,
+              "y": 35,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 500,
+          "y": 385,
+          "w": 213,
+          "h": 71,
+          "rot": -18,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 53,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 160,
+              "y": 36,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 469,
+          "y": 325,
+          "w": 236,
+          "h": 78,
+          "rot": 7,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 59,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 177,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 522,
+          "y": 774,
+          "w": 263,
+          "h": 77,
+          "rot": 22,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 32,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 97,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 166,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 231,
+              "y": 39,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 529,
+          "y": 748,
+          "w": 184,
+          "h": 71,
+          "rot": 14,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 22,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 68,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 116,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 162,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 202,
+          "y": 797,
+          "w": 164,
+          "h": 124,
+          "rot": 16,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 141,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 101,
+              "color": "amber"
+            },
+            {
+              "x": 141,
+              "y": 101,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 168,
+          "y": 761,
+          "w": 249,
+          "h": 78,
+          "rot": 16,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 30,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 92,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 157,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 219,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 221,
+          "y": 769,
+          "w": 195,
+          "h": 76,
+          "rot": 27,
+          "radius": 38,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 35,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 98,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 160,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 222,
+          "y": 411,
+          "w": 176,
+          "h": 125,
+          "rot": 20,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 153,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 102,
+              "color": "lime"
+            },
+            {
+              "x": 153,
+              "y": 102,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 256,
+          "y": 373,
+          "w": 170,
+          "h": 72,
+          "rot": 14,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 31,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 85,
               "y": 36,
               "color": "pink"
             }
@@ -4622,27 +28233,72 @@
       ]
     },
     {
-      "id": 24,
-      "name": "Final Bloom",
-      "boxSlots": 4,
+      "id": 109,
+      "name": "Tangled Bolts",
       "colors": [
-        "coral",
-        "amber",
         "lime",
-        "teal",
-        "violet"
+        "violet",
+        "amber",
+        "pink",
+        "coral",
+        "teal"
       ],
-      "seed": 3463352,
+      "seed": 11931676,
+      "boxQueue": [
+        "lime",
+        "violet",
+        "pink",
+        "teal",
+        "amber",
+        "coral",
+        "lime",
+        "violet",
+        "teal",
+        "amber",
+        "coral"
+      ],
       "plates": [
         {
+          "type": "card",
+          "x": 512,
+          "y": 820,
+          "w": 190,
+          "h": 129,
+          "rot": 12,
+          "radius": 24,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 167,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 23,
+              "y": 106,
+              "color": "amber"
+            },
+            {
+              "x": 167,
+              "y": 106,
+              "color": "amber"
+            }
+          ]
+        },
+        {
           "type": "bar",
-          "x": 214,
-          "y": 388,
-          "w": 275,
-          "h": 79,
-          "rot": 20,
-          "radius": 40,
-          "tint": 0,
+          "x": 490,
+          "y": 870,
+          "w": 186,
+          "h": 80,
+          "rot": 24,
+          "radius": 41,
+          "tint": 2,
           "screws": [
             {
               "x": 33,
@@ -4650,17 +28306,12 @@
               "color": "teal"
             },
             {
-              "x": 102,
+              "x": 93,
               "y": 40,
-              "color": "lime"
+              "color": "coral"
             },
             {
-              "x": 173,
-              "y": 40,
-              "color": "violet"
-            },
-            {
-              "x": 242,
+              "x": 153,
               "y": 40,
               "color": "violet"
             }
@@ -4668,139 +28319,721 @@
         },
         {
           "type": "bar",
-          "x": 161,
-          "y": 417,
-          "w": 192,
-          "h": 70,
-          "rot": -14,
-          "radius": 35,
+          "x": 497,
+          "y": 435,
+          "w": 239,
+          "h": 78,
+          "rot": -5,
+          "radius": 40,
           "tint": 4,
           "screws": [
             {
-              "x": 23,
-              "y": 35,
+              "x": 43,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 120,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 196,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 542,
+          "y": 416,
+          "w": 218,
+          "h": 71,
+          "rot": -2,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 26,
+              "y": 36,
               "color": "amber"
             },
             {
-              "x": 71,
-              "y": 35,
-              "color": "coral"
+              "x": 81,
+              "y": 36,
+              "color": "pink"
             },
             {
-              "x": 121,
-              "y": 35,
-              "color": "coral"
+              "x": 137,
+              "y": 36,
+              "color": "lime"
             },
             {
-              "x": 169,
-              "y": 35,
-              "color": "coral"
+              "x": 192,
+              "y": 36,
+              "color": "teal"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 199,
-          "y": 801,
-          "w": 264,
-          "h": 82,
-          "rot": -13,
-          "radius": 41,
-          "tint": 4,
+          "x": 188,
+          "y": 771,
+          "w": 228,
+          "h": 74,
+          "rot": 7,
+          "radius": 37,
+          "tint": 0,
           "screws": [
             {
-              "x": 66,
-              "y": 41,
+              "x": 27,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 84,
+              "y": 37,
               "color": "lime"
             },
             {
-              "x": 198,
-              "y": 41,
+              "x": 144,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 201,
+              "y": 37,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 229,
+          "y": 762,
+          "w": 164,
+          "h": 62,
+          "rot": -27,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 41,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 123,
+              "y": 31,
               "color": "violet"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 205,
-          "y": 829,
-          "w": 213,
-          "h": 84,
-          "rot": -31,
-          "radius": 42,
-          "tint": 0,
+          "x": 284,
+          "y": 748,
+          "w": 245,
+          "h": 64,
+          "rot": -12,
+          "radius": 32,
+          "tint": 1,
           "screws": [
             {
-              "x": 38,
-              "y": 42,
+              "x": 44,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 123,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 201,
+              "y": 32,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 186,
+          "y": 423,
+          "w": 216,
+          "h": 65,
+          "rot": -9,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 26,
+              "y": 33,
               "color": "coral"
             },
             {
-              "x": 107,
-              "y": 42,
+              "x": 80,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 136,
+              "y": 33,
               "color": "teal"
             },
             {
-              "x": 175,
-              "y": 42,
+              "x": 190,
+              "y": 33,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 196,
+          "y": 467,
+          "w": 202,
+          "h": 69,
+          "rot": 28,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 36,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 101,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 166,
+              "y": 35,
               "color": "teal"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 498,
-          "y": 770,
-          "w": 296,
+          "x": 196,
+          "y": 417,
+          "w": 208,
+          "h": 63,
+          "rot": -16,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 37,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 104,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 171,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Tilted Bolts",
+      "colors": [
+        "amber",
+        "teal",
+        "lime",
+        "violet",
+        "coral",
+        "pink"
+      ],
+      "seed": 12007919,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "teal",
+        "lime",
+        "amber",
+        "coral",
+        "pink",
+        "teal",
+        "lime",
+        "amber",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 529,
+          "y": 431,
+          "w": 212,
+          "h": 75,
+          "rot": -24,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 25,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 78,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 134,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 187,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 429,
+          "y": 442,
+          "w": 195,
+          "h": 76,
+          "rot": 29,
+          "radius": 38,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 72,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 123,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 172,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 431,
+          "y": 409,
+          "w": 183,
+          "h": 79,
+          "rot": -9,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 22,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 68,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 115,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 161,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 496,
+          "y": 768,
+          "w": 244,
+          "h": 80,
+          "rot": 10,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 29,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 90,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 154,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 215,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 537,
+          "y": 779,
+          "w": 249,
           "h": 68,
-          "rot": 18,
+          "rot": 8,
           "radius": 34,
           "tint": 1,
           "screws": [
             {
-              "x": 53,
-              "y": 34,
-              "color": "amber"
-            },
-            {
-              "x": 148,
+              "x": 45,
               "y": 34,
               "color": "lime"
             },
             {
-              "x": 243,
+              "x": 125,
               "y": 34,
-              "color": "coral"
+              "color": "pink"
+            },
+            {
+              "x": 204,
+              "y": 34,
+              "color": "amber"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 529,
-          "y": 789,
-          "w": 225,
-          "h": 66,
-          "rot": 23,
-          "radius": 33,
+          "x": 197,
+          "y": 794,
+          "w": 264,
+          "h": 81,
+          "rot": 0,
+          "radius": 41,
           "tint": 1,
           "screws": [
             {
+              "x": 66,
+              "y": 41,
+              "color": "coral"
+            },
+            {
+              "x": 198,
+              "y": 41,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 185,
+          "y": 766,
+          "w": 178,
+          "h": 81,
+          "rot": 27,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 32,
+              "y": 41,
+              "color": "coral"
+            },
+            {
+              "x": 89,
+              "y": 41,
+              "color": "amber"
+            },
+            {
+              "x": 146,
+              "y": 41,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 212,
+          "y": 744,
+          "w": 257,
+          "h": 78,
+          "rot": 14,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 31,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 95,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 162,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 226,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 200,
+          "y": 442,
+          "w": 207,
+          "h": 63,
+          "rot": 22,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 37,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 104,
+              "y": 32,
+              "color": "lime"
+            },
+            {
+              "x": 170,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 251,
+          "y": 442,
+          "w": 191,
+          "h": 64,
+          "rot": -15,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 32,
+              "color": "pink"
+            },
+            {
+              "x": 71,
+              "y": 32,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Tiny Bolts",
+      "colors": [
+        "amber",
+        "pink",
+        "lime",
+        "coral",
+        "teal",
+        "violet"
+      ],
+      "seed": 12100000,
+      "boxQueue": [
+        "amber",
+        "coral",
+        "violet",
+        "lime",
+        "teal",
+        "pink",
+        "amber",
+        "violet",
+        "lime",
+        "teal",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 522,
+          "y": 782,
+          "w": 228,
+          "h": 64,
+          "rot": -22,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
               "x": 27,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 84,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 144,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 201,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 534,
+          "y": 752,
+          "w": 220,
+          "h": 68,
+          "rot": -19,
+          "radius": 34,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 40,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 110,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 180,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 471,
+          "y": 754,
+          "w": 234,
+          "h": 60,
+          "rot": 25,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 28,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 87,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 147,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 206,
+              "y": 30,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 497,
+          "y": 433,
+          "w": 232,
+          "h": 80,
+          "rot": 29,
+          "radius": 41,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 86,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 146,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 204,
+              "y": 40,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 571,
+          "y": 474,
+          "w": 216,
+          "h": 66,
+          "rot": -1,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 26,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 80,
               "y": 33,
               "color": "amber"
             },
             {
-              "x": 83,
+              "x": 136,
               "y": 33,
               "color": "lime"
             },
             {
-              "x": 142,
-              "y": 33,
-              "color": "amber"
-            },
-            {
-              "x": 198,
+              "x": 190,
               "y": 33,
               "color": "amber"
             }
@@ -4808,55 +29041,2948 @@
         },
         {
           "type": "card",
-          "x": 478,
-          "y": 348,
-          "w": 156,
-          "h": 125,
-          "rot": 11,
-          "radius": 27,
+          "x": 223,
+          "y": 411,
+          "w": 176,
+          "h": 135,
+          "rot": 6,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 153,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 112,
+              "color": "pink"
+            },
+            {
+              "x": 153,
+              "y": 112,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 241,
+          "y": 374,
+          "w": 213,
+          "h": 62,
+          "rot": -3,
+          "radius": 32,
           "tint": 3,
           "screws": [
             {
               "x": 26,
-              "y": 26,
-              "color": "violet"
+              "y": 31,
+              "color": "coral"
             },
             {
-              "x": 130,
-              "y": 26,
-              "color": "lime"
+              "x": 79,
+              "y": 31,
+              "color": "pink"
             },
             {
-              "x": 26,
-              "y": 99,
-              "color": "violet"
+              "x": 134,
+              "y": 31,
+              "color": "pink"
             },
             {
-              "x": 130,
-              "y": 99,
+              "x": 187,
+              "y": 31,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 206,
+          "y": 784,
+          "w": 173,
+          "h": 114,
+          "rot": -7,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 150,
+              "y": 23,
               "color": "lime"
             }
           ]
         },
         {
           "type": "bar",
-          "x": 432,
-          "y": 347,
-          "w": 223,
+          "x": 165,
+          "y": 845,
+          "w": 230,
+          "h": 62,
+          "rot": -21,
+          "radius": 32,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 41,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 115,
+              "y": 31,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 179,
+          "y": 782,
+          "w": 210,
+          "h": 65,
+          "rot": 20,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 38,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 105,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Twisted Bolts",
+      "colors": [
+        "lime",
+        "coral",
+        "violet",
+        "teal",
+        "pink",
+        "amber"
+      ],
+      "seed": 12200000,
+      "boxQueue": [
+        "amber",
+        "coral",
+        "pink",
+        "lime",
+        "violet",
+        "teal",
+        "amber",
+        "coral",
+        "pink",
+        "lime",
+        "teal"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 520,
+          "y": 800,
+          "w": 176,
+          "h": 134,
+          "rot": 15,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 153,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 111,
+              "color": "lime"
+            },
+            {
+              "x": 153,
+              "y": 111,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 541,
+          "y": 774,
+          "w": 203,
+          "h": 61,
+          "rot": 24,
+          "radius": 31,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 24,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 75,
+              "y": 31,
+              "color": "pink"
+            },
+            {
+              "x": 128,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 179,
+              "y": 31,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 482,
+          "y": 815,
+          "w": 188,
+          "h": 60,
+          "rot": -15,
+          "radius": 31,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 30,
+              "color": "violet"
+            },
+            {
+              "x": 70,
+              "y": 30,
+              "color": "lime"
+            },
+            {
+              "x": 118,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 165,
+              "y": 30,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 225,
+          "y": 808,
+          "w": 212,
           "h": 68,
+          "rot": 0,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 38,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 106,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 174,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 284,
+          "y": 807,
+          "w": 201,
+          "h": 78,
+          "rot": 6,
+          "radius": 40,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 36,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 101,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 165,
+              "y": 39,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 546,
+          "y": 420,
+          "w": 227,
+          "h": 67,
+          "rot": -4,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 41,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 114,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 186,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 527,
+          "y": 437,
+          "w": 225,
+          "h": 79,
+          "rot": -11,
+          "radius": 40,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 56,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 169,
+              "y": 40,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 528,
+          "y": 462,
+          "w": 217,
+          "h": 81,
+          "rot": -2,
+          "radius": 41,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 26,
+              "y": 41,
+              "color": "coral"
+            },
+            {
+              "x": 80,
+              "y": 41,
+              "color": "violet"
+            },
+            {
+              "x": 137,
+              "y": 41,
+              "color": "pink"
+            },
+            {
+              "x": 191,
+              "y": 41,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 180,
+          "y": 420,
+          "w": 255,
+          "h": 75,
+          "rot": 12,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 31,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 94,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 161,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 224,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 249,
+          "y": 435,
+          "w": 243,
+          "h": 61,
+          "rot": 27,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 44,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 122,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Violet Bolts",
+      "colors": [
+        "teal",
+        "pink",
+        "lime",
+        "violet",
+        "coral",
+        "amber"
+      ],
+      "seed": 12300000,
+      "boxQueue": [
+        "coral",
+        "amber",
+        "violet",
+        "lime",
+        "pink",
+        "teal",
+        "coral",
+        "amber",
+        "violet",
+        "lime",
+        "pink"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 211,
+          "y": 806,
+          "w": 149,
+          "h": 134,
+          "rot": 16,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 126,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 111,
+              "color": "lime"
+            },
+            {
+              "x": 126,
+              "y": 111,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 181,
+          "y": 837,
+          "w": 183,
+          "h": 69,
+          "rot": 7,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 22,
+              "y": 35,
+              "color": "lime"
+            },
+            {
+              "x": 68,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 115,
+              "y": 35,
+              "color": "teal"
+            },
+            {
+              "x": 161,
+              "y": 35,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 207,
+          "y": 805,
+          "w": 202,
+          "h": 76,
+          "rot": -25,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 24,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 75,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 127,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 178,
+              "y": 38,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 518,
+          "y": 799,
+          "w": 149,
+          "h": 121,
+          "rot": 18,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 126,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 98,
+              "color": "coral"
+            },
+            {
+              "x": 126,
+              "y": 98,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 548,
+          "y": 774,
+          "w": 223,
+          "h": 62,
+          "rot": -18,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 56,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 167,
+              "y": 31,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 532,
+          "y": 458,
+          "w": 162,
+          "h": 134,
+          "rot": 11,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 139,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 111,
+              "color": "lime"
+            },
+            {
+              "x": 139,
+              "y": 111,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 563,
+          "y": 417,
+          "w": 176,
+          "h": 76,
+          "rot": -10,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 32,
+              "y": 38,
+              "color": "lime"
+            },
+            {
+              "x": 88,
+              "y": 38,
+              "color": "pink"
+            },
+            {
+              "x": 144,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 435,
+          "y": 428,
+          "w": 230,
+          "h": 71,
+          "rot": 7,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 28,
+              "y": 36,
+              "color": "coral"
+            },
+            {
+              "x": 85,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 145,
+              "y": 36,
+              "color": "amber"
+            },
+            {
+              "x": 202,
+              "y": 36,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 195,
+          "y": 442,
+          "w": 293,
+          "h": 73,
+          "rot": 20,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 53,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 147,
+              "y": 37,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 251,
+          "y": 429,
+          "w": 221,
+          "h": 77,
           "rot": 17,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 40,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 111,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "name": "Winding Bolts",
+      "colors": [
+        "lime",
+        "pink",
+        "violet",
+        "coral",
+        "amber",
+        "teal"
+      ],
+      "seed": 12407919,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "amber",
+        "teal",
+        "lime",
+        "coral",
+        "pink",
+        "violet",
+        "amber",
+        "lime",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 520,
+          "y": 792,
+          "w": 167,
+          "h": 110,
+          "rot": 3,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 144,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 87,
+              "color": "lime"
+            },
+            {
+              "x": 144,
+              "y": 87,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 504,
+          "y": 751,
+          "w": 226,
+          "h": 67,
+          "rot": -9,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 27,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 84,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 142,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 199,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 586,
+          "y": 801,
+          "w": 202,
+          "h": 73,
+          "rot": -29,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 24,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 75,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 127,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 178,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 198,
+          "y": 410,
+          "w": 270,
+          "h": 76,
+          "rot": -27,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 68,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 203,
+              "y": 38,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 224,
+          "y": 369,
+          "w": 227,
+          "h": 77,
+          "rot": -15,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 114,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 186,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 219,
+          "y": 393,
+          "w": 212,
+          "h": 62,
+          "rot": 22,
+          "radius": 32,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 38,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 106,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 174,
+              "y": 31,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 192,
+          "y": 800,
+          "w": 139,
+          "h": 119,
+          "rot": -13,
+          "radius": 24,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 116,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 96,
+              "color": "teal"
+            },
+            {
+              "x": 116,
+              "y": 96,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 188,
+          "y": 837,
+          "w": 186,
+          "h": 73,
+          "rot": -29,
+          "radius": 37,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 22,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 69,
+              "y": 37,
+              "color": "lime"
+            },
+            {
+              "x": 117,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 164,
+              "y": 37,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 535,
+          "y": 423,
+          "w": 238,
+          "h": 76,
+          "rot": -29,
+          "radius": 38,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 43,
+              "y": 38,
+              "color": "coral"
+            },
+            {
+              "x": 119,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 195,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 564,
+          "y": 400,
+          "w": 164,
+          "h": 79,
+          "rot": 24,
+          "radius": 40,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 82,
+              "y": 40,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Amber Clash",
+      "colors": [
+        "teal",
+        "coral",
+        "amber",
+        "pink",
+        "lime",
+        "violet"
+      ],
+      "seed": 12507919,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "coral",
+        "teal",
+        "amber",
+        "lime",
+        "pink",
+        "violet",
+        "teal",
+        "amber",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 512,
+          "y": 773,
+          "w": 184,
+          "h": 126,
+          "rot": -8,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 161,
+              "y": 23,
+              "color": "coral"
+            },
+            {
+              "x": 23,
+              "y": 103,
+              "color": "amber"
+            },
+            {
+              "x": 161,
+              "y": 103,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 505,
+          "y": 739,
+          "w": 162,
+          "h": 77,
+          "rot": 14,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 19,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 60,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 102,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 143,
+              "y": 39,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 498,
+          "y": 418,
+          "w": 220,
+          "h": 78,
+          "rot": 9,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 26,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 81,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 139,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 194,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 440,
+          "y": 413,
+          "w": 241,
+          "h": 71,
+          "rot": -8,
+          "radius": 36,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 43,
+              "y": 36,
+              "color": "pink"
+            },
+            {
+              "x": 121,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 198,
+              "y": 36,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 442,
+          "y": 448,
+          "w": 198,
+          "h": 78,
+          "rot": -16,
+          "radius": 40,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 24,
+              "y": 39,
+              "color": "pink"
+            },
+            {
+              "x": 73,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 125,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 174,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 186,
+          "y": 425,
+          "w": 295,
+          "h": 75,
+          "rot": -16,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 53,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 148,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 242,
+              "y": 38,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 222,
+          "y": 401,
+          "w": 181,
+          "h": 73,
+          "rot": 19,
+          "radius": 37,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 33,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 91,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 148,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 210,
+          "y": 794,
+          "w": 153,
+          "h": 116,
+          "rot": 5,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 130,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 93,
+              "color": "coral"
+            },
+            {
+              "x": 130,
+              "y": 93,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 196,
+          "y": 834,
+          "w": 223,
+          "h": 65,
+          "rot": 1,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 40,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 112,
+              "y": 33,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 174,
+          "y": 761,
+          "w": 239,
+          "h": 75,
+          "rot": 15,
+          "radius": 38,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 43,
+              "y": 38,
+              "color": "teal"
+            },
+            {
+              "x": 120,
+              "y": 38,
+              "color": "lime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "name": "Bold Clash",
+      "colors": [
+        "pink",
+        "violet",
+        "coral",
+        "teal",
+        "amber",
+        "lime"
+      ],
+      "seed": 12600000,
+      "boxQueue": [
+        "violet",
+        "teal",
+        "lime",
+        "amber",
+        "pink",
+        "coral",
+        "violet",
+        "teal",
+        "amber",
+        "pink",
+        "coral"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 514,
+          "y": 413,
+          "w": 159,
+          "h": 122,
+          "rot": 12,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "teal"
+            },
+            {
+              "x": 136,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 99,
+              "color": "coral"
+            },
+            {
+              "x": 136,
+              "y": 99,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 495,
+          "y": 351,
+          "w": 194,
+          "h": 68,
+          "rot": 16,
+          "radius": 34,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 35,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 97,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 159,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 439,
+          "y": 351,
+          "w": 234,
+          "h": 69,
+          "rot": -17,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 42,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 117,
+              "y": 35,
+              "color": "amber"
+            },
+            {
+              "x": 192,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 221,
+          "y": 441,
+          "w": 213,
+          "h": 80,
+          "rot": 18,
+          "radius": 41,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 38,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 107,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 175,
+              "y": 40,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 249,
+          "y": 442,
+          "w": 257,
+          "h": 80,
+          "rot": 19,
+          "radius": 41,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 46,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 129,
+              "y": 40,
+              "color": "amber"
+            },
+            {
+              "x": 211,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 534,
+          "y": 809,
+          "w": 289,
+          "h": 61,
+          "rot": 15,
+          "radius": 31,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 35,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 107,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 182,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 254,
+              "y": 31,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 522,
+          "y": 838,
+          "w": 234,
+          "h": 72,
+          "rot": 14,
+          "radius": 36,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 28,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 87,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 147,
+              "y": 36,
+              "color": "teal"
+            },
+            {
+              "x": 206,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 209,
+          "y": 803,
+          "w": 220,
+          "h": 68,
+          "rot": 10,
           "radius": 34,
           "tint": 3,
           "screws": [
             {
-              "x": 56,
+              "x": 26,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 81,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 139,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 194,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 251,
+          "y": 803,
+          "w": 253,
+          "h": 70,
+          "rot": -7,
+          "radius": 35,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 63,
+              "y": 35,
+              "color": "violet"
+            },
+            {
+              "x": 190,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 256,
+          "y": 848,
+          "w": 193,
+          "h": 74,
+          "rot": 16,
+          "radius": 37,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 97,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 158,
+              "y": 37,
+              "color": "pink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "name": "Clever Clash",
+      "colors": [
+        "amber",
+        "pink",
+        "coral",
+        "violet",
+        "teal",
+        "lime"
+      ],
+      "seed": 12700000,
+      "boxQueue": [
+        "coral",
+        "lime",
+        "pink",
+        "teal",
+        "violet",
+        "amber",
+        "lime",
+        "pink",
+        "teal",
+        "violet",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 193,
+          "y": 409,
+          "w": 173,
+          "h": 131,
+          "rot": -5,
+          "radius": 24,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 150,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 108,
+              "color": "coral"
+            },
+            {
+              "x": 150,
+              "y": 108,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 220,
+          "y": 452,
+          "w": 186,
+          "h": 64,
+          "rot": 11,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 22,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 69,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 117,
+              "y": 32,
+              "color": "violet"
+            },
+            {
+              "x": 164,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 246,
+          "y": 486,
+          "w": 161,
+          "h": 67,
+          "rot": 28,
+          "radius": 33,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 19,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 60,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 101,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 142,
+              "y": 34,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 514,
+          "y": 432,
+          "w": 189,
+          "h": 102,
+          "rot": 9,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 166,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 23,
+              "y": 79,
+              "color": "teal"
+            },
+            {
+              "x": 166,
+              "y": 79,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 538,
+          "y": 441,
+          "w": 214,
+          "h": 62,
+          "rot": 27,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 39,
+              "y": 31,
+              "color": "lime"
+            },
+            {
+              "x": 107,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 175,
+              "y": 31,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 228,
+          "y": 798,
+          "w": 239,
+          "h": 81,
+          "rot": 6,
+          "radius": 41,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 43,
+              "y": 41,
+              "color": "teal"
+            },
+            {
+              "x": 120,
+              "y": 41,
+              "color": "lime"
+            },
+            {
+              "x": 196,
+              "y": 41,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 181,
+          "y": 808,
+          "w": 169,
+          "h": 71,
+          "rot": -24,
+          "radius": 36,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 30,
+              "y": 36,
+              "color": "violet"
+            },
+            {
+              "x": 85,
+              "y": 36,
+              "color": "lime"
+            },
+            {
+              "x": 139,
+              "y": 36,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 135,
+          "y": 798,
+          "w": 197,
+          "h": 66,
+          "rot": -14,
+          "radius": 33,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 24,
+              "y": 33,
+              "color": "amber"
+            },
+            {
+              "x": 73,
+              "y": 33,
+              "color": "violet"
+            },
+            {
+              "x": 124,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 173,
+              "y": 33,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 500,
+          "y": 792,
+          "w": 205,
+          "h": 70,
+          "rot": -12,
+          "radius": 35,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 37,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 103,
+              "y": 35,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 523,
+          "y": 801,
+          "w": 212,
+          "h": 77,
+          "rot": -14,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 38,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 106,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "name": "Coral Clash",
+      "colors": [
+        "lime",
+        "violet",
+        "teal",
+        "pink",
+        "coral",
+        "amber"
+      ],
+      "seed": 12800000,
+      "boxQueue": [
+        "violet",
+        "amber",
+        "coral",
+        "pink",
+        "teal",
+        "lime",
+        "violet",
+        "coral",
+        "pink",
+        "teal",
+        "lime"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 527,
+          "y": 443,
+          "w": 276,
+          "h": 60,
+          "rot": -18,
+          "radius": 31,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 69,
+              "y": 30,
+              "color": "coral"
+            },
+            {
+              "x": 207,
+              "y": 30,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 557,
+          "y": 384,
+          "w": 219,
+          "h": 61,
+          "rot": 28,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 26,
+              "y": 31,
+              "color": "amber"
+            },
+            {
+              "x": 81,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 138,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 193,
+              "y": 31,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 179,
+          "y": 813,
+          "w": 193,
+          "h": 79,
+          "rot": -21,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 35,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 97,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 158,
+              "y": 40,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 196,
+          "y": 792,
+          "w": 186,
+          "h": 61,
+          "rot": -17,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 22,
+              "y": 31,
+              "color": "violet"
+            },
+            {
+              "x": 69,
+              "y": 31,
+              "color": "coral"
+            },
+            {
+              "x": 117,
+              "y": 31,
+              "color": "teal"
+            },
+            {
+              "x": 164,
+              "y": 31,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 204,
+          "y": 841,
+          "w": 200,
+          "h": 77,
+          "rot": 16,
+          "radius": 39,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 24,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 74,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 126,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 176,
+              "y": 39,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 190,
+          "y": 436,
+          "w": 293,
+          "h": 77,
+          "rot": -6,
+          "radius": 39,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 35,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 108,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 185,
+              "y": 39,
+              "color": "lime"
+            },
+            {
+              "x": 258,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 271,
+          "y": 415,
+          "w": 213,
+          "h": 77,
+          "rot": 30,
+          "radius": 39,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 38,
+              "y": 39,
+              "color": "coral"
+            },
+            {
+              "x": 107,
+              "y": 39,
+              "color": "violet"
+            },
+            {
+              "x": 175,
+              "y": 39,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 293,
+          "y": 403,
+          "w": 246,
+          "h": 67,
+          "rot": -18,
+          "radius": 33,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 91,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 155,
+              "y": 34,
+              "color": "pink"
+            },
+            {
+              "x": 216,
+              "y": 34,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 519,
+          "y": 788,
+          "w": 149,
+          "h": 128,
+          "rot": 5,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 126,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 23,
+              "y": 105,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 519,
+          "y": 829,
+          "w": 167,
+          "h": 60,
+          "rot": -18,
+          "radius": 31,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 20,
+              "y": 30,
+              "color": "pink"
+            },
+            {
+              "x": 62,
+              "y": 30,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "name": "Crafty Clash",
+      "colors": [
+        "coral",
+        "pink",
+        "lime",
+        "violet",
+        "amber",
+        "teal"
+      ],
+      "seed": 12947514,
+      "boxQueue": [
+        "pink",
+        "violet",
+        "coral",
+        "teal",
+        "lime",
+        "amber",
+        "violet",
+        "coral",
+        "teal",
+        "lime",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "bar",
+          "x": 204,
+          "y": 456,
+          "w": 249,
+          "h": 73,
+          "rot": -11,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 30,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 92,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 157,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 219,
+              "y": 37,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 249,
+          "y": 430,
+          "w": 227,
+          "h": 68,
+          "rot": -22,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 27,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 84,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 143,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 200,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 327,
+          "y": 418,
+          "w": 245,
+          "h": 79,
+          "rot": -26,
+          "radius": 40,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 44,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 123,
+              "y": 40,
+              "color": "teal"
+            },
+            {
+              "x": 201,
+              "y": 40,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 212,
+          "y": 813,
+          "w": 151,
+          "h": 125,
+          "rot": -5,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 128,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 102,
+              "color": "lime"
+            },
+            {
+              "x": 128,
+              "y": 102,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 211,
+          "y": 766,
+          "w": 167,
+          "h": 68,
+          "rot": 21,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 20,
               "y": 34,
               "color": "teal"
             },
             {
-              "x": 167,
+              "x": 62,
+              "y": 34,
+              "color": "amber"
+            },
+            {
+              "x": 105,
+              "y": 34,
+              "color": "violet"
+            },
+            {
+              "x": 147,
+              "y": 34,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 527,
+          "y": 793,
+          "w": 271,
+          "h": 65,
+          "rot": 11,
+          "radius": 32,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 33,
+              "y": 33,
+              "color": "teal"
+            },
+            {
+              "x": 100,
+              "y": 33,
+              "color": "lime"
+            },
+            {
+              "x": 171,
+              "y": 33,
+              "color": "coral"
+            },
+            {
+              "x": 238,
+              "y": 33,
+              "color": "violet"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 410,
+          "y": 793,
+          "w": 182,
+          "h": 64,
+          "rot": 5,
+          "radius": 32,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 33,
+              "y": 32,
+              "color": "amber"
+            },
+            {
+              "x": 91,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 149,
+              "y": 32,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 452,
+          "y": 761,
+          "w": 206,
+          "h": 69,
+          "rot": 19,
+          "radius": 35,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 25,
+              "y": 35,
+              "color": "pink"
+            },
+            {
+              "x": 76,
+              "y": 35,
+              "color": "coral"
+            },
+            {
+              "x": 130,
+              "y": 35,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 512,
+          "y": 429,
+          "w": 155,
+          "h": 101,
+          "rot": -18,
+          "radius": 24,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "pink"
+            },
+            {
+              "x": 132,
+              "y": 23,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 443,
+          "y": 412,
+          "w": 255,
+          "h": 68,
+          "rot": -18,
+          "radius": 34,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 31,
               "y": 34,
               "color": "teal"
+            },
+            {
+              "x": 94,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "name": "Crystal Clash",
+      "colors": [
+        "pink",
+        "violet",
+        "teal",
+        "amber",
+        "lime",
+        "coral"
+      ],
+      "seed": 13000000,
+      "boxQueue": [
+        "coral",
+        "lime",
+        "teal",
+        "violet",
+        "pink",
+        "amber",
+        "coral",
+        "lime",
+        "teal",
+        "violet",
+        "amber"
+      ],
+      "plates": [
+        {
+          "type": "card",
+          "x": 213,
+          "y": 771,
+          "w": 159,
+          "h": 105,
+          "rot": -14,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 136,
+              "y": 23,
+              "color": "lime"
+            },
+            {
+              "x": 23,
+              "y": 82,
+              "color": "teal"
+            },
+            {
+              "x": 136,
+              "y": 82,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 260,
+          "y": 805,
+          "w": 245,
+          "h": 74,
+          "rot": 21,
+          "radius": 37,
+          "tint": 2,
+          "screws": [
+            {
+              "x": 29,
+              "y": 37,
+              "color": "teal"
+            },
+            {
+              "x": 91,
+              "y": 37,
+              "color": "coral"
+            },
+            {
+              "x": 154,
+              "y": 37,
+              "color": "pink"
+            },
+            {
+              "x": 216,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 309,
+          "y": 785,
+          "w": 206,
+          "h": 68,
+          "rot": 25,
+          "radius": 34,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 37,
+              "y": 34,
+              "color": "coral"
+            },
+            {
+              "x": 103,
+              "y": 34,
+              "color": "lime"
+            },
+            {
+              "x": 169,
+              "y": 34,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 514,
+          "y": 438,
+          "w": 247,
+          "h": 76,
+          "rot": 23,
+          "radius": 38,
+          "tint": 3,
+          "screws": [
+            {
+              "x": 44,
+              "y": 38,
+              "color": "amber"
+            },
+            {
+              "x": 124,
+              "y": 38,
+              "color": "violet"
+            },
+            {
+              "x": 203,
+              "y": 38,
+              "color": "coral"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 540,
+          "y": 432,
+          "w": 238,
+          "h": 63,
+          "rot": 8,
+          "radius": 32,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 43,
+              "y": 32,
+              "color": "teal"
+            },
+            {
+              "x": 119,
+              "y": 32,
+              "color": "coral"
+            },
+            {
+              "x": 195,
+              "y": 32,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 209,
+          "y": 441,
+          "w": 153,
+          "h": 112,
+          "rot": 1,
+          "radius": 24,
+          "tint": 0,
+          "screws": [
+            {
+              "x": 23,
+              "y": 23,
+              "color": "violet"
+            },
+            {
+              "x": 130,
+              "y": 23,
+              "color": "amber"
+            },
+            {
+              "x": 23,
+              "y": 89,
+              "color": "violet"
+            },
+            {
+              "x": 130,
+              "y": 89,
+              "color": "lime"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 222,
+          "y": 392,
+          "w": 230,
+          "h": 80,
+          "rot": -16,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 41,
+              "y": 40,
+              "color": "pink"
+            },
+            {
+              "x": 115,
+              "y": 40,
+              "color": "violet"
+            },
+            {
+              "x": 189,
+              "y": 40,
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 489,
+          "y": 827,
+          "w": 266,
+          "h": 77,
+          "rot": 11,
+          "radius": 39,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 48,
+              "y": 39,
+              "color": "amber"
+            },
+            {
+              "x": 133,
+              "y": 39,
+              "color": "teal"
+            },
+            {
+              "x": 218,
+              "y": 39,
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 538,
+          "y": 811,
+          "w": 257,
+          "h": 74,
+          "rot": 12,
+          "radius": 37,
+          "tint": 4,
+          "screws": [
+            {
+              "x": 46,
+              "y": 37,
+              "color": "violet"
+            },
+            {
+              "x": 129,
+              "y": 37,
+              "color": "amber"
+            },
+            {
+              "x": 211,
+              "y": 37,
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "type": "bar",
+          "x": 582,
+          "y": 799,
+          "w": 212,
+          "h": 80,
+          "rot": -6,
+          "radius": 41,
+          "tint": 1,
+          "screws": [
+            {
+              "x": 25,
+              "y": 40,
+              "color": "lime"
+            },
+            {
+              "x": 78,
+              "y": 40,
+              "color": "coral"
+            },
+            {
+              "x": 134,
+              "y": 40,
+              "color": "violet"
             }
           ]
         }

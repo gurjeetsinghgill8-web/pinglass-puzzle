@@ -15,7 +15,7 @@ AdMob SDK disclosure: [GMA Next-Gen SDK](https://developers.google.com/admob/and
 |---|---|---|
 | Accounts / login | No | No account to delete |
 | Cloud save | No | Progress is local only |
-| Ads SDK | **Yes, after integration** | Google AdMob via Capacitor plugin |
+| Ads SDK | **Yes** | Google AdMob via Capacitor plugin 9.0.1; currently test App ID/ad units in the native bridge. Confirm the final SDK list before submission. |
 | Analytics SDK | No at launch | Add later only with disclosure |
 | Crash reporting SDK | No at launch | Add later only with disclosure |
 | In-app purchases | No at launch | Add later with billing disclosures |
@@ -75,7 +75,7 @@ The public privacy policy must mention all of these if true:
 - [ ] Local progress storage
 - [ ] Google AdMob and its data categories/purposes
 - [ ] Consent choices / UMP
-- [ ] Settings → Privacy options (add before publishing if applicable)
+- [ ] Settings → Privacy options (the native bridge now calls the UMP privacy-options form where available; still verify on a device)
 - [ ] Advertising ID controls
 - [ ] Children's privacy (13+)
 - [ ] Retention/deletion
@@ -90,7 +90,7 @@ Fill `store/site/privacy-policy.html`, remove the template notice, and host publ
 
 ## 4. Questions to answer before submitting the form
 
-1. Exactly which SDKs are in the final AAB? (List version numbers.)
+1. Exactly which SDKs are in the final AAB? (List version numbers.) The plugin README says AdMob 9.0.0 uses Google Mobile Ads Next-Gen 1.2.1 and UMP 4.0.0; confirm the exact locked versions in this build's dependencies.
 2. Does AdMob mediation add additional SDKs/partners?
 3. Did you add analytics, crash reporting, or billing?
 4. Does every data collection segment have a clear user-facing purpose?
