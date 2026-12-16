@@ -5,7 +5,7 @@
 **Platform:** Android (Google Play Store, `.aab`)  
 **Target audience:** Global casual players, 13+, English-first UI with icon-driven controls
 
-> This PRD replaces the old Nutsprout product spec. The web prototype now implements the new rules below. The native AdMob bridge is compiled with Google test units, but on-device ad/consent behaviour still needs a real-device test. See [`PRODUCT_UPGRADE.md`](../PRODUCT_UPGRADE.md) and [`MEMORY.md`](../MEMORY.md) for the full status.
+> **Historical status note (16 Dec 2026):** This is the original v1.1 PRD, retained for history. The shipped game is now **v2.0**: the 4+1 dock, persistent Undo/Drill/Shuffle/Extra Hole boosters, ice/mystery/key-lock/bomb obstacles, HARD/SUPER HARD levels, Coin Shop, win streak and the demo IAP bridge supersede the v1 rules below (5-hole dock, per-level free boosters, 3 boosters, Remove Ads placeholder). The v2 specification is [`DIFFICULTY_AND_ECONOMY_PRD.md`](DIFFICULTY_AND_ECONOMY_PRD.md); current verified state, releases and pending work are in [`MEMORY.md`](../MEMORY.md) and [`README.md`](../README.md). Where this file conflicts with those, the v2 docs win. The native AdMob bridge uses Google test units; real-device ad/consent behaviour is still unverified.
 
 ## 1. Product overview
 
@@ -117,7 +117,7 @@ A casual 2D screw/colour sorting puzzle with natural "stuck" moments that make r
 ## 10. Store and compliance
 
 - **App identity:** default language English (United States); 13+ target audience. Final name/package ID are still pending.
-- **Store listing assets:** icon 512×512 PNG, feature graphic 1024×500 PNG, 4–6 vertical screenshots 1080×1920 with short bold captions. Six screenshots from the new build are in `assets/screenshots/` (draft captions; not device screenshots).
+- **Store listing assets:** icon 512×512 PNG, feature graphic 1024×500 PNG, 2–8 vertical screenshots 1080×1920 with short bold captions. **Eight v2 screenshots** (home, HARD gameplay, obstacles, mid-game, win, dock-full, Coin Shop, level select) are in `assets/screenshots/` (raw captures; not device frames). See `assets/README.md` and `store/listing.md`.
 - **Declarations:** IARC content rating; target audience; Data Safety declaring AdMob device IDs/analytics; free privacy-policy URL.
 - **Closed testing:** if required for this account, 12+ testers opted in for 14 continuous days before applying for production.
 - **AdMob safety:** Google test ad IDs during development and closed testing; never click your own live ads. The current test App ID is `ca-app-pub-3940256099942544~3347511713`.

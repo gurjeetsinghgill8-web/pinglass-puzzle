@@ -1,7 +1,7 @@
 # Play Console Data Safety — worksheet
 
 **App:** PinGlass: Color Screw Puzzle (`com.gurjeetgill.pinglass`)  
-**Draft date:** 15 December 2026  
+**Draft date:** 15 December 2026 (v2 note added 16 December 2026)  
 **Status:** worksheet only. Complete the real form in Play Console after the final SDK list is fixed. This is not legal advice.
 
 Official reference: [Google Play Data safety](https://support.google.com/googleplay/android-developer/answer/10787469)  
@@ -18,7 +18,7 @@ AdMob SDK disclosure: [GMA Next-Gen SDK](https://developers.google.com/admob/and
 | Ads SDK | **Yes** | Google AdMob via Capacitor plugin 9.0.1; currently test App ID/ad units in the native bridge. Confirm the final SDK list before submission. |
 | Analytics SDK | No at launch | Add later only with disclosure |
 | Crash reporting SDK | No at launch | Add later only with disclosure |
-| In-app purchases | No at launch | Add later with billing disclosures |
+| In-app purchases | **No real transactions** | The v2 web preview has a clearly labelled demo Coin Shop; native Play Billing is not connected and the bridge fails closed. Add billing disclosures when real purchases are enabled. |
 | Location permission / precise location | No | Ads may infer approximate location from IP |
 | Contacts, camera, microphone, photos | No | — |
 | Push notifications | No | — |
@@ -38,7 +38,7 @@ Game-local data stored with `localStorage`: level progress, unlocked levels, coi
 | Approximate location | **Collect + share** (likely) | Medium | Derived from IP; check current AdMob guidance |
 | Precise location | No | High | No location permission or use |
 | Personal info (name, email, phone, address) | No | High | No forms/accounts |
-| Financial info | No at launch | High | IAP later requires update |
+| Financial info | No (no real transactions) | High | Enabling Play Billing later requires an update; demo purchases charge nothing |
 | Health and fitness | No | High | — |
 | Messages | No | High | — |
 | Photos and videos | No | High | — |

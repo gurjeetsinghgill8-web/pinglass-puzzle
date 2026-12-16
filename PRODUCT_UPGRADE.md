@@ -1,5 +1,7 @@
 # Product Upgrade Plan — PlayStore Game #1
 
+> **Historical document (v1 plan, 15 Dec 2026).** Several statuses below are superseded by the v2.0 difficulty/economy build (16 Dec 2026): the dock is now 4+1, boosters are persistent (Undo/Drill/Shuffle/Extra Hole), obstacles and HARD/SUPER HARD levels exist, the Coin Shop/demo IAP bridge and win streak are implemented, and the package ID is `com.gurjeetgill.pinglass`. See [`docs/DIFFICULTY_AND_ECONOMY_PRD.md`](docs/DIFFICULTY_AND_ECONOMY_PRD.md), [`README.md`](README.md) and [`MEMORY.md`](MEMORY.md) for the current verified state.
+
 **Date:** 15 December 2026  
 **New project folder:** `C:\PlayStore_Game_1`  
 **Working title:** **BoltJam: Color Screw Puzzle** (placeholder until the Play Store name and package ID are finalised)  

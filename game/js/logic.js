@@ -6,16 +6,20 @@
  *   - tested in Node.js
  *   - used by the level generator/validator
  *
- * Rules (new PRD):
+ * Rules (v2.0 difficulty/economy PRD):
  *   - Each level defines an ordered queue of 3-bolt colour toolboxes.
  *   - At most two toolboxes are open at once.
- *   - An exposed bolt goes into a matching open toolbox, otherwise into the
- *     spare dock (5 holes, optionally 6).
+ *   - A removable bolt goes into a matching open toolbox, otherwise into the
+ *     spare dock (4 holes, optionally one extra unlocked hole = 5).
  *   - When a toolbox gets its third matching bolt it is complete and the next
  *     toolbox in the queue opens.
  *   - Bolts waiting in the dock automatically move into a matching toolbox as
  *     soon as it is open.
- *   - The level is lost when the dock is full, and won when the board is clear.
+ *   - The level is lost when the dock is full or a bomb bolt expires, and won
+ *     when the board is clear.
+ *   - Obstacles: ice bolts thaw by one on every move, lock bolts need their key
+ *     bolt removed first, mystery bolts only reveal their colour when they are
+ *     uncovered, and bomb bolts fail the level when their move countdown ends.
  */
 (function (root, factory) {
   'use strict';
@@ -30,8 +34,9 @@
 
   const BOX_CAPACITY = 3;
   const OPEN_BOXES = 2;
-  const DOCK_CAPACITY = 5;
-  const MAX_DOCK_CAPACITY = 6;
+  const DOCK_CAPACITY = 4;
+  const MAX_DOCK_CAPACITY = 5;
+  const REVIVE_BOMB_MOVES = 5;
 
   // Bolt visibility rules. A bolt head is 46px across (23px radius). Include a
   // 3px buffer so a plate that only clips the rim of a bolt still locks it.
@@ -132,7 +137,11 @@
           index: screws.length,
           plate: plate.index,
           wx,
-          wy
+          wy,
+          ice: Math.max(0, Math.floor(Number(source.ice) || 0)),
+          lockedBy: Number.isInteger(source.lockedBy) ? source.lockedBy : null,
+          bombLimit: Number.isFinite(source.bombLimit) ? Math.floor(source.bombLimit) : null,
+          mystery: !!source.mystery
         };
         plate.screws.push(screw);
         screws.push(screw);
@@ -227,8 +236,12 @@
     return true;
   }
 
-  function isExposed(ctx, screwIndex, removed) {
-    if (removed[screwIndex]) return false;
+  /**
+   * Cover-only visibility: no active higher plate overlaps this bolt. This is
+   * what reveals a mystery bolt; ice/locks are separate blockers.
+   */
+  function isUncovered(ctx, screwIndex, removed) {
+    if (!removed || removed[screwIndex]) return false;
     const covers = ctx.covers[screwIndex];
     for (const plateIndex of covers) {
       if (!plateIsCleared(ctx, plateIndex, removed)) return false;
@@ -236,12 +249,67 @@
     return true;
   }
 
-  function exposedScrews(ctx, removed) {
+  /**
+   * Remaining ice on a bolt. State objects carry an exact `iceLeft` array so
+   * Undo/solver stay exact. For legacy call sites that pass only the removed
+   * bitmask, every removed bolt is one valid move, so the value is derivable.
+   */
+  function getIceLeft(ctx, screwIndex, stateOrRemoved) {
+    const screw = ctx.screws[screwIndex];
+    if (!screw || !screw.ice) return 0;
+    if (stateOrRemoved && stateOrRemoved.iceLeft) {
+      return stateOrRemoved.iceLeft[screwIndex] || 0;
+    }
+    const removed = stateOrRemoved && stateOrRemoved.removed
+      ? stateOrRemoved.removed
+      : stateOrRemoved;
+    if (!removed) return screw.ice;
+    let moves = 0;
+    for (let i = 0; i < removed.length; i += 1) if (removed[i]) moves += 1;
+    return Math.max(0, screw.ice - moves);
+  }
+
+  /**
+   * Why a bolt cannot be unscrewed right now.
+   * @returns {'covered'|'ice'|'locked'|null}
+   */
+  function isMoveBlockedReason(ctx, state, screwIndex) {
+    if (!state || state.removed[screwIndex]) return null;
+    if (!isUncovered(ctx, screwIndex, state.removed)) return 'covered';
+    if (getIceLeft(ctx, screwIndex, state) > 0) return 'ice';
+    const screw = ctx.screws[screwIndex];
+    if (screw.lockedBy != null && !state.removed[screw.lockedBy]) return 'locked';
+    return null;
+  }
+
+  /**
+   * Legally removable now: uncovered, thawed and unlocked. Accepts either the
+   * full state or a removed bitmask (legacy form).
+   */
+  function isExposed(ctx, screwIndex, stateOrRemoved) {
+    const state = stateOrRemoved && stateOrRemoved.removed ? stateOrRemoved : null;
+    const removed = state ? state.removed : stateOrRemoved;
+    if (!removed || removed[screwIndex]) return false;
+    if (state) return isMoveBlockedReason(ctx, state, screwIndex) === null;
+    if (!isUncovered(ctx, screwIndex, removed)) return false;
+    if (getIceLeft(ctx, screwIndex, removed) > 0) return false;
+    const screw = ctx.screws[screwIndex];
+    if (screw.lockedBy != null && !removed[screw.lockedBy]) return false;
+    return true;
+  }
+
+  function exposedScrews(ctx, stateOrRemoved) {
     const out = [];
     for (let i = 0; i < ctx.screws.length; i += 1) {
-      if (isExposed(ctx, i, removed)) out.push(i);
+      if (isExposed(ctx, i, stateOrRemoved)) out.push(i);
     }
     return out;
+  }
+
+  /** Effective bomb deadline after any Revive extensions. */
+  function bombLimitFor(screw, state) {
+    if (!screw || screw.bombLimit == null) return null;
+    return screw.bombLimit + ((state && state.bombBonus) || 0);
   }
 
   function allScrewsRemoved(removed) {
@@ -261,8 +329,12 @@
       removed: freshRemoved(ctx),
       boxCounts: new Uint8Array(ctx.boxQueue.length),
       dock: [],
-      capacity: clamp(capacity, 1, MAX_DOCK_CAPACITY)
+      capacity: clamp(capacity, 1, MAX_DOCK_CAPACITY),
+      iceLeft: new Uint8Array(ctx.screws.length),
+      moveCount: 0,
+      bombBonus: 0
     };
+    for (let i = 0; i < ctx.screws.length; i += 1) state.iceLeft[i] = ctx.screws[i].ice || 0;
     resolveState(ctx, state);
     return state;
   }
@@ -272,8 +344,22 @@
       removed: Uint8Array.from(state.removed),
       boxCounts: Uint8Array.from(state.boxCounts),
       dock: state.dock.slice(),
-      capacity: state.capacity
+      capacity: state.capacity,
+      iceLeft: Uint8Array.from(state.iceLeft || new Uint8Array(state.removed.length)),
+      moveCount: state.moveCount || 0,
+      bombBonus: state.bombBonus || 0
     };
+  }
+
+  /**
+   * Every valid move thaws every remaining iced bolt by one step.
+   */
+  function thawIce(ctx, state, justRemoved) {
+    if (!state.iceLeft) return;
+    for (let i = 0; i < state.iceLeft.length; i += 1) {
+      if (i === justRemoved || state.removed[i]) continue;
+      if (state.iceLeft[i] > 0) state.iceLeft[i] -= 1;
+    }
   }
 
   /**
@@ -334,10 +420,27 @@
     return state;
   }
 
+  /**
+   * Why the attempt is failed, or null when it is still playable. A cleared
+   * board always wins, even if the last move also expired a bomb or filled the
+   * dock. Bomb expiry takes precedence over a full dock for the fail modal.
+   */
+  function failReasonFor(ctx, state) {
+    if (!state || allScrewsRemoved(state.removed)) return null;
+    const moveCount = state.moveCount || 0;
+    for (let i = 0; i < ctx.screws.length; i += 1) {
+      if (state.removed[i]) continue;
+      const screw = ctx.screws[i];
+      if (screw.bombLimit == null) continue;
+      if (moveCount >= bombLimitFor(screw, state)) return 'bomb';
+    }
+    if (state.dock.length >= state.capacity) return 'dock';
+    return null;
+  }
+
   function statusFor(ctx, state) {
     if (allScrewsRemoved(state.removed)) return 'won';
-    if (state.dock.length >= state.capacity) return 'failed';
-    return 'playing';
+    return failReasonFor(ctx, state) ? 'failed' : 'playing';
   }
 
   /**
@@ -346,7 +449,7 @@
    */
   function applyMove(ctx, state, screwIndex) {
     if (statusFor(ctx, state) !== 'playing') return null;
-    if (!isExposed(ctx, screwIndex, state.removed)) return null;
+    if (!isExposed(ctx, screwIndex, state)) return null;
 
     const color = ctx.screws[screwIndex].color;
     const beforeActive = activeBoxIndices(ctx, state);
@@ -362,6 +465,8 @@
     const beforeCounts = Uint8Array.from(state.boxCounts);
     const next = cloneState(state);
     next.removed[screwIndex] = 1;
+    next.moveCount += 1;
+    thawIce(ctx, next, screwIndex);
 
     let destination;
     if (boxIndex !== -1) {
@@ -392,8 +497,89 @@
       boxIndex,
       completedBoxes,
       droppedPlates,
-      status: statusFor(ctx, next)
+      status: statusFor(ctx, next),
+      failReason: failReasonFor(ctx, next)
     };
+  }
+
+  /**
+   * Drill booster: remove any legally removable bolt and send it straight into
+   * the earliest unfinished toolbox of its colour, even if that box is not one
+   * of the two currently open ones. The dock is completely bypassed.
+   */
+  function applyDrill(ctx, state, screwIndex) {
+    if (statusFor(ctx, state) !== 'playing') return null;
+    if (!isExposed(ctx, screwIndex, state)) return null;
+
+    const color = ctx.screws[screwIndex].color;
+    let boxIndex = -1;
+    for (let i = 0; i < state.boxCounts.length; i += 1) {
+      if (state.boxCounts[i] < BOX_CAPACITY && ctx.boxQueue[i] === color) {
+        boxIndex = i;
+        break;
+      }
+    }
+    if (boxIndex === -1) return null;
+
+    const beforeCounts = Uint8Array.from(state.boxCounts);
+    const next = cloneState(state);
+    next.removed[screwIndex] = 1;
+    next.moveCount += 1;
+    thawIce(ctx, next, screwIndex);
+    next.boxCounts[boxIndex] += 1;
+    resolveState(ctx, next);
+
+    const droppedPlates = [];
+    const plateIndex = ctx.screws[screwIndex].plate;
+    if (plateIsCleared(ctx, plateIndex, next.removed)) droppedPlates.push(plateIndex);
+
+    const completedBoxes = [];
+    for (let i = 0; i < next.boxCounts.length; i += 1) {
+      if (beforeCounts[i] < BOX_CAPACITY && next.boxCounts[i] >= BOX_CAPACITY) {
+        completedBoxes.push(i);
+      }
+    }
+
+    return {
+      state: next,
+      destination: 'box',
+      drilled: true,
+      color,
+      boxIndex,
+      completedBoxes,
+      droppedPlates,
+      status: statusFor(ctx, next),
+      failReason: failReasonFor(ctx, next)
+    };
+  }
+
+  /**
+   * Revive rescue: clear up to three docked bolts by placing them into their
+   * matching toolboxes (the same accounting as Drill), then add five moves to
+   * every active bomb. Docked bolts must NOT be discarded: every colour's bolt
+   * count is exactly three per toolbox, so deleting bolts would make some boxes
+   * impossible to finish and could award a false win with empty toolboxes.
+   * Pure and undoable for tests; the app clears history after it.
+   */
+  function reviveState(ctx, state) {
+    const next = cloneState(state);
+    const clearCount = Math.min(3, next.dock.length);
+    for (let cleared = 0; cleared < clearCount; cleared += 1) {
+      const color = next.dock.shift();
+      let boxIndex = -1;
+      for (let i = 0; i < next.boxCounts.length; i += 1) {
+        if (next.boxCounts[i] < BOX_CAPACITY && ctx.boxQueue[i] === color) {
+          boxIndex = i;
+          break;
+        }
+      }
+      if (boxIndex !== -1) next.boxCounts[boxIndex] += 1;
+    }
+    next.bombBonus = (next.bombBonus || 0) + REVIVE_BOMB_MOVES;
+    // Completing a box while crediting may open the next box and pull more
+    // matching bolts out of the dock, exactly like a normal move.
+    resolveState(ctx, next);
+    return next;
   }
 
   function makeRemovedKey(removed) {
@@ -411,7 +597,13 @@
       '#' +
       dockKey +
       '#' +
-      state.capacity
+      state.capacity +
+      '#' +
+      Array.from(state.iceLeft || []).join(',') +
+      '#' +
+      (state.moveCount || 0) +
+      '#' +
+      (state.bombBonus || 0)
     );
   }
 
@@ -440,7 +632,7 @@
 
     function dfs(state, left) {
       if (left === 0) return true;
-      if (state.dock.length >= state.capacity) return false;
+      if (failReasonFor(ctx, state)) return false;
       if (nodes >= nodeLimit) {
         hitLimit = true;
         return false;
@@ -458,7 +650,7 @@
       const candidates = [];
       for (let i = 0; i < ctx.screws.length; i += 1) {
         if (state.removed[i]) continue;
-        if (!isExposed(ctx, i, state.removed)) continue;
+        if (!isExposed(ctx, i, state)) continue;
         const color = ctx.screws[i].color;
         let boxIndex = -1;
         for (const bi of active) {
@@ -478,13 +670,17 @@
             break;
           }
         }
-        candidates.push({ index: i, boxIndex, completes, clearsPlate });
+        const bombUrgency = ctx.screws[i].bombLimit == null
+          ? Number.MAX_SAFE_INTEGER
+          : bombLimitFor(ctx.screws[i], state) - (state.moveCount || 0);
+        candidates.push({ index: i, boxIndex, completes, clearsPlate, bombUrgency });
       }
 
       // Best-first ordering does not change solvability; it just makes the
-      // search faster: open-box matches first, then box completions, then
-      // plate-clearing bolts.
+      // search faster: urgent bomb bolts first, then open-box matches, box
+      // completions and plate-clearing bolts.
       candidates.sort((a, b) => {
+        if (a.bombUrgency !== b.bombUrgency) return a.bombUrgency - b.bombUrgency;
         const aDirect = a.boxIndex !== -1 ? 0 : 1;
         const bDirect = b.boxIndex !== -1 ? 0 : 1;
         if (aDirect !== bDirect) return aDirect - bDirect;
@@ -545,11 +741,45 @@
       queueCounts[color] = (queueCounts[color] || 0) + 1;
     }
     let total = 0;
+    const lockRefs = [];
     for (const plate of level.plates || []) {
       for (const screw of plate.screws || []) {
         if (!COLOR_BY_ID[screw.color]) errors.push(`unknown bolt color: ${screw.color}`);
         counts[screw.color] = (counts[screw.color] || 0) + 1;
+        if (screw.ice != null && (!Number.isInteger(screw.ice) || screw.ice < 0)) {
+          errors.push(`bolt ${total}: ice must be a non-negative integer`);
+        }
+        if (screw.bombLimit != null && (!Number.isInteger(screw.bombLimit) || screw.bombLimit < 1)) {
+          errors.push(`bolt ${total}: bombLimit must be a positive integer`);
+        }
+        if (screw.lockedBy != null) {
+          if (!Number.isInteger(screw.lockedBy)) {
+            errors.push(`bolt ${total}: lockedBy must be a bolt index`);
+          } else {
+            lockRefs.push({ from: total, to: screw.lockedBy });
+          }
+        }
         total += 1;
+      }
+    }
+    for (const ref of lockRefs) {
+      if (ref.to < 0 || ref.to >= total) {
+        errors.push(`bolt ${ref.from}: lockedBy ${ref.to} is out of range`);
+      } else if (ref.to === ref.from) {
+        errors.push(`bolt ${ref.from}: a bolt cannot lock itself`);
+      }
+    }
+    const lockMap = new Map(lockRefs.map((ref) => [ref.from, ref.to]));
+    for (const start of lockMap.keys()) {
+      const seen = new Set([start]);
+      let cursor = lockMap.get(start);
+      while (cursor != null && lockMap.has(cursor)) {
+        if (seen.has(cursor)) {
+          errors.push(`lock cycle involving bolt ${cursor}`);
+          break;
+        }
+        seen.add(cursor);
+        cursor = lockMap.get(cursor);
       }
     }
     if (total % BOX_CAPACITY !== 0) errors.push(`bolt total ${total} is not divisible by ${BOX_CAPACITY}`);
@@ -601,6 +831,7 @@
     OPEN_BOXES,
     DOCK_CAPACITY,
     MAX_DOCK_CAPACITY,
+    REVIVE_BOMB_MOVES,
     BOLT_RADIUS,
     OCCLUSION_CLEARANCE,
     BOLT_OCCLUSION_RADIUS,
@@ -617,6 +848,10 @@
     inversePointInPlate,
     freshRemoved,
     plateIsCleared,
+    isUncovered,
+    getIceLeft,
+    isMoveBlockedReason,
+    bombLimitFor,
     isExposed,
     exposedScrews,
     allScrewsRemoved,
@@ -626,8 +861,11 @@
     activeBoxes,
     nextBoxIndices,
     resolveState,
+    failReasonFor,
     statusFor,
     applyMove,
+    applyDrill,
+    reviveState,
     solve,
     validateLevelData,
     plateBounds,

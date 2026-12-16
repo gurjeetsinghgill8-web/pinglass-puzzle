@@ -11,18 +11,32 @@
   const LEVEL_DATA = window.BoltJamLevels;
   const LEVELS = LEVEL_DATA.levels;
   const Ads = window.BoltJamAds;
+  const IAP = window.PinGlassIAP || null;
   const Physics = window.PinGlassPhysics || null;
   const TOTAL = LEVELS.length;
-  const STORAGE_KEY = 'pinglass.progress.v1';
-  const LEGACY_STORAGE_KEY = 'boltjam.progress.v2';
+  const STORAGE_KEY = 'pinglass.progress.v2';
+  const LEGACY_STORAGE_KEYS = ['pinglass.progress.v1', 'boltjam.progress.v2'];
   const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.gurjeetgill.pinglass';
   const INTERSTITIAL_COOLDOWN_MS = 90000;
   const INTERSTITIAL_EVERY_WINS = 3;
-  const WIN_COINS = 25;
-  const UNDO_START = 1;
-  const SHUFFLE_START = 1;
   const MAX_UNDO_HISTORY = 80;
   const DAILY_REWARDS = [10, 15, 20, 25, 30, 40, 50];
+  const STARTER_COINS = 100;
+  const STARTER_BOOSTERS = { undo: 3, drill: 2, shuffle: 2, extraHole: 1 };
+  const BOOSTER_KEYS = ['undo', 'drill', 'shuffle', 'extraHole'];
+  const BOOSTER_PRICES = { undo: 60, drill: 100, shuffle: 80, extraHole: 120, revive: 150 };
+  const BOOSTER_LABELS = { undo: 'Undo', drill: 'Drill', shuffle: 'Shuffle', extraHole: 'Extra Hole', revive: 'Revive' };
+  const WIN_COINS = { normal: 25, hard: 50, boss: 75, replay: 10, streakBonus: 10 };
+  const STREAK_BONUS_AT = 3;
+  const AD_COIN_REWARD = 50;
+  const AD_COIN_DAILY_LIMIT = 3;
+  const SHOP_BUNDLES = [
+    { id: 'undo3', label: '+3 Undo', cost: 150, add: { undo: 3 } },
+    { id: 'drill2', label: '+2 Drill', cost: 180, add: { drill: 2 } },
+    { id: 'shuffle2', label: '+2 Shuffle', cost: 140, add: { shuffle: 2 } },
+    { id: 'starter', label: 'Starter Bundle (+2 each)', cost: 350, add: { undo: 2, drill: 2, shuffle: 2, extraHole: 2 } }
+  ];
+  const DIFFICULTY_LABELS = { hard: 'HARD', boss: 'SUPER HARD' };
 
   const $ = (id) => document.getElementById(id);
 
@@ -49,6 +63,12 @@
     levelProgressText: $('levelProgressText'),
     menuCoins: $('menuCoins'),
     menuLevelCount: $('menuLevelCount'),
+    menuStreak: $('menuStreak'),
+    playDifficulty: $('playDifficulty'),
+    btnShopMenu: $('btnShopMenu'),
+    btnShopHud: $('btnShopHud'),
+    hudStreak: $('hudStreak'),
+    hudDifficulty: $('hudDifficulty'),
     btnPause: $('btnPause'),
     btnHelpGame: $('btnHelpGame'),
     hudLevelLabel: $('hudLevelLabel'),
@@ -60,10 +80,13 @@
     dock: $('dock'),
     dockCount: $('dockCount'),
     btnUndo: $('btnUndo'),
+    btnDrill: $('btnDrill'),
     btnExtraHole: $('btnExtraHole'),
     btnShuffle: $('btnShuffle'),
     undoBadge: $('undoBadge'),
+    drillBadge: $('drillBadge'),
     shuffleBadge: $('shuffleBadge'),
+    extraHoleBadge: $('extraHoleBadge'),
     tutorialHand: $('tutorialHand'),
     modalOverlay: $('modalOverlay'),
     modal: $('modal'),
@@ -171,14 +194,26 @@
       version: 2,
       unlocked: 1,
       cleared: {},
-      coins: 0,
+      coins: STARTER_COINS,
       dailyStreak: 0,
       lastDailyClaim: '',
       sound: true,
       vibration: true,
       tutorialSeen: false,
-      totalWins: 0
+      totalWins: 0,
+      winStreak: 0,
+      removeAds: false,
+      boosters: { ...STARTER_BOOSTERS },
+      adCoinsDate: '',
+      adCoinsCount: 0
     };
+  }
+
+  function normalizeBoosters(raw) {
+    if (!raw || typeof raw !== 'object') return { ...STARTER_BOOSTERS };
+    return Object.fromEntries(
+      BOOSTER_KEYS.map((key) => [key, Math.max(0, Number.parseInt(raw[key], 10) || 0)])
+    );
   }
 
   function normalizeProgress(raw) {
@@ -195,24 +230,36 @@
       if (p.cleared[id]) p.unlocked = Math.max(p.unlocked, Math.min(TOTAL, id + 1));
     }
     p.unlocked = Math.max(1, Math.min(TOTAL, p.unlocked));
-    p.coins = Math.max(0, Number.parseInt(raw.coins, 10) || 0);
+    if (raw.coins != null) p.coins = Math.max(0, Number.parseInt(raw.coins, 10) || 0);
     p.dailyStreak = Math.max(0, Number.parseInt(raw.dailyStreak, 10) || 0);
     p.lastDailyClaim = typeof raw.lastDailyClaim === 'string' ? raw.lastDailyClaim : '';
     if (typeof raw.sound === 'boolean') p.sound = raw.sound;
     if (typeof raw.vibration === 'boolean') p.vibration = raw.vibration;
     if (typeof raw.tutorialSeen === 'boolean') p.tutorialSeen = raw.tutorialSeen;
     p.totalWins = Math.max(0, Number.parseInt(raw.totalWins, 10) || 0);
+    p.winStreak = Math.max(0, Number.parseInt(raw.winStreak, 10) || 0);
+    p.removeAds = raw.removeAds === true;
+    p.boosters = normalizeBoosters(raw.boosters);
+    p.adCoinsDate = typeof raw.adCoinsDate === 'string' ? raw.adCoinsDate : '';
+    p.adCoinsCount = Math.max(0, Number.parseInt(raw.adCoinsCount, 10) || 0);
+    if (p.adCoinsDate !== todayKey()) p.adCoinsCount = 0;
+    p.version = 2;
     return p;
   }
 
   function loadProgress() {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
-      return normalizeProgress(raw ? JSON.parse(raw) : null);
-    } catch (error) {
-      console.warn('[PinGlass] Could not read saved progress.', error);
-      return defaultProgress();
+    // If the current save is unreadable JSON, fall through to a legacy save
+    // rather than discarding the player's progress on the spot.
+    for (const key of [STORAGE_KEY, ...LEGACY_STORAGE_KEYS]) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (!raw) continue;
+        return normalizeProgress(JSON.parse(raw));
+      } catch (error) {
+        console.warn(`[PinGlass] Could not read saved progress from ${key}.`, error);
+      }
     }
+    return defaultProgress();
   }
 
   function saveProgress() {
@@ -245,6 +292,49 @@
     els.hudCoins.textContent = String(progress.coins);
   }
 
+  function updateStreakDisplays() {
+    const streak = progress.winStreak || 0;
+    if (els.menuStreak) {
+      const strong = els.menuStreak.querySelector('strong');
+      if (strong) strong.textContent = String(streak);
+      els.menuStreak.classList.toggle('hot', streak >= STREAK_BONUS_AT);
+    }
+    if (els.hudStreak) {
+      const strong = els.hudStreak.querySelector('strong');
+      if (strong) strong.textContent = String(streak);
+      els.hudStreak.classList.toggle('hot', streak >= STREAK_BONUS_AT);
+    }
+  }
+
+  function updateBoosterDisplays() {
+    const b = progress.boosters;
+    const entries = [
+      ['undo', els.undoBadge],
+      ['drill', els.drillBadge],
+      ['shuffle', els.shuffleBadge],
+      ['extraHole', els.extraHoleBadge]
+    ];
+    for (const [key, badge] of entries) {
+      if (!badge) continue;
+      const count = b[key] || 0;
+      badge.textContent = String(count);
+      badge.classList.toggle('is-ad', count <= 0);
+    }
+  }
+
+  function difficultyLabel(difficulty) {
+    return DIFFICULTY_LABELS[difficulty] || '';
+  }
+
+  function setDifficultyTag(el, difficulty) {
+    if (!el) return;
+    const label = difficultyLabel(difficulty);
+    el.textContent = label;
+    el.hidden = !label;
+    el.classList.toggle('boss', difficulty === 'boss');
+    el.classList.toggle('hard', difficulty === 'hard');
+  }
+
   // ---------------------------------------------------------------------
   // Runtime state
   // ---------------------------------------------------------------------
@@ -258,6 +348,8 @@
   let lastInterstitialAt = 0;
   let audioCtx = null;
   let physicsActive = false;
+  let drillMode = false;
+  let shopReturn = null;
 
   const modalState = {
     open: false,
@@ -339,6 +431,11 @@
           // A short, bright glass-on-metal tap for blocked bolts and plate bumps.
           tone(ctx, 1480, 0, 0.035, 'triangle', 0.032, 1120);
           tone(ctx, 2210, 0.012, 0.055, 'sine', 0.018, 1760);
+          break;
+        case 'ice':
+          // Dry crystalline tap for a frozen bolt.
+          tone(ctx, 1760, 0, 0.045, 'square', 0.018, 980);
+          tone(ctx, 2640, 0.018, 0.09, 'sine', 0.028, 2140);
           break;
         case 'stuck':
         case 'fail':
@@ -424,6 +521,7 @@
    * so a callback may safely open another modal (demo ad -> gameplay action).
    */
   function openModal(options) {
+    if (drillMode) setDrillMode(false);
     if (modalState.open) closeModal({ restoreFocus: false });
 
     const actions = options.actions || [];
@@ -521,6 +619,8 @@
         double_coins: '2× coins for this level',
         undo_refill: '+1 Undo',
         shuffle_refill: '+1 Shuffle',
+        drill_refill: '+1 Drill',
+        coin_shop: '+50 coins',
         hint: 'a hint'
       };
       const reasonLabel = reasonLabels[reason] || 'a reward';
@@ -569,6 +669,13 @@
     showInterstitial: () => openDemoAd(false, 'level_complete')
   });
 
+  if (IAP) {
+    IAP.setMode(IAP.isNativePlatform && IAP.isNativePlatform() ? 'native' : 'demo');
+    IAP.setDemoHandlers({
+      purchase: (sku, item) => openDemoPurchase(sku, item)
+    });
+  }
+
   // ---------------------------------------------------------------------
   // Screen switching + menu
   // ---------------------------------------------------------------------
@@ -576,18 +683,23 @@
   function refreshMenu() {
     const next = firstIncompleteId();
     const id = next || 1;
+    const nextDef = LEVELS.find((level) => level.id === id);
     els.btnPlay.dataset.nextLevel = String(id);
     els.playSub.textContent = next ? `Level ${id}` : 'All levels cleared';
+    setDifficultyTag(els.playDifficulty, nextDef && nextDef.difficulty);
 
     const daily = dailyState();
     els.btnDaily.disabled = !daily.available;
     els.btnDaily.classList.toggle('claimed', !daily.available);
+    const daySevenBonus = daily.nextStreak >= DAILY_REWARDS.length ? ' +1 Drill +1 Undo' : '';
     els.dailySub.textContent = daily.available
-      ? `Day ${daily.nextStreak} · +${daily.reward} coins`
+      ? `Day ${daily.nextStreak} · +${daily.reward} coins${daySevenBonus}`
       : `Claimed today · Day ${daily.streak} streak`;
 
     els.menuLevelCount.textContent = String(TOTAL);
     updateCoinDisplays();
+    updateStreakDisplays();
+    updateBoosterDisplays();
     updateHomeToggles();
   }
 
@@ -619,22 +731,30 @@
       const locked = level.id > progress.unlocked;
       const completed = !!progress.cleared[level.id];
       const isCurrent = next === level.id && !locked;
+      const difficulty = level.difficulty === 'hard' || level.difficulty === 'boss'
+        ? level.difficulty
+        : '';
       const classes = [
         'level-tile',
         completed ? 'completed' : '',
         locked ? 'locked' : '',
-        isCurrent ? 'current' : ''
+        isCurrent ? 'current' : '',
+        difficulty ? `difficulty-${difficulty}` : ''
       ].filter(Boolean).join(' ');
 
       const meta = locked ? 'Locked' : level.name;
       const stateText = locked ? ' Locked.' : completed ? ' Cleared.' : ' Not cleared yet.';
       const label = `Level ${level.id}: ${level.name}.${stateText}`;
       const check = completed ? '✓' : '';
+      const difficultyTag = difficulty
+        ? `<span class="tile-difficulty ${difficulty}">${difficultyLabel(difficulty)}</span>`
+        : '';
 
       return (
         `<button class="${classes}" type="button" data-level="${level.id}"` +
         `${locked ? ' disabled' : ''} aria-label="${label}">` +
         `<span class="tile-num">${pad2(level.id)}</span>` +
+        difficultyTag +
         `<span class="tile-stars" aria-hidden="true">${check}</span>` +
         `<span class="tile-meta">${meta}</span>` +
         `</button>`
@@ -656,9 +776,16 @@
       return;
     }
 
+    if (options && options.resetStreak && progress.winStreak > 0) {
+      progress.winStreak = 0;
+      saveProgress();
+      updateStreakDisplays();
+    }
+
     const oldSession = session;
     if (oldSession && oldSession.tutorialTimer) window.clearTimeout(oldSession.tutorialTimer);
     clearTutorialCue();
+    setDrillMode(false);
 
     const ctx = L.buildLevel(def);
     const newSession = {
@@ -666,8 +793,6 @@
       ctx,
       state: L.freshState(ctx),
       history: [],
-      undoTokens: UNDO_START,
-      shuffleTokens: SHUFFLE_START,
       extraHoleUsed: false,
       reviveUsed: false,
       moves: 0,
@@ -676,6 +801,7 @@
       winRewarded: false,
       coinsEarned: 0,
       doubled: false,
+      streakBeforeFail: 0,
       tutorialTarget: -1,
       tutorialTimer: null,
       startedAt: Date.now()
@@ -714,24 +840,25 @@
     if (!session) return;
     els.hudLevelLabel.textContent = `LEVEL ${pad2(session.def.id)}`;
     els.hudLevelName.textContent = session.def.name;
+    setDifficultyTag(els.hudDifficulty, session.def.difficulty);
     updateCoinDisplays();
+    updateStreakDisplays();
   }
 
   function updateControls() {
     const s = session;
     const playing = !!s && !s.won && !s.failed;
+    const exposed = s ? L.exposedScrews(s.ctx, s.state) : [];
     els.btnUndo.disabled = !playing || !s.history.length;
+    els.btnDrill.disabled = !playing || exposed.length === 0;
     els.btnExtraHole.disabled = !playing || s.extraHoleUsed;
     els.btnShuffle.disabled = !playing;
     els.btnPause.disabled = !s || s.won || s.failed;
     els.btnHelpGame.disabled = !s || s.won || s.failed;
-
-    if (s) {
-      els.undoBadge.textContent = s.undoTokens > 0 ? String(s.undoTokens) : 'AD';
-      els.undoBadge.classList.toggle('is-ad', s.undoTokens <= 0);
-      els.shuffleBadge.textContent = s.shuffleTokens > 0 ? String(s.shuffleTokens) : 'AD';
-      els.shuffleBadge.classList.toggle('is-ad', s.shuffleTokens <= 0);
-    }
+    // Keep the HUD shop trigger out of the 480ms window between a failing move
+    // and the fail modal, otherwise the shop can swallow the modal.
+    if (els.btnShopHud) els.btnShopHud.disabled = !playing;
+    updateBoosterDisplays();
   }
 
   function paintScrewColor(button, colorId) {
@@ -740,9 +867,11 @@
     button.style.setProperty('--bolt', color.hex);
     button.style.setProperty('--bolt-dark', color.dark);
     button.style.setProperty('--bolt-light', color.light);
+    button.dataset.color = colorId;
     button.setAttribute('aria-label', `${color.name} bolt. Tap to unscrew.`);
     const glyph = button.querySelector('.screw-glyph');
     if (glyph) glyph.textContent = color.glyph;
+    button.classList.remove('mystery');
   }
 
   function buildBoardDom(options) {
@@ -813,6 +942,11 @@
         glyph.textContent = color.glyph;
         glyph.setAttribute('aria-hidden', 'true');
         button.appendChild(glyph);
+        const badge = document.createElement('span');
+        badge.className = 'obstacle-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.hidden = true;
+        button.appendChild(badge);
         els.board.appendChild(button);
         screwEls.set(screw.index, button);
       });
@@ -827,14 +961,57 @@
     const s = session;
     for (const [index, button] of screwEls.entries()) {
       if (s.state.removed[index] || !button.isConnected) continue;
-      const exposed = L.isExposed(s.ctx, index, s.state.removed);
-      const wasCovered = button.classList.contains('covered');
-      button.classList.toggle('covered', !exposed);
-      // Covered bolts stay tappable so the player gets an explanation instead
+      const screw = s.ctx.screws[index];
+      const blocked = L.isMoveBlockedReason(s.ctx, s.state, index);
+      const exposed = blocked === null;
+      const wasBlocked = button.getAttribute('aria-disabled') === 'true';
+      const uncovered = L.isUncovered(s.ctx, index, s.state.removed);
+      const iceLeft = L.getIceLeft(s.ctx, index, s.state);
+      const locked = screw.lockedBy != null && !s.state.removed[screw.lockedBy];
+      const bombLimit = L.bombLimitFor(screw, s.state);
+      const bombLeft = bombLimit == null ? null : Math.max(0, bombLimit - (s.state.moveCount || 0));
+      const mysteryHidden = !!screw.mystery && !uncovered;
+      const wasMystery = button.classList.contains('mystery');
+
+      button.classList.toggle('covered', blocked === 'covered');
+      button.classList.toggle('ice', iceLeft > 0);
+      button.classList.toggle('locked', locked);
+      button.classList.toggle('bomb', bombLimit != null);
+      button.dataset.key = screw.lockedBy == null ? '' : String(screw.lockedBy);
+
+      if (mysteryHidden) {
+        if (!wasMystery) {
+          button.classList.add('mystery');
+          const glyph = button.querySelector('.screw-glyph');
+          if (glyph) glyph.textContent = '?';
+          button.setAttribute('aria-label', 'Mystery bolt. Uncover it to reveal its colour.');
+        }
+      } else if (wasMystery) {
+        button.classList.remove('mystery');
+        paintScrewColor(button, screw.color);
+        if (animateReveal) {
+          button.classList.remove('reveal');
+          void button.offsetWidth;
+          button.classList.add('reveal');
+          window.setTimeout(() => button.classList.remove('reveal'), 700);
+        }
+      }
+
+      const badge = button.querySelector('.obstacle-badge');
+      if (badge) {
+        let text = '';
+        if (iceLeft > 0) text = `❄️${iceLeft}`;
+        else if (locked) text = '🔒';
+        else if (bombLimit != null) text = `💣${bombLeft}`;
+        badge.textContent = text;
+        badge.hidden = !text;
+      }
+
+      // Blocked bolts stay tappable so the player gets an explanation instead
       // of a dead tap. The rules still refuse the move (see makeMove).
       button.disabled = false;
       button.setAttribute('aria-disabled', String(!exposed));
-      if (animateReveal && wasCovered && exposed) {
+      if (animateReveal && wasBlocked && !wasMystery && exposed && !mysteryHidden) {
         button.classList.remove('reveal');
         void button.offsetWidth;
         button.classList.add('reveal');
@@ -965,7 +1142,7 @@
     for (let i = 0; i < L.MAX_DOCK_CAPACITY; i += 1) {
       if (i === L.MAX_DOCK_CAPACITY - 1 && capacity < L.MAX_DOCK_CAPACITY) {
         html.push(
-          '<button type="button" class="dock-slot locked" data-dock-locked="1" aria-label="Unlock a 6th holding hole by watching an ad">' +
+          '<button type="button" class="dock-slot locked" data-dock-locked="1" aria-label="Unlock the 5th holding hole with the Extra Hole booster">' +
           '<span><span class="lock-icon" aria-hidden="true">🔒</span>AD</span></button>'
         );
         continue;
@@ -1020,7 +1197,7 @@
       target = -1;
     }
     if (target === -1) {
-      const exposed = L.exposedScrews(s.ctx, s.state.removed);
+      const exposed = L.exposedScrews(s.ctx, s.state);
       if (exposed.length) target = exposed[0];
     }
     if (target === -1) return;
@@ -1041,6 +1218,38 @@
   function blockedBoltFeedback(index, button) {
     if (!session) return;
     const s = session;
+    const reason = L.isMoveBlockedReason(s.ctx, s.state, index);
+    const shake = (el) => {
+      if (!el) return;
+      el.classList.remove('blocked-shake');
+      void el.offsetWidth;
+      el.classList.add('blocked-shake');
+      window.setTimeout(() => el.classList.remove('blocked-shake'), 420);
+    };
+
+    if (reason === 'ice') {
+      shake(button);
+      playSound('ice');
+      haptic([8, 24, 8]);
+      showToast('Frozen! Unscrew other bolts to thaw.');
+      return;
+    }
+
+    if (reason === 'locked') {
+      const keyIndex = s.ctx.screws[index].lockedBy;
+      const keyButton = screwEls.get(keyIndex);
+      shake(button);
+      shake(keyButton);
+      if (keyButton) {
+        keyButton.classList.add('key-highlight');
+        window.setTimeout(() => keyButton.classList.remove('key-highlight'), 850);
+      }
+      playSound('clink');
+      haptic([10, 15, 10]);
+      showToast('Locked! Remove the key bolt first.');
+      return;
+    }
+
     const stack = s.ctx.covers[index] || [];
     for (const plateIndex of stack) {
       if (L.plateIsCleared(s.ctx, plateIndex, s.state.removed)) continue;
@@ -1051,10 +1260,7 @@
       plateEl.classList.add('blocking-flash');
       window.setTimeout(() => plateEl.classList.remove('blocking-flash'), 520);
     }
-    button.classList.remove('blocked-shake');
-    void button.offsetWidth;
-    button.classList.add('blocked-shake');
-    window.setTimeout(() => button.classList.remove('blocked-shake'), 420);
+    shake(button);
     playSound('clink');
     haptic([10, 15, 10]);
     showToast('Blocked by an upper glass plate!');
@@ -1066,8 +1272,12 @@
     if (!button || button.classList.contains('removing')) return;
     const index = Number(button.dataset.screw);
     if (!Number.isInteger(index)) return;
-    if (!L.isExposed(session.ctx, index, session.state.removed)) {
+    if (L.isMoveBlockedReason(session.ctx, session.state, index) !== null) {
       blockedBoltFeedback(index, button);
+      return;
+    }
+    if (drillMode) {
+      useDrillOnBolt(session, index, button);
       return;
     }
     makeMove(index);
@@ -1092,25 +1302,46 @@
     if (s.history.length > MAX_UNDO_HISTORY) s.history.shift();
   }
 
-  function makeMove(index) {
-    if (!session || session.won || session.failed) return;
-    const s = session;
-    if (s.state.removed[index]) return;
-    if (!L.isExposed(s.ctx, index, s.state.removed)) return;
+  function setDrillMode(enabled) {
+    const next = !!enabled;
+    if (next) {
+      if (!session || session.won || session.failed) return;
+      if (L.exposedScrews(session.ctx, session.state).length === 0) {
+        showToast('No exposed bolt is available for the Drill right now.');
+        return;
+      }
+    }
+    drillMode = next;
+    if (els.board) els.board.classList.toggle('drill-mode', drillMode);
+    if (els.btnDrill) {
+      els.btnDrill.classList.toggle('active', drillMode);
+      els.btnDrill.setAttribute('aria-pressed', String(drillMode));
+    }
+    if (drillMode) {
+      playSound('ui');
+      showToast('Drill ready — tap any exposed bolt.');
+    }
+  }
 
-    const result = L.applyMove(s.ctx, s.state, index);
-    if (!result) return;
+  function consumeBooster(key) {
+    if ((progress.boosters[key] || 0) <= 0) return false;
+    progress.boosters[key] -= 1;
+    saveProgress();
+    updateBoosterDisplays();
+    return true;
+  }
 
-    pushHistory(s);
+  function commitResult(s, index, result) {
+    if (!s || session !== s) return;
     s.state = result.state;
     s.moves += 1;
-
     clearTutorialCue();
+    setDrillMode(false);
 
     const screwButton = screwEls.get(index);
     if (screwButton) {
       screwButton.classList.add('removing');
-      screwButton.classList.remove('hint-pulse', 'reveal');
+      screwButton.classList.remove('hint-pulse', 'reveal', 'covered', 'ice', 'locked', 'mystery', 'bomb');
       screwButton.disabled = true;
       window.setTimeout(() => {
         if (screwButton.isConnected) screwButton.remove();
@@ -1135,7 +1366,7 @@
     haptic(completed ? [12, 24] : 8);
 
     let droppedSomething = false;
-    for (const plateIndex of result.droppedPlates) {
+    for (const plateIndex of result.droppedPlates || []) {
       // The CSS fallback is only used when Matter.js failed to start.
       if (!physicsActive) dropPlateDom(plateIndex);
       droppedSomething = true;
@@ -1169,6 +1400,13 @@
 
     if (result.status === 'failed') {
       s.failed = true;
+      s.failReason = result.failReason || L.failReasonFor(s.ctx, s.state);
+      s.streakBeforeFail = progress.winStreak || 0;
+      if (progress.winStreak > 0) {
+        progress.winStreak = 0;
+        saveProgress();
+      }
+      updateStreakDisplays();
       playSound('fail');
       haptic([20, 30, 20]);
       updateControls();
@@ -1178,11 +1416,125 @@
     }
   }
 
+  function makeMove(index) {
+    if (!session || session.won || session.failed) return;
+    const s = session;
+    if (s.state.removed[index]) return;
+    if (L.isMoveBlockedReason(s.ctx, s.state, index) !== null) return;
+
+    const result = L.applyMove(s.ctx, s.state, index);
+    if (!result) return;
+
+    pushHistory(s);
+    commitResult(s, index, result);
+  }
+
+  function useDrillOnBolt(s, index, button) {
+    if (!s || session !== s || s.won || s.failed) return;
+    if (!L.isExposed(s.ctx, index, s.state)) {
+      setDrillMode(false);
+      blockedBoltFeedback(index, button);
+      return;
+    }
+    setDrillMode(false);
+
+    const performDrill = () => {
+      if (session !== s || s.won || s.failed) return;
+      if (!L.isExposed(s.ctx, index, s.state)) {
+        showToast('That bolt is no longer available to drill.');
+        return;
+      }
+      const result = L.applyDrill(s.ctx, s.state, index);
+      if (!result) {
+        showToast('That bolt cannot be drilled right now.');
+        return;
+      }
+      pushHistory(s);
+      commitResult(s, index, result);
+      showToast('Drill used — bolt sent straight to its matching toolbox.');
+    };
+
+    if (consumeBooster('drill')) {
+      performDrill();
+      return;
+    }
+
+    offerCoinOrAd({
+      kicker: 'BOOSTER REFILL',
+      title: 'Drill is empty',
+      body:
+        `<p>Use <strong>${BOOSTER_PRICES.drill} coins</strong> or watch a short ad to drill this bolt straight into its matching toolbox.</p>`,
+      cost: BOOSTER_PRICES.drill,
+      adReason: 'drill_refill',
+      onUse: performDrill
+    });
+  }
+
+  function offerCoinOrAd(options) {
+    const { kicker, title, body, cost, adReason, onUse } = options;
+    const returnTo = typeof options.returnTo === 'function' ? options.returnTo : null;
+    const canAfford = progress.coins >= cost;
+    const actions = [];
+
+    if (canAfford) {
+      actions.push({
+        label: `Use ${cost} Coins`,
+        className: 'btn-primary',
+        onClick: async () => {
+          if (progress.coins < cost) return;
+          progress.coins -= cost;
+          saveProgress();
+          updateCoinDisplays();
+          await onUse('coins');
+        }
+      });
+    }
+    actions.push({
+      label: 'Watch Ad',
+      className: actions.length ? 'btn-reward' : 'btn-primary',
+      onClick: async () => {
+        const rewarded = await Ads.showRewarded(adReason);
+        if (!rewarded) {
+          if (returnTo) returnTo();
+          return;
+        }
+        await onUse('ad');
+      }
+    });
+    if (options.allowShop !== false) {
+      actions.push({
+        label: 'Coin Shop',
+        className: 'btn-secondary',
+        onClick: () => openShop({ onClose: returnTo })
+      });
+    }
+    actions.push({
+      label: 'Not now',
+      className: 'btn-quiet',
+      onClick: () => {
+        if (returnTo) returnTo();
+      }
+    });
+
+    const shortfall = canAfford ? '' : ` You need ${cost - progress.coins} more coins.`;
+    openModal({
+      kicker: kicker || 'BOOSTER REFILL',
+      title,
+      body:
+        body +
+        `<p class="coin-balance-note">Coin balance: <strong>${progress.coins}</strong>.${shortfall}</p>`,
+      actions,
+      dismissible: true,
+      onDismiss: returnTo || undefined
+    });
+  }
+
   function performUndo(s) {
-    if (!s || session !== s || !s.history.length || s.undoTokens <= 0) return;
+    if (!s || session !== s || !s.history.length) return;
+    setDrillMode(false);
     const snapshot = s.history.pop();
     s.state = L.cloneState(snapshot.state);
-    // An ad-purchased sixth hole belongs to the attempt, not to one move.
+    // An extra hole belongs to the attempt, not to one move.
     if (s.extraHoleUsed) {
       s.state.capacity = Math.max(s.state.capacity, L.MAX_DOCK_CAPACITY);
     }
@@ -1190,9 +1542,9 @@
       screw.color = snapshot.colors[index];
     });
     s.moves = snapshot.moves;
-    s.undoTokens -= 1;
     s.won = false;
     s.failed = false;
+    s.failReason = null;
     s.tutorialTarget = -1;
     clearTutorialCue();
     closeModal({ restoreFocus: false });
@@ -1216,33 +1568,21 @@
       return;
     }
     if (s.won || s.failed) return;
-    if (s.undoTokens > 0) {
+    setDrillMode(false);
+    if (consumeBooster('undo')) {
       performUndo(s);
       return;
     }
-    openModal({
+    offerCoinOrAd({
       kicker: 'BOOSTER REFILL',
       title: 'Undo is empty',
       body:
-        '<p>Watch a short rewarded ad to get <strong>+1 Undo</strong> and undo the last move.</p>' +
-        '<p><strong>Prototype note:</strong> this opens a demo placeholder, not a real ad.</p>',
-      actions: [
-        {
-          label: 'Watch ad · +1 Undo',
-          className: 'btn-primary',
-          onClick: async () => {
-            const rewarded = await Ads.showRewarded('undo_refill');
-            if (!rewarded || session !== s || s.won || s.failed) {
-              if (session === s && s.failed) showFailModal();
-              return;
-            }
-            s.undoTokens += 1;
-            performUndo(s);
-          }
-        },
-        { label: 'Not now', className: 'btn-secondary' }
-      ],
-      dismissible: true
+        `<p>Use <strong>${BOOSTER_PRICES.undo} coins</strong> or watch a short ad to undo your last move.</p>`,
+      cost: BOOSTER_PRICES.undo,
+      adReason: 'undo_refill',
+      onUse: () => {
+        if (session === s && !s.won && !s.failed) performUndo(s);
+      }
     });
   }
 
@@ -1290,8 +1630,8 @@
     plan.remaining.forEach((screwIndex, index) => {
       s.ctx.screws[screwIndex].color = plan.colors[index];
     });
-    s.shuffleTokens = Math.max(0, s.shuffleTokens - 1);
     clearTutorialCue();
+    setDrillMode(false);
     closeModal({ restoreFocus: false });
     // Recolour the remaining bolt heads in place. Rebuilding the board here
     // would reset the physical plates and make a shuffle feel like a restart.
@@ -1313,97 +1653,141 @@
     if (!session) return;
     const s = session;
     if (s.won || s.failed) return;
+    setDrillMode(false);
     const plan = findSafeShuffle(s);
     if (!plan) {
       playSound('stuck');
       showToast('No safe shuffle found from this position.');
       return;
     }
-    if (s.shuffleTokens > 0) {
+    if (consumeBooster('shuffle')) {
       applyShufflePlan(s, plan);
       return;
     }
-    openModal({
+    offerCoinOrAd({
       kicker: 'BOOSTER REFILL',
       title: 'Shuffle is empty',
       body:
-        '<p>Watch a short rewarded ad to get <strong>+1 Shuffle</strong> for this attempt.</p>' +
-        '<p>The game will only accept a shuffle that its solver can prove is still beatable.</p>',
-      actions: [
-        {
-          label: 'Watch ad · +1 Shuffle',
-          className: 'btn-primary',
-          onClick: async () => {
-            const rewarded = await Ads.showRewarded('shuffle_refill');
-            if (!rewarded || session !== s || s.won || s.failed) {
-              if (session === s && s.failed) showFailModal();
-              return;
-            }
-            s.shuffleTokens += 1;
-            applyShufflePlan(s, plan);
-          }
-        },
-        { label: 'Not now', className: 'btn-secondary' }
-      ],
-      dismissible: true
+        `<p>Use <strong>${BOOSTER_PRICES.shuffle} coins</strong> or watch a short ad to re-colour the remaining bolts.</p>` +
+        '<p>The game only accepts a shuffle its solver proves is still beatable.</p>',
+      cost: BOOSTER_PRICES.shuffle,
+      adReason: 'shuffle_refill',
+      onUse: () => {
+        if (session === s && !s.won && !s.failed) applyShufflePlan(s, plan);
+      }
     });
   }
 
-  async function requestExtraHole() {
-    const s = session;
-    if (!s || s.won) return;
-    if (s.extraHoleUsed) {
-      showToast('The 6th holding hole is already unlocked for this level.');
+  function performExtraHole(s) {
+    if (!s || session !== s || s.won || s.extraHoleUsed) return;
+    if (s.failed && (s.failReason || L.failReasonFor(s.ctx, s.state)) === 'bomb') {
+      showToast('An extra hole cannot stop an expired bomb. Revive instead.');
       return;
     }
-    const rewarded = await Ads.showRewarded('extra_hole');
-    if (!rewarded || session !== s) {
-      if (session === s && s.failed) showFailModal();
-      return;
-    }
-    if (s.extraHoleUsed) return;
     s.extraHoleUsed = true;
     s.state.capacity = Math.min(L.MAX_DOCK_CAPACITY, s.state.capacity + 1);
-    s.failed = false;
+    if (s.failed && L.failReasonFor(s.ctx, s.state) === null) {
+      s.failed = false;
+      s.failReason = null;
+    }
     s.tutorialTarget = -1;
+    clearTutorialCue();
     renderDock();
+    renderToolboxes();
+    updateExposure(false);
+    updateHud();
     updateControls();
     closeModal({ restoreFocus: false });
     playSound('box');
     haptic([12, 24]);
-    showToast('6th holding hole unlocked for this level.');
+    showToast('5th holding hole unlocked for this level.');
   }
 
-  async function requestRevive() {
+  function requestExtraHole() {
     const s = session;
     if (!s || s.won) return;
-    if (!s.failed) {
+    if (s.extraHoleUsed) {
+      showToast('The 5th holding hole is already unlocked for this level.');
       return;
     }
-    if (s.reviveUsed) {
+    if (s.failed && (s.failReason || L.failReasonFor(s.ctx, s.state)) === 'bomb') {
       showFailModal();
       return;
     }
-    const rewarded = await Ads.showRewarded('revive');
-    if (!rewarded || session !== s) {
-      if (session === s && s.failed) showFailModal();
+    setDrillMode(false);
+    if (consumeBooster('extraHole')) {
+      performExtraHole(s);
       return;
     }
+    offerCoinOrAd({
+      kicker: s.failed ? 'DOCK FULL' : 'BOOSTER REFILL',
+      title: 'Extra Hole is empty',
+      body:
+        `<p>Use <strong>${BOOSTER_PRICES.extraHole} coins</strong> or watch a short ad to unlock the 5th holding hole for this attempt.</p>`,
+      cost: BOOSTER_PRICES.extraHole,
+      adReason: 'extra_hole',
+      onUse: () => {
+        if (session === s) performExtraHole(s);
+      },
+      returnTo: () => {
+        if (session === s && s.failed) showFailModal();
+      }
+    });
+  }
+
+  function performRevive(s) {
+    if (!s || session !== s || !s.failed || s.reviveUsed) return;
     s.reviveUsed = true;
-    s.state.dock.splice(0, Math.min(3, s.state.dock.length));
-    // Revive is a one-way rescue: snapshots from before it could otherwise put
-    // the cleared docked bolts back. Keep the run moving forward.
+    // L.reviveState clears up to three docked bolts and gives every remaining
+    // bomb five more moves. Physics geometry is unchanged, so its constraints
+    // stay in sync automatically.
+    s.state = L.reviveState(s.ctx, s.state);
     s.history.length = 0;
     s.failed = false;
+    s.failReason = null;
     s.tutorialTarget = -1;
+    clearTutorialCue();
+    if (s.streakBeforeFail > 0) {
+      progress.winStreak = s.streakBeforeFail;
+      s.streakBeforeFail = 0;
+      saveProgress();
+    }
+    updateStreakDisplays();
     renderDock();
     renderToolboxes();
     updateExposure(false);
+    updateHud();
     updateControls();
     closeModal({ restoreFocus: false });
     playSound('box');
     haptic([15, 30, 15]);
-    showToast('Revived — three docked bolts cleared.');
+    showToast('Revived — up to 3 docked bolts moved to their toolboxes; bombs gained +5 moves.');
+  }
+
+  function requestRevive() {
+    const s = session;
+    if (!s || s.won) return;
+    if (!s.failed) return;
+    if (s.reviveUsed) {
+      showFailModal();
+      return;
+    }
+    setDrillMode(false);
+    offerCoinOrAd({
+      kicker: 'ONE MORE CHANCE',
+      title: 'Revive this attempt?',
+      body:
+        `<p>Revive moves up to three docked bolts into their matching toolboxes and gives every active bomb <strong>+5 moves</strong>. Once per level.</p>` +
+        `<p>Use <strong>${BOOSTER_PRICES.revive} coins</strong> or watch a short rewarded ad.</p>`,
+      cost: BOOSTER_PRICES.revive,
+      adReason: 'revive',
+      onUse: () => {
+        performRevive(s);
+      },
+      returnTo: () => {
+        if (session === s && s.failed) showFailModal();
+      }
+    });
   }
 
   // ---------------------------------------------------------------------
@@ -1413,45 +1797,53 @@
   function showFailModal() {
     const s = session;
     if (!s || s.won || !s.failed || modalState.open) return;
-
+    const reason = s.failReason || L.failReasonFor(s.ctx, s.state) || 'dock';
+    const bomb = reason === 'bomb';
     const actions = [];
+
     if (!s.reviveUsed) {
       actions.push({
-        label: 'Revive · Watch Ad',
+        label: bomb ? 'Revive (+5 Moves)' : 'Revive',
         className: 'btn-primary',
-        onClick: async () => {
-          await requestRevive();
-        }
+        onClick: () => requestRevive()
       });
     }
-    if (!s.extraHoleUsed) {
+    if (!bomb && !s.extraHoleUsed) {
       actions.push({
-        label: 'Extra Hole · Watch Ad',
+        label: 'Extra Hole',
         className: actions.length ? 'btn-reward' : 'btn-primary',
-        onClick: async () => {
-          await requestExtraHole();
-        }
-      });
-    }
-    if (s.undoTokens > 0 && s.history.length) {
-      actions.push({
-        label: `Undo last move (${s.undoTokens})`,
-        className: 'btn-secondary',
-        onClick: () => performUndo(s)
+        onClick: () => requestExtraHole()
       });
     }
     actions.push({
       label: 'Restart level',
       className: actions.length ? 'btn-quiet' : 'btn-primary',
-      onClick: () => askRestart()
+      onClick: () => startLevel(s.def.id, { resetStreak: true })
     });
 
+    const canRevive = !s.reviveUsed;
+    const holesWord = s.state.capacity >= 5 ? 'five' : 'four';
+    const canUseExtraHole = !bomb && !s.extraHoleUsed;
+    let body;
+    if (bomb) {
+      body = canRevive
+        ? '<p>A bomb bolt ran out of moves. Revive to add <strong>+5 moves</strong> to every active bomb and move up to three docked bolts into their toolboxes, or restart the level.</p>'
+        : '<p>The bomb ran out of moves again. Revive has already been used on this attempt, so restart the level to try again.</p>';
+    } else if (canRevive) {
+      body =
+        `<p>All ${holesWord} holding holes are full. Revive to move three docked bolts into their matching toolboxes` +
+        `${canUseExtraHole ? ', or use Extra Hole to unlock the fifth slot and keep playing' : ' and keep playing'}.</p>` +
+        '<p><strong>Tip:</strong> finishing a toolbox opens the next one and can pull matching docked bolts out of the dock.</p>';
+    } else {
+      body =
+        `<p>All ${holesWord} holding holes are full. Revive has already been used on this attempt` +
+        `${canUseExtraHole ? ' — use Extra Hole to unlock the fifth slot' : ''}, so restart the level to try again.</p>`;
+    }
+
     openModal({
-      kicker: 'OUT OF SPACE',
-      title: 'Dock Full!',
-      body:
-        '<p>All five holding holes are full. Revive to clear three docked bolts, or unlock a sixth hole and keep playing.</p>' +
-        '<p><strong>Tip:</strong> finishing a toolbox opens the next one and can pull matching docked bolts out of the dock.</p>',
+      kicker: bomb ? 'BOMB EXPIRED' : 'OUT OF SPACE',
+      title: bomb ? 'Boom! Bomb Expired!' : 'Dock Full!',
+      body,
       actions,
       dismissible: false,
       cardClass: 'fail-card'
@@ -1466,9 +1858,19 @@
     if (!s || session !== s || s.winRewarded) return;
     s.winRewarded = true;
     const def = s.def;
+    const difficulty = def.difficulty || 'normal';
+    const wasReplay = !!progress.cleared[def.id];
+    const base = wasReplay ? WIN_COINS.replay : (WIN_COINS[difficulty] || WIN_COINS.normal);
 
-    progress.coins += WIN_COINS;
-    s.coinsEarned += WIN_COINS;
+    progress.winStreak = Math.max(0, progress.winStreak || 0) + 1;
+    const streakBonus = progress.winStreak >= STREAK_BONUS_AT ? WIN_COINS.streakBonus : 0;
+    const earned = base + streakBonus;
+    s.coinsBase = base;
+    s.streakBonus = streakBonus;
+    s.wasReplay = wasReplay;
+    s.coinsEarned = earned;
+
+    progress.coins += earned;
     progress.cleared[def.id] = true;
     if (def.id < TOTAL) {
       progress.unlocked = Math.max(progress.unlocked, def.id + 1);
@@ -1477,6 +1879,7 @@
     progress.totalWins = (progress.totalWins || 0) + 1;
     saveProgress();
     updateCoinDisplays();
+    updateStreakDisplays();
     winsSinceInterstitial += 1;
 
     playSound('win');
@@ -1495,11 +1898,18 @@
     const finalLevel = def.id === TOTAL;
     const doubledText = s.doubled
       ? '<div class="win-meta">2× bonus included</div>'
-      : `<div class="win-meta">Dock: ${s.state.dock.length}/${s.state.capacity} · ${s.state.capacity === L.DOCK_CAPACITY ? '5 holding holes' : '6 holding holes'}</div>`;
+      : `<div class="win-meta">Dock: ${s.state.dock.length}/${s.state.capacity} · 4+1 holding holes</div>`;
+    const streakLine =
+      `<div class="win-streak">🔥 ${progress.winStreak} win streak` +
+      (s.streakBonus ? ` · +${s.streakBonus} streak bonus` : '') +
+      '</div>';
+    const replayLine = s.wasReplay ? '<div class="win-meta">Replay reward: +10 coins</div>' : '';
 
     const body =
       `<div class="win-coins"><span class="coin-icon" aria-hidden="true">✦</span><strong>+${s.coinsEarned}</strong><small>coins</small></div>` +
+      streakLine +
       doubledText +
+      replayLine +
       (finalLevel
         ? `<p style="margin-top:18px">That is all ${TOTAL} levels cleared. Replay for more coins or wait for the next content update.</p>`
         : '');
@@ -1527,8 +1937,8 @@
           const rewarded = await Ads.showRewarded('double_coins');
           if (rewarded && session === s && s.won && !s.doubled) {
             s.doubled = true;
-            s.coinsEarned += WIN_COINS;
-            progress.coins += WIN_COINS;
+            progress.coins += s.coinsEarned;
+            s.coinsEarned *= 2;
             saveProgress();
             updateCoinDisplays();
             playSound('coin');
@@ -1572,8 +1982,249 @@
     });
   }
 
+  // ---------------------------------------------------------------------
+  // Coin Shop + IAP preview
+  // ---------------------------------------------------------------------
+
+  function openDemoPurchase(sku, item) {
+    return new Promise((resolve) => {
+      openModal({
+        kicker: 'DEMO STORE (Play Billing not connected yet)',
+        title: item.title,
+        body:
+          '<p class="shop-demo-note"><strong>DEMO STORE (Play Billing not connected yet).</strong> ' +
+          'No real money is charged in this browser build. A native build only grants items after verified Play Billing purchase/restore.</p>' +
+          `<p><strong>${item.title}</strong> · ${item.price} / ${item.priceInr}</p>` +
+          `<p>${item.blurb}</p>`,
+        actions: [
+          {
+            label: 'Simulate purchase (demo)',
+            className: 'btn-primary',
+            onClick: () => resolve(true)
+          },
+          {
+            label: 'Cancel',
+            className: 'btn-quiet',
+            onClick: () => resolve(false)
+          }
+        ],
+        dismissible: true,
+        onDismiss: () => resolve(false),
+        cardClass: 'shop-card'
+      });
+    });
+  }
+
+  function adCoinsRemaining() {
+    if (progress.adCoinsDate !== todayKey()) return AD_COIN_DAILY_LIMIT;
+    return Math.max(0, AD_COIN_DAILY_LIMIT - (progress.adCoinsCount || 0));
+  }
+
+  function applyRemoveAds() {
+    document.documentElement.classList.toggle('ads-removed', !!progress.removeAds);
+    if (Ads && typeof Ads.setAdsRemoved === 'function') {
+      try {
+        Ads.setAdsRemoved(!!progress.removeAds);
+      } catch (error) {
+        console.warn('[PinGlass] Could not update the ad bridge.', error);
+      }
+    }
+  }
+
+  function applyIapGrant(grant) {
+    if (!grant) return;
+    if (grant.removeAds) progress.removeAds = true;
+    progress.coins += Math.max(0, Number(grant.coins) || 0);
+    if (grant.boosters) {
+      for (const key of BOOSTER_KEYS) {
+        progress.boosters[key] += Math.max(0, Number(grant.boosters[key]) || 0);
+      }
+    }
+    saveProgress();
+    updateCoinDisplays();
+    updateBoosterDisplays();
+    if (session) updateControls();
+    applyRemoveAds();
+  }
+
+  function shopBodyHtml() {
+    const b = progress.boosters;
+    const adLeft = adCoinsRemaining();
+    const bundleHtml = SHOP_BUNDLES.map((item) => {
+      const affordable = progress.coins >= item.cost;
+      return (
+        `<button type="button" class="shop-item" data-shop-buy="${item.id}"` +
+        `${affordable ? '' : ' disabled'}>` +
+        `<strong>${item.label}</strong><span>${item.cost} coins</span></button>`
+      );
+    }).join('');
+    const catalog = IAP ? IAP.getCatalog() : [];
+    const iapHtml = catalog.map((item) => {
+      const owned = item.id === 'pinglass_remove_ads' && progress.removeAds;
+      return (
+        `<button type="button" class="shop-item shop-iap" data-shop-sku="${item.id}"` +
+        `${owned ? ' disabled' : ''}>` +
+        `<strong>${item.title}</strong>` +
+        `<span>${owned ? 'OWNED' : `${item.price} · ${item.priceInr}`}</span>` +
+        `<small>${item.blurb}</small></button>`
+      );
+    }).join('');
+    const demoNote = IAP && IAP.isDemo()
+      ? 'DEMO STORE (Play Billing not connected yet). Tap a pack to see its demo confirmation; no real money is charged.'
+      : 'Play Billing is not connected in this build. Packs never grant items without a verified purchase.';
+
+    return (
+      '<div class="shop-balance"><span class="coin-icon" aria-hidden="true">✦</span>' +
+      `<strong>${progress.coins}</strong><span>coins</span>` +
+      `<span class="shop-inventory" aria-label="Booster inventory">` +
+      `↶ ${b.undo} · ⛏ ${b.drill} · ⇄ ${b.shuffle} · + ${b.extraHole}</span></div>` +
+      '<h3 class="shop-heading">Coin boosters</h3>' +
+      `<div class="shop-grid">${bundleHtml}</div>` +
+      `<button type="button" class="shop-ad-coins" data-shop-free${adLeft <= 0 ? ' disabled' : ''}>` +
+      `Watch ad · +${AD_COIN_REWARD} coins <small>${adLeft}/${AD_COIN_DAILY_LIMIT} left today</small></button>` +
+      '<h3 class="shop-heading">Store packs</h3>' +
+      `<p class="shop-demo-note">${demoNote}</p>` +
+      `<div class="shop-grid store-packs">${iapHtml}</div>`
+    );
+  }
+
+  function handleShopClose() {
+    const callback = shopReturn;
+    shopReturn = null;
+    if (callback) callback();
+    // If the shop was opened while a failed attempt was waiting for its modal,
+    // restore the fail modal instead of leaving the board stuck without one.
+    if (currentScreen === 'game' && session && session.failed && !session.won && !modalState.open) {
+      showFailModal();
+    }
+  }
+
+  function renderShopModal() {
+    openModal({
+      kicker: 'Grow your booster stash',
+      title: 'Coin Shop',
+      body: shopBodyHtml(),
+      actions: [
+        {
+          label: 'Close',
+          className: 'btn-primary',
+          onClick: handleShopClose
+        }
+      ],
+      dismissible: true,
+      onDismiss: handleShopClose,
+      cardClass: 'shop-card',
+      keepPreviousFocus: true
+    });
+
+    els.modal.querySelectorAll('[data-shop-buy]').forEach((button) => {
+      button.addEventListener('click', () => buyShopBundle(button.dataset.shopBuy));
+    });
+    els.modal.querySelectorAll('[data-shop-sku]').forEach((button) => {
+      button.addEventListener('click', () => purchaseIapSku(button.dataset.shopSku));
+    });
+    const freeButton = els.modal.querySelector('[data-shop-free]');
+    if (freeButton) freeButton.addEventListener('click', watchShopAdCoins);
+  }
+
+  function openShop(options) {
+    setDrillMode(false);
+    if (options && Object.prototype.hasOwnProperty.call(options, 'onClose')) {
+      shopReturn = typeof options.onClose === 'function' ? options.onClose : null;
+    } else {
+      shopReturn = null;
+    }
+    renderShopModal();
+  }
+
+  function buyShopBundle(id) {
+    const item = SHOP_BUNDLES.find((entry) => entry.id === id);
+    if (!item) return;
+    if (progress.coins < item.cost) {
+      playSound('stuck');
+      showToast(`Not enough coins — ${item.label} costs ${item.cost}.`);
+      renderShopModal();
+      return;
+    }
+    progress.coins -= item.cost;
+    for (const key of BOOSTER_KEYS) {
+      progress.boosters[key] += item.add[key] || 0;
+    }
+    saveProgress();
+    updateCoinDisplays();
+    updateBoosterDisplays();
+    if (session) updateControls();
+    playSound('coin');
+    haptic([10, 20]);
+    showToast(`${item.label} added to your stash.`);
+    renderShopModal();
+  }
+
+  async function watchShopAdCoins() {
+    if (adCoinsRemaining() <= 0) {
+      showToast('Today’s free coin ads are done. Come back tomorrow.');
+      renderShopModal();
+      return;
+    }
+    const rewarded = await Ads.showRewarded('coin_shop');
+    if (rewarded) {
+      const today = todayKey();
+      if (progress.adCoinsDate !== today) {
+        progress.adCoinsDate = today;
+        progress.adCoinsCount = 0;
+      }
+      progress.adCoinsCount = Math.min(AD_COIN_DAILY_LIMIT, (progress.adCoinsCount || 0) + 1);
+      progress.coins += AD_COIN_REWARD;
+      saveProgress();
+      updateCoinDisplays();
+      playSound('coin');
+      haptic([10, 20]);
+      showToast(`+${AD_COIN_REWARD} coins added.`);
+    }
+    renderShopModal();
+  }
+
+  async function purchaseIapSku(sku) {
+    if (!IAP) {
+      showToast('The store is not available in this build.');
+      return;
+    }
+    const result = await IAP.purchase(sku);
+    if (result && result.ok && result.verified) {
+      const item = IAP.getItem(sku);
+      applyIapGrant(item && item.grant);
+      playSound('coin');
+      haptic([12, 24]);
+      showToast(`${item ? item.title : 'Purchase'} unlocked${IAP.isDemo() ? ' (demo)' : ''}.`);
+    } else if (result && result.reason === 'billing-not-connected') {
+      playSound('stuck');
+      showToast('Play Billing is not connected in this build yet.');
+    } else if (result && result.reason !== 'cancelled') {
+      playSound('stuck');
+      showToast('Purchase was not completed.');
+    }
+    renderShopModal();
+  }
+
+  async function restoreIapEntitlements() {
+    if (!IAP || !IAP.isNativePlatform || !IAP.isNativePlatform()) return;
+    try {
+      const result = await IAP.restore();
+      if (result && result.ok && result.verified && result.entitlements && result.entitlements.removeAds) {
+        if (!progress.removeAds) {
+          progress.removeAds = true;
+          saveProgress();
+          applyRemoveAds();
+        }
+      }
+    } catch (error) {
+      console.warn('[PinGlass] Could not restore purchases.', error);
+    }
+  }
+
   async function maybeShowInterstitial(levelId, s) {
     if (levelId <= 2) return false;
+    if (progress.removeAds) return false;
     if (s && s.doubled) return false;
     if (winsSinceInterstitial < INTERSTITIAL_EVERY_WINS) return false;
     const now = Date.now();
@@ -1630,7 +2281,7 @@
         {
           label: 'Restart',
           className: 'btn-primary',
-          onClick: () => startLevel(defId)
+          onClick: () => startLevel(defId, { resetStreak: true })
         },
         {
           label: 'Keep playing',
@@ -1677,11 +2328,11 @@
     };
     const body =
       '<div class="how-steps">' +
-      '<div class="how-step"><div class="how-step-num">1</div><div class="how-step-copy"><strong>Unscrew a visible bolt</strong>Tap a bright bolt. A bolt covered by another plate is dimmed and cannot be tapped.</div></div>' +
+      '<div class="how-step"><div class="how-step-num">1</div><div class="how-step-copy"><strong>Unscrew a visible bolt</strong>Tap a bright bolt. Covered, frozen or locked bolts explain why they cannot move. Ice thaws as you remove other bolts, and a locked bolt needs its key bolt first.</div></div>' +
       '<div class="how-step"><div class="how-step-num">2</div><div class="how-step-copy"><strong>Fill the open toolboxes</strong>Two toolboxes are open at a time. Every toolbox needs three matching bolts. When one is full it leaves and the next toolbox opens. <span class="example-bolts" aria-hidden="true">' + example('coral') + example('coral') + example('coral') + '</span></div></div>' +
-      '<div class="how-step"><div class="how-step-num">3</div><div class="how-step-copy"><strong>Use the five holding holes</strong>No matching open toolbox? The bolt waits in a holding hole. It jumps into its toolbox when that colour opens.</div></div>' +
-      '<div class="how-step"><div class="how-step-num">4</div><div class="how-step-copy"><strong>Do not fill every hole</strong>If all five holding holes fill up, the level is over. Revive with a rewarded ad, unlock a sixth hole, or restart.</div></div>' +
-      '<div class="how-step"><div class="how-step-num">5</div><div class="how-step-copy"><strong>Clear the board</strong>Drop every plate to win 25 coins. An optional rewarded ad can double the coins.</div></div>' +
+      '<div class="how-step"><div class="how-step-num">3</div><div class="how-step-copy"><strong>Use the four holding holes</strong>No matching open toolbox? The bolt waits in a holding hole. It jumps into its toolbox when that colour opens. One extra hole can be unlocked with Extra Hole.</div></div>' +
+      '<div class="how-step"><div class="how-step-num">4</div><div class="how-step-copy"><strong>Do not fill every hole</strong>If all four holding holes fill up, the level is over — and bomb bolts fail if their countdown reaches zero. Revive, unlock the fifth hole for a dock fail, or restart.</div></div>' +
+      '<div class="how-step"><div class="how-step-num">5</div><div class="how-step-copy"><strong>Clear the board</strong>Clear the glass to win coins. Hard levels pay 50, boss levels pay 75, and a 3+ win streak adds +10. An optional rewarded ad can double the coins.</div></div>' +
       '</div>';
 
     openModal({
@@ -1731,8 +2382,14 @@
         '<button id="settingPrivacy" class="setting-toggle" type="button">OPEN</button>' +
         '</div>' +
         '<div class="setting-row">' +
-        '<div><strong>Remove ads</strong><span>A paid ad-free option is planned for a later update.</span></div>' +
-        '<button class="setting-toggle" type="button" disabled>SOON</button>' +
+        '<div><strong>Remove forced ads</strong><span>' +
+        (progress.removeAds
+          ? 'Active on this device. Banners and interstitials are off; optional rewarded ads still work.'
+          : 'Remove banners and interstitials from the Coin Shop. Rewarded ads stay optional.') +
+        '</span></div>' +
+        (progress.removeAds
+          ? '<button class="setting-toggle" type="button" disabled>OWNED</button>'
+          : '<button id="settingShop" class="setting-toggle" type="button">SHOP</button>') +
         '</div>' +
         '<div class="setting-row">' +
         '<div><strong>Reset progress</strong><span>Clear every level, coin, streak and setting on this device.</span></div>' +
@@ -1770,6 +2427,13 @@
         openPrivacyOptions();
       });
     }
+    const shopButton = $('settingShop');
+    if (shopButton) {
+      shopButton.addEventListener('click', () => {
+        closeModal({ restoreFocus: false });
+        openShop();
+      });
+    }
     const resetButton = $('settingReset');
     if (resetButton) {
       resetButton.addEventListener('click', () => {
@@ -1805,14 +2469,19 @@
     openModal({
       kicker: 'RESET PROGRESS',
       title: 'Erase all progress?',
-      body: '<p>This clears every cleared level, coin balance, daily streak and setting on this device. It cannot be undone.</p>',
+      body:
+        '<p>This clears every cleared level, coin balance, daily streak and setting on this device. It cannot be undone.</p>' +
+        '<p>Your Remove Forced Ads entitlement (if any) is kept.</p>',
       actions: [
         {
           label: 'Erase everything',
           className: 'btn-danger',
           onClick: () => {
+            const keepRemoveAds = progress.removeAds === true;
             progress = defaultProgress();
+            progress.removeAds = keepRemoveAds;
             saveProgress();
+            applyRemoveAds();
             destroyBoardPhysics();
             session = null;
             setScreen('menu');
@@ -1836,7 +2505,7 @@
       const movesText = details.moves ? ` in ${details.moves} moves` : '';
       return {
         title: 'PinGlass: Color Screw Puzzle',
-        text: `I just cleared ${levelText}${movesText} in PinGlass! Think you can keep the 5 holding holes clear? Try to beat me:`,
+        text: `I just cleared ${levelText}${movesText} in PinGlass! Think you can keep the 4+1 holding holes clear? Try to beat me:`,
         url: PLAY_STORE_URL
       };
     }
@@ -1907,12 +2576,19 @@
     progress.coins += daily.reward;
     progress.dailyStreak = daily.nextStreak;
     progress.lastDailyClaim = todayKey();
+    let bonusText = '';
+    if (daily.nextStreak >= DAILY_REWARDS.length) {
+      progress.boosters.drill += 1;
+      progress.boosters.undo += 1;
+      bonusText = ' +1 Drill +1 Undo';
+    }
     saveProgress();
     updateCoinDisplays();
+    updateBoosterDisplays();
     refreshMenu();
     playSound('coin');
     haptic([10, 20]);
-    showToast(`Day ${daily.nextStreak} reward: +${daily.reward} coins`);
+    showToast(`Day ${daily.nextStreak} reward: +${daily.reward} coins${bonusText}`);
   }
 
   // ---------------------------------------------------------------------
@@ -2013,6 +2689,10 @@
       playSound('ui');
       requestUndo();
     });
+    els.btnDrill.addEventListener('click', () => {
+      playSound('ui');
+      setDrillMode(!drillMode);
+    });
     els.btnExtraHole.addEventListener('click', () => {
       playSound('ui');
       requestExtraHole();
@@ -2021,6 +2701,20 @@
       playSound('ui');
       requestShuffle();
     });
+    if (els.btnShopMenu) {
+      els.btnShopMenu.addEventListener('click', (event) => {
+        event.stopPropagation();
+        playSound('ui');
+        openShop();
+      });
+    }
+    if (els.btnShopHud) {
+      els.btnShopHud.addEventListener('click', (event) => {
+        event.stopPropagation();
+        playSound('ui');
+        openShop();
+      });
+    }
 
     els.modalOverlay.addEventListener('click', (event) => {
       if (event.target === els.modalOverlay) dismissModal();
@@ -2048,6 +2742,10 @@
         if (modalState.dismissible) dismissModal();
         return;
       }
+      if (drillMode) {
+        setDrillMode(false);
+        return;
+      }
       if (currentScreen === 'game' && session && !session.won && !session.failed) {
         openPause();
       } else if (currentScreen === 'levels') {
@@ -2068,12 +2766,25 @@
   function init() {
     fitStage();
     bindEvents();
-    Ads.initialize().catch(() => {});
+    saveProgress();
+    applyRemoveAds();
+    try {
+      Ads.initialize().catch(() => {});
+      if (IAP) {
+        IAP.initialize().catch(() => {});
+        restoreIapEntitlements().catch(() => {});
+      }
+    } catch (error) {
+      console.warn('[PinGlass] Optional ad/IAP setup failed.', error);
+    }
     refreshMenu();
     setScreen('menu');
     fitStage();
     if (Ads.isDemo()) {
       console.info('[PinGlass] Running with DEMO ad placeholders. No ad network is connected.');
+    }
+    if (IAP && IAP.isDemo()) {
+      console.info('[PinGlass] Coin Shop is in DEMO IAP mode. No real money is charged.');
     }
   }
 

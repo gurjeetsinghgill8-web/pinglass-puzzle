@@ -158,11 +158,11 @@ test('a box completing out of order lets the next toolbox open without skipping 
   assert.deepEqual(active.map((box) => box.color), ['coral', 'coral']);
 });
 
-test('filling the dock fails the level and a 6th rewarded hole gives one more slot', () => {
+test('filling the 4-hole dock fails the level and the 5th rewarded hole adds one slot', () => {
   const level = makeLevel(
     ['coral', 'lime'],
     [
-      ['teal', 'teal', 'teal', 'teal'],
+      ['teal', 'teal', 'teal'],
       ['teal', 'teal', 'teal']
     ]
   );
@@ -176,29 +176,29 @@ test('filling the dock fails the level and a 6th rewarded hole gives one more sl
     state = result.state;
   }
   assert.equal(state.dock.length, 4);
-  assert.equal(result.status, 'playing');
-  result = L.applyMove(ctx, state, tealIndices[4]);
   assert.equal(result.status, 'failed');
-  assert.equal(result.state.dock.length, 5);
-  assert.equal(L.applyMove(ctx, result.state, tealIndices[5]), null);
+  assert.equal(result.failReason, 'dock');
+  assert.equal(L.failReasonFor(ctx, state), 'dock');
+  assert.equal(L.applyMove(ctx, state, tealIndices[4]), null);
 
-  let spacious = L.freshState(ctx, { capacity: 6 });
-  for (const index of tealIndices.slice(0, 5)) {
+  let spacious = L.freshState(ctx, { capacity: 5 });
+  for (const index of tealIndices.slice(0, 4)) {
     result = L.applyMove(ctx, spacious, index);
     assert.ok(result);
     spacious = result.state;
   }
-  assert.equal(spacious.dock.length, 5);
+  assert.equal(spacious.dock.length, 4);
   assert.equal(L.statusFor(ctx, spacious), 'playing');
-  result = L.applyMove(ctx, spacious, tealIndices[5]);
+  result = L.applyMove(ctx, spacious, tealIndices[4]);
   assert.equal(result.status, 'failed');
+  assert.equal(result.state.dock.length, 5);
 });
 
 test('a move that clears the board wins even when it fills the last dock hole', () => {
   const ctx = L.buildLevel(makeLevel(
     ['coral', 'lime'],
     [
-      ['teal', 'teal', 'teal', 'teal'],
+      ['teal', 'teal', 'teal'],
       ['teal']
     ]
   ));
@@ -211,9 +211,193 @@ test('a move that clears the board wins even when it fills the last dock hole', 
     state = result.state;
   }
   assert.equal(L.allScrewsRemoved(state.removed), true);
-  assert.equal(state.dock.length, 5);
+  assert.equal(state.dock.length, 4);
   assert.equal(L.statusFor(ctx, state), 'won');
   assert.equal(result.status, 'won');
+});
+
+test('ice bolts stay blocked until enough other moves thaw them', () => {
+  const level = makeLevel(['coral'], [['coral', 'coral', 'coral']]);
+  level.plates[0].screws[0].ice = 2;
+  const ctx = L.buildLevel(level);
+  let state = L.freshState(ctx);
+
+  assert.equal(ctx.screws[0].ice, 2);
+  assert.equal(L.getIceLeft(ctx, 0, state), 2);
+  assert.equal(L.isExposed(ctx, 0, state), false);
+  assert.equal(L.isMoveBlockedReason(ctx, state, 0), 'ice');
+  assert.equal(L.applyMove(ctx, state, 0), null);
+
+  let result = L.applyMove(ctx, state, 1);
+  assert.ok(result);
+  state = result.state;
+  assert.equal(state.iceLeft[0], 1);
+  assert.equal(state.moveCount, 1);
+  assert.equal(L.isExposed(ctx, 0, state), false);
+
+  result = L.applyMove(ctx, state, 2);
+  assert.ok(result);
+  state = result.state;
+  assert.equal(state.iceLeft[0], 0);
+  assert.equal(L.isMoveBlockedReason(ctx, state, 0), null);
+  assert.equal(L.isExposed(ctx, 0, state), true);
+
+  result = L.applyMove(ctx, state, 0);
+  assert.ok(result);
+  assert.equal(result.status, 'won');
+});
+
+test('a locked bolt waits for its key bolt; mystery flags survive buildLevel', () => {
+  const level = makeLevel(['coral', 'lime'], [
+    ['coral', 'coral', 'coral'],
+    ['lime', 'lime', 'lime']
+  ]);
+  level.plates[1].screws[1].lockedBy = 0;
+  level.plates[1].screws[0].mystery = true;
+  const ctx = L.buildLevel(level);
+  let state = L.freshState(ctx);
+
+  assert.equal(ctx.screws[3].mystery, true);
+  assert.deepEqual(ctx.covers[4], []);
+  assert.equal(L.isExposed(ctx, 4, state), false);
+  assert.equal(L.isMoveBlockedReason(ctx, state, 4), 'locked');
+  assert.equal(L.applyMove(ctx, state, 4), null);
+
+  let result = L.applyMove(ctx, state, 0);
+  assert.ok(result);
+  state = result.state;
+  assert.equal(L.isMoveBlockedReason(ctx, state, 4), null);
+  assert.equal(L.isExposed(ctx, 4, state), true);
+
+  result = L.applyMove(ctx, state, 4);
+  assert.ok(result);
+  assert.equal(result.state.removed[4], 1);
+});
+
+test('a bomb countdown fails the attempt and Revive adds five moves to it', () => {
+  const level = makeLevel(['coral'], [['coral', 'coral', 'coral']]);
+  level.plates[0].screws[0].bombLimit = 2;
+  const ctx = L.buildLevel(level);
+  let state = L.freshState(ctx);
+
+  let result = L.applyMove(ctx, state, 1);
+  assert.ok(result);
+  assert.equal(result.status, 'playing');
+  state = result.state;
+
+  result = L.applyMove(ctx, state, 2);
+  assert.ok(result);
+  assert.equal(result.status, 'failed');
+  assert.equal(result.failReason, 'bomb');
+  assert.equal(L.failReasonFor(ctx, result.state), 'bomb');
+  assert.equal(L.applyMove(ctx, result.state, 0), null);
+
+  const revived = L.reviveState(ctx, result.state);
+  assert.equal(revived.bombBonus, L.REVIVE_BOMB_MOVES);
+  assert.equal(L.bombLimitFor(ctx.screws[0], revived), 7);
+  assert.equal(L.statusFor(ctx, revived), 'playing');
+
+  result = L.applyMove(ctx, revived, 0);
+  assert.ok(result);
+  assert.equal(result.status, 'won');
+});
+
+test('Revive moves up to three docked bolts into matching boxes instead of discarding them', () => {
+  const ctx = L.buildLevel(makeLevel(
+    ['coral', 'lime', 'teal', 'teal'],
+    [
+      ['teal', 'teal', 'teal'],
+      ['teal', 'teal', 'teal'],
+      ['coral', 'coral', 'coral'],
+      ['lime', 'lime', 'lime']
+    ]
+  ));
+  let state = L.freshState(ctx);
+  let result = null;
+  for (const index of [0, 1, 2, 3]) {
+    result = L.applyMove(ctx, state, index);
+    assert.ok(result);
+    state = result.state;
+  }
+  assert.equal(result.status, 'failed');
+  assert.equal(result.failReason, 'dock');
+  assert.deepEqual(state.dock, ['teal', 'teal', 'teal', 'teal']);
+
+  const revived = L.reviveState(ctx, state);
+  assert.deepEqual(revived.dock, ['teal'], 'Revive should clear three of the four docked bolts');
+  assert.equal(revived.boxCounts[2], 3, 'The three cleared teal bolts belong in the first teal toolbox');
+  // Every removed teal bolt is still accounted for: 3 in a box + 1 in the dock.
+  assert.equal(revived.boxCounts.reduce((sum, count) => sum + count, 0) + revived.dock.length, 4);
+  assert.equal(L.statusFor(ctx, revived), 'playing');
+
+  let next = revived;
+  for (const index of [4, 5, 6, 7, 8, 9, 10, 11]) {
+    const step = L.applyMove(ctx, next, index);
+    assert.ok(step, `Post-revive move ${index} should be legal`);
+    next = step.state;
+  }
+  assert.equal(L.statusFor(ctx, next), 'won');
+  assert.deepEqual(Array.from(next.boxCounts), [3, 3, 3, 3]);
+  assert.deepEqual(next.dock, []);
+});
+
+test('Revive on shipped Level 3 still finishes with every toolbox complete', () => {
+  const level = LEVEL_DATA.levels.find((item) => item.id === 3);
+  const ctx = L.buildLevel(level);
+  let state = L.freshState(ctx);
+  // The reported repro: the four initially exposed pink bolts fill the dock.
+  for (const index of [3, 4, 6, 11]) {
+    const result = L.applyMove(ctx, state, index);
+    assert.ok(result);
+    state = result.state;
+  }
+  assert.equal(L.statusFor(ctx, state), 'failed');
+  assert.equal(L.failReasonFor(ctx, state), 'dock');
+
+  const revived = L.reviveState(ctx, state);
+  assert.equal(L.statusFor(ctx, revived), 'playing');
+  // No bolt may vanish: removed bolts = box counts + docked bolts.
+  const removedCount = Array.from(revived.removed).filter(Boolean).length;
+  const accounted = Array.from(revived.boxCounts).reduce((sum, count) => sum + count, 0) + revived.dock.length;
+  assert.equal(accounted, removedCount, 'Revive must not discard any bolt');
+
+  const solved = L.solve(ctx, revived, { nodeLimit: 300000, timeLimitMs: 30000 });
+  assert.equal(solved.found, true, 'A revived attempt must still be winnable');
+  let next = revived;
+  for (const index of solved.solution) {
+    const result = L.applyMove(ctx, next, index);
+    assert.ok(result);
+    next = result.state;
+  }
+  assert.equal(L.statusFor(ctx, next), 'won');
+  assert.ok(
+    Array.from(next.boxCounts).every((count) => count === 3),
+    'A win must never be awarded while a toolbox is unfinished'
+  );
+  assert.deepEqual(next.dock, []);
+});
+
+test('Drill sends an exposed bolt into a future matching toolbox and skips the dock', () => {
+  const level = makeLevel(['coral', 'lime', 'teal'], [
+    ['coral', 'coral', 'coral'],
+    ['lime', 'lime', 'lime'],
+    ['teal', 'teal', 'teal']
+  ]);
+  const ctx = L.buildLevel(level);
+  const state = L.freshState(ctx);
+  assert.deepEqual(L.activeBoxIndices(ctx, state), [0, 1]);
+  assert.equal(ctx.boxQueue[2], 'teal');
+
+  const result = L.applyDrill(ctx, state, 6);
+  assert.ok(result);
+  assert.equal(result.drilled, true);
+  assert.equal(result.destination, 'box');
+  assert.equal(result.boxIndex, 2);
+  assert.equal(result.color, 'teal');
+  assert.equal(result.state.removed[6], 1);
+  assert.equal(result.state.boxCounts[2], 1);
+  assert.deepEqual(result.state.dock, []);
+  assert.equal(result.state.moveCount, 1);
 });
 
 test('solver finds a valid no-ad path for every shipped level', () => {
@@ -221,8 +405,11 @@ test('solver finds a valid no-ad path for every shipped level', () => {
     const ctx = L.buildLevel(level);
     const initial = L.freshState(ctx);
     const solved = L.solve(ctx, initial, {
-      nodeLimit: 500000,
-      timeLimitMs: 8000
+      // L65/L96/L107 are the hardest solver proofs (up to ~140k nodes). Give
+      // the release gate generous headroom so a loaded CI runner or local
+      // Chrome QA run cannot turn a valid solution into a false failure.
+      nodeLimit: 1000000,
+      timeLimitMs: 30000
     });
     assert.equal(solved.found, true, `Level ${level.id} (${level.name}) must be solvable`);
     assert.equal(solved.solution.length, ctx.screws.length, `Level ${level.id}: solution should use every bolt`);
@@ -238,7 +425,7 @@ test('solver finds a valid no-ad path for every shipped level', () => {
 });
 
 test('every shipped level follows the new level curve and validation rules', () => {
-  assert.ok(LEVEL_DATA.levels.length >= 100, 'The release set needs 100+ levels');
+  assert.equal(LEVEL_DATA.levels.length, 120, 'The release set must contain exactly 120 levels');
   assert.equal(LEVEL_DATA.version, 2);
   const ids = new Set();
   for (const level of LEVEL_DATA.levels) {
@@ -251,12 +438,31 @@ test('every shipped level follows the new level curve and validation rules', () 
     assert.ok(ctx.screws.length >= 9, `Level ${level.id} should have enough bolts`);
     assert.ok(level.boxQueue.length >= level.colors.length, `Level ${level.id}: need one box per colour`);
 
-    if (level.id <= 3) {
+    if (level.id <= 2) {
       assert.equal(level.colors.length, 2, `Level ${level.id} should use 2 colours`);
-    } else if (level.id <= 10) {
-      assert.ok(level.colors.length >= 3 && level.colors.length <= 4, `Level ${level.id} should use 3-4 colours`);
+    } else if (level.id <= 4) {
+      assert.equal(level.colors.length, 3, `Level ${level.id} should use 3 colours`);
+    } else if (level.id <= 8) {
+      assert.equal(level.colors.length, 4, `Level ${level.id} should use 4 colours`);
+    } else if (level.id <= 45) {
+      assert.equal(level.colors.length, 5, `Level ${level.id} should use 5 colours`);
     } else {
-      assert.ok(level.colors.length <= 6, `Level ${level.id} should use at most 6 colours`);
+      assert.equal(level.colors.length, 6, `Level ${level.id} should use 6 colours`);
+    }
+
+    const difficulty = level.id % 10 === 0 ? 'boss' : level.id % 5 === 0 ? 'hard' : 'normal';
+    assert.equal(level.difficulty, difficulty, `Level ${level.id}: wrong difficulty tag`);
+    const hasIce = ctx.screws.some((screw) => screw.ice > 0);
+    const hasMystery = ctx.screws.some((screw) => screw.mystery);
+    const hasLock = ctx.screws.some((screw) => screw.lockedBy != null);
+    const hasBomb = ctx.screws.some((screw) => screw.bombLimit != null);
+    assert.equal(hasIce, level.id >= 6, `Level ${level.id}: ice unlock curve mismatch`);
+    assert.equal(hasMystery, level.id >= 12, `Level ${level.id}: mystery unlock curve mismatch`);
+    assert.equal(hasLock, level.id >= 20, `Level ${level.id}: lock unlock curve mismatch`);
+    if (level.id >= 30 && level.id <= 70) {
+      assert.equal(hasBomb, difficulty !== 'normal', `Level ${level.id}: bomb unlock curve mismatch`);
+    } else {
+      assert.equal(hasBomb, level.id >= 71, `Level ${level.id}: bomb unlock curve mismatch`);
     }
 
     const used = new Set(ctx.screws.map((screw) => screw.color));

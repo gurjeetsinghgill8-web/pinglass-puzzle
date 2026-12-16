@@ -8,9 +8,9 @@
   },
   "scripts": {
     "serve": "node tools/serve.mjs",
-    "test": "node --test tools/logic.test.cjs",
+    "test": "node --test tools/logic.test.cjs tools/store-iap.test.cjs",
     "validate": "node tools/validate-levels.mjs",
-    "check": "node --test tools/logic.test.cjs && node tools/validate-levels.mjs",
+    "check": "node --test tools/logic.test.cjs tools/store-iap.test.cjs && node tools/validate-levels.mjs",
     "qa:browser": "node tools/browser-qa.mjs",
     "levels:generate": "node tools/generate-levels.mjs",
     "build:admob": "esbuild src/native-admob.js --bundle --format=iife --target=es2020 --minify --outfile=game/js/native-admob.bundle.js",

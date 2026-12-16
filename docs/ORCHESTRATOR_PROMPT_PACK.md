@@ -1,6 +1,6 @@
 # Orchestrator Prompt Pack — PinGlass `v1.1` Realism & Physics Upgrade
 
-> **Status (16 Dec 2026):** Prompts 1–5 are complete. `npm run check` passes 15/15 tests and 120/120 levels, `npm run qa:browser` passes 12/12 flows, store screenshots were regenerated, and the debug APK + production-signed AAB are in the GitHub pre-release [`preview-v1.0.0-physics`](https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-physics). `main` and `gh-pages` are updated. Real-device testing is still the owner's next step.
+> **Historical (physics preview, 16 Dec 2026).** Prompts 1–5 were completed for the physics preview. The current build supersedes it with the v2.0 difficulty/economy upgrade (see [`DIFFICULTY_PROMPT_PACK.md`](DIFFICULTY_PROMPT_PACK.md)): 24 tests, 26 browser flows, 8 screenshots, pre-release [`preview-v1.0.0-economy`](https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-economy), and updated `main`/`gh-pages`. Real-device testing, billing and live ads are still pending.
 
 Use these **5 small, sequential prompts** in your free coding AI tool. Run them **one by one in order** against `C:\PlayStore_Game_1`, and after each prompt verify the listed check before moving to the next. Once all 5 are done, come back here so I can run the full QA audit, rebuild the APK/AAB, and push to GitHub.
 

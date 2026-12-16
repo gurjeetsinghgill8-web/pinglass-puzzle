@@ -40,6 +40,7 @@ if (isNative && AdsBridge) {
   let initPromise = null;
   let bannerShown = false;
   let bannerListenerAttached = false;
+  let adsRemoved = false;
 
   function updateBannerHeight(height) {
     const value = Math.max(0, Number(height) || 0);
@@ -82,6 +83,10 @@ if (isNative && AdsBridge) {
         console.warn('[BoltJamAds] AdMob could not initialize.', error);
         sdkReady = false;
         return false;
+      } finally {
+        // A transient failure (offline cold start, consent not ready yet) must
+        // not poison the whole session: let the next ad request retry.
+        if (!sdkReady) initPromise = null;
       }
     })();
 
@@ -89,7 +94,7 @@ if (isNative && AdsBridge) {
   }
 
   async function showBannerInternal() {
-    if (!sdkReady || bannerShown) return bannerShown;
+    if (adsRemoved || !sdkReady || bannerShown) return bannerShown;
     try {
       await AdMob.showBanner({
         adId: TEST_AD_IDS.banner,
@@ -106,9 +111,29 @@ if (isNative && AdsBridge) {
     }
   }
 
+  async function hideBannerInternal() {
+    bannerShown = false;
+    updateBannerHeight(0);
+    try {
+      await AdMob.hideBanner();
+    } catch (error) {
+      console.warn('[BoltJamAds] Banner could not be hidden.', error);
+    }
+  }
+
+  async function setAdsRemoved(removed) {
+    adsRemoved = !!removed;
+    if (adsRemoved) {
+      await hideBannerInternal();
+    } else if (sdkReady) {
+      await showBannerInternal();
+    }
+    return adsRemoved;
+  }
+
   async function initialize() {
     const ready = await ensureReady();
-    if (ready) await showBannerInternal();
+    if (ready && !adsRemoved) await showBannerInternal();
     return ready;
   }
 
@@ -131,6 +156,7 @@ if (isNative && AdsBridge) {
   }
 
   async function showInterstitial(reason) {
+    if (adsRemoved) return false;
     const ready = await ensureReady();
     if (!ready) return false;
     try {
@@ -166,7 +192,8 @@ if (isNative && AdsBridge) {
     initialize,
     showRewarded,
     showInterstitial,
-    showPrivacyOptions
+    showPrivacyOptions,
+    setAdsRemoved
   });
   AdsBridge.setMode('native');
   console.info('[BoltJamAds] Native AdMob bridge ready with Google TEST ad units.');

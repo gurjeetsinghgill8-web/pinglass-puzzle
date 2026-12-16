@@ -2,7 +2,7 @@
 
 **Date:** 16 December 2026  
 **Project:** `C:\PlayStore_Game_1`  
-**Current status:** Capacitor 9 Android project synced with the AdMob 9.0.1 plugin. `npm run check` passes 15/15 tests + 120/120 levels; `npm run qa:browser` passes 12/12 flows. **Local `assembleDebug` and `bundleRelease` succeeded on 16 Dec 2026** using the portable JDK 21 + Android SDK in `C:\AndroidDev` and the production release keystore. The AAB passes `jarsigner` verification. The debug APK + AAB are attached to the GitHub pre-release `preview-v1.0.0-physics`; `main` and `gh-pages` are pushed. No real-device test yet.
+**Current status (16 Dec 2026):** The v2.0 difficulty/economy build is complete and released as pre-release **`preview-v1.0.0-economy`**. `npm run check` passes **24/24 tests + 120/120 levels**; `npm run qa:browser` passes **26/26 flows** (exit 0); the debug APK and production-signed AAB were rebuilt from this tree and verified (signatures, embedded v2 assets, sizes/hashes). `main`, the `gh-pages` site + `/play/` demo, and the GitHub pre-release were updated. Real-device testing, live AdMob IDs, Play Billing and Play Console upload are still pending.
 
 ---
 
@@ -43,14 +43,16 @@ npm run serve
 
 Open <http://127.0.0.1:4173/game/> in Chrome or Edge. The root URL also redirects there. `START_GAME.bat` opens the same server.
 
-- `npm run check` runs the 15 logic/physics tests and solver-validates all 120 shipped levels.
+- `npm run check` runs **24 tests** (21 logic/physics + 3 IAP-bridge tests) and solver-validates all 120 shipped levels (about 20s on an idle machine; the per-level solver cap is 30s because L65/L96/L107 need up to ~140k nodes).
 - `npm run build:admob` rebuilds `game/js/native-admob.bundle.js` from `src/native-admob.js`.
 - The browser build keeps the clearly-labelled **DEMO** ad placeholders. The native bundle detects a non-native platform and does nothing.
-- Level generation: `npm run levels:generate` (about 42 minutes for all 120 levels after the 52px spacing + circle-coverage rules).
+- Level generation: `npm run levels:generate` (about 25+ minutes for all 120 levels after the 52px spacing + circle-coverage rules; runtime varies with machine load).
 
-### Automatically verified browser flows (Chrome, 15 Dec 2026)
+### Automatically verified browser flows (Chrome, 16 Dec 2026 v2)
 
-With `npm run serve` running, `npm run qa:browser` runs the committed test script `tools/browser-qa.mjs`. It passed 12/12 flows on 16 Dec 2026: daily reward claim and save; undo then rewarded undo refill; rewarded extra hole; covered-bolt blocked feedback; two-bolt plate hinge swing with the remaining bolt head staying fixed; shuffle; 2× coins via rewarded demo ad; interstitial only after the third win; first-run tutorial + Level 1 hand; dock-full revive then extra hole; 120-level select; Share. Set `CHROME_PATH` when Chrome is not in the default Windows path.
+With `npm run serve` running, `npm run qa:browser` runs the committed test script `tools/browser-qa.mjs`. It passed **26/26 flows** (exit 0) on the v2 release tree: daily reward + day-7 bonus; persistent undo + ad refill; Extra Hole 4+1; Coin Shop purchase; demo IAP confirmation/cancel; Remove Forced Ads hides banners; Drill; ice/locked/mystery/bomb interactions + mystery reveal; bomb-fail revive +5; covered bolt; hinge swing; shuffle; 2× win coins; interstitial after third win; tutorial; new-player default save; v1→v2 migration; 4/4 dock fail + ad revive + Extra Hole → 1/5; coin-paid revive and streak restore; difficulty ribbons; Share. Set `CHROME_PATH` when Chrome is not in the default Windows path.
+
+The Drill flow now waits for the 290ms bolt-exit animation to detach the DOM node (a fixed 450ms sleep was flaky under load). The unit suite also covers the Revive colour-accounting regression (L3 and a custom fixture) and the IAP bridge's fail-closed verification contract.
 
 ---
 
@@ -94,14 +96,14 @@ Artifacts:
 - Debug APK: `android\app\build\outputs\apk\debug\app-debug.apk`
 - Release AAB: `android\app\build\outputs\bundle\release\app-release.aab`
 
-Both tasks succeeded on 16 Dec 2026 (`BUILD SUCCESSFUL in 3m 31s`; 272 tasks, most up-to-date). Final artifacts:
- 
-- **Debug APK:** 26,895,941 bytes; package `com.gurjeetgill.pinglass`, versionCode 1, versionName 1.0.0, target SDK 37, label PinGlass; AdMob/VIBRATE/Ad Services permissions present; v2 debug signature verified with `apksigner`.
-- **Release AAB:** 16,761,517 bytes; signed with the production key `CN=Gurjeet Singh Gill`. `jarsigner -verify` reports **jar verified** (self-signed certificate warning is expected for an Android signing key). The archive contains the new `physics.js`, `vendor/matter.min.js`, regenerated `levels.js`, and updated `app.js`; hashes match the tested web sources.
+Both tasks succeeded on 16 Dec 2026 for the v2.0 build (`BUILD SUCCESSFUL`; the final incremental rebuild took 20s after the first 3m 25s build). Final v2 artifacts:
+
+- **Debug APK:** 26,986,919 bytes; SHA-256 `8E39BD660DBD40B53BD4B6FA450A0EE7CED279EDBBC80FE90C072623413B37D6`; package `com.gurjeetgill.pinglass`, versionCode 1, versionName 1.0.0, target SDK 37, label PinGlass; AdMob/VIBRATE/Ad Services permissions present; debug signature verified with `apksigner` v2.
+- **Release AAB:** 16,783,831 bytes; SHA-256 `1BC03C8C5FA9230114686B36BC03F8B2F99536B4E90B2823EF7A48EE5500EBA6`; signed with the production key `CN=Gurjeet Singh Gill`. `jarsigner -verify` reports **jar verified** (self-signed certificate warning is expected for an Android signing key). The archive contains the v2 assets (`logic.js`, `app.js` with the Revive fix, `levels.js`, `store-iap.js`, `native-admob.bundle.js`, 120-level set); embedded hashes match the tested web sources.
 
 The AAB still uses Google **test** AdMob IDs, so it is for Internal/Closed Testing only — not a Play production upload.
 
-Current copies are in `builds/` (`pinglass-debug-v1.0.0.apk`, `pinglass-release-v1.0.0-signed.aab`) with sizes, SHA-256 hashes and warnings in `builds/README.md`. The binaries are git-ignored; their README is tracked. Release assets: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-physics>.
+Current copies are in `builds/` (`pinglass-debug-v1.0.0.apk`, `pinglass-release-v1.0.0-signed.aab`) with sizes, SHA-256 hashes and warnings in `builds/README.md`. The binaries are git-ignored; their README is tracked. Release assets: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-economy>.
 
 ### 3.3 Android Studio option
 
@@ -173,9 +175,9 @@ Release signing secrets are required only for release builds:
 
 - Public repo: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle>; remote `origin` is configured; `main` tracks `origin/main`.
 - Four GitHub Actions signing secrets are configured (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`).
-- `gh-pages` hosts the website + playable demo (`store/site/` at root, `game/` under `play/`) via GitHub Pages: <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/> and <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/play/>.
-- Pre-release `preview-v1.0.0-physics` carries the 16 Dec debug APK and signed AAB: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-physics>.
-- Pushing `main` triggers the debug-APK workflow. A tag starting with `v` would trigger the signed-AAB workflow; use this deliberately so versioning stays consistent.
+- `gh-pages` hosts the website + playable demo (`store/site/` at root, `game/` under `play/`) via GitHub Pages: <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/> and <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/play/>. Updated for v2 on 16 Dec 2026.
+- Pre-release `preview-v1.0.0-economy` carries the v2 debug APK and signed AAB: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-economy>. The earlier `preview-v1.0.0-physics` release remains available for history.
+- Pushing `main` triggers the debug-APK workflow. A tag starting with `v` would trigger the signed-AAB workflow; use this deliberately so versioning stays consistent. The `preview-*` tags used for pre-releases do not trigger it.
 
 ### Production signing keystore (already created; back up)
 
@@ -215,14 +217,15 @@ The workflow includes a fallback SDK package name (`platforms;android-37`). GitH
 
 - [x] App identity is PinGlass / `com.gurjeetgill.pinglass`; package path, strings, and Capacitor config are aligned. Confirm final name approval separately.
 - [ ] Set a deliberate unique `versionCode` and release `versionName` in `android/app/build.gradle` (currently 1 / 1.0.0) before any Play upload.
-- [x] Web gates pass: 15/15 logic/physics tests, 120/120 solver validation, 12/12 local Chrome flows, and 12/12 flows against the deployed Pages demo.
-- [ ] Install the 16 Dec debug APK on a real phone and check physics feel/performance, touch, readability, late-level difficulty, and safe areas.
+- [x] Local v2 gates pass: **24/24 tests**, 120/120 solver validation, **26/26** local Chrome flows (exit 0); deployed Pages demo and v2 APK/AAB updated on 16 Dec 2026.
+- [ ] Install the v2 debug APK on a real phone and check physics feel/performance, touch, readability, late-level difficulty, and safe areas.
 - [ ] Test UMP consent, test banner, test rewarded/interstitial and the native privacy-options form on a real device.
-- [x] Regenerate the six 1080×1920 store screenshots after the physics/UI update (16 Dec 2026).
+- [x] Regenerate the **eight** 1080×1920 v2 store screenshots (4+1 dock, obstacles, Shop, HARD/SUPER HARD, win/fail) on 16 Dec 2026.
 - [ ] Complete icon/feature graphic final art and review store listing copy with the final name.
 - [x] Privacy policy and site are hosted on GitHub Pages; complete Play Data Safety and keep `app-ads.txt` until a real AdMob publisher ID is available.
 - [x] Production keystore created and backed up outside the repo; four GitHub signing secrets configured.
-- [x] GitHub Actions debug workflow verified; `preview-v1.0.0-physics` pre-release built locally and uploaded with the production-signed AAB.
+- [x] GitHub Actions debug workflow verified historically (run `49734481975` on the pre-v2 commit); v2 was built and released locally. The tag-triggered signed-AAB workflow is still unexercised.
+- [x] v2 pre-release `preview-v1.0.0-economy` built locally and uploaded with the production-signed AAB + debug APK.
 - [ ] Exercise the tag-triggered signed-AAB GitHub Actions workflow before relying on CI for a production build.
 - [ ] Verify the closed-testing requirement (commonly 12 testers opted in for 14 consecutive days for personal accounts created after 13 Nov 2023).
 - [ ] Closed test → production access → staged rollout.
@@ -231,9 +234,12 @@ The workflow includes a fallback SDK package name (`platforms;android-37`). GitH
 
 ## 8. Honest limits of what was verified
 
-- Web: 15/15 logic/physics tests, 120/120 solver validation, 12/12 local Chrome QA flows, and 12/12 Chrome flows against the deployed Pages demo (16 Dec 2026).
-- Android: local `assembleDebug` + `bundleRelease` succeeded with the portable JDK/SDK on 16 Dec 2026. The AAB passes `jarsigner` verification with production certificate `CN=Gurjeet Singh Gill`; the debug APK passes `apksigner` v2 verification. Both archives contain the same new web assets as the tested sources. GitHub Actions debug workflow run `49734481975` succeeded.
-- Pre-release `preview-v1.0.0-physics` has the debug APK and signed AAB; direct links were checked (HTTP 200, correct byte sizes). The `gh-pages` site and `/play/` demo were redeployed and passed the 12-flow browser QA.
+- Web (v2 release tree, 16 Dec 2026): **24/24 tests**, 120/120 solver validation, **26/26** local Chrome QA flows (exit 0). The deployed Pages demo and the v2 APK/AAB correspond to this tree.
+- Android: local `assembleDebug` + `bundleRelease` succeeded with the portable JDK/SDK on 16 Dec 2026. The AAB passes `jarsigner` verification with production certificate `CN=Gurjeet Singh Gill`; the debug APK passes `apksigner` v2 verification. Both archives contain the same v2 web assets as the tested sources (`logic.js`, `app.js`, `levels.js`, `store-iap.js`, native bundle). GitHub Actions debug workflow run `49734481975` passed on the earlier pre-v2 commit; v2 was verified locally.
+- Pre-release `preview-v1.0.0-economy` has the v2 debug APK and signed AAB; direct links and deployed Pages assets are checked after upload. The `gh-pages` site and `/play/` demo were redeployed for v2.
+- **Audit fixes included in this build:** Revive no longer discards docked bolts (it credits them to matching boxes; L3/L30 repros now finish with every box at 3 and dock empty); IAP bridge grants/restores only on explicit `verified: true`; solver test/validator time limit raised to 30s per level (L65/L96/L107 need up to ~140k nodes and the 8s cap was flaky); HUD shop is disabled during the fail transition and closing the shop restores the fail modal; fail-modal copy adapts to a 5-hole dock; reset preserves Remove Forced Ads; corrupt v2 saves fall back to v1; native ad init retries after a transient failure.
 - **Not verified:** real phone install/launch, native test ads/UMP/privacy form, banner overlap on real screens, physics performance on a physical device, the tag-triggered signed-AAB CI workflow, Play Console upload/closed test, and production ad IDs.
-- The current AAB is signed with the production release key but still uses Google **test** AdMob IDs; it is for Internal/Closed Testing only.
+- The current AAB is signed with the production release key but still uses Google **test** AdMob IDs and `versionCode 1`; it is for Internal/Closed Testing only.
+- **Billing:** Play Billing is not connected; real-money packs are demo-only in the browser and unavailable natively. `07-shop` screenshot shows the demo store.
+- **Difficulty:** audited numbers are below the PRD target (14–32/120 in-band depending on band definition; 76/120 at 0% random-tap wins); human playtesting and a tuning decision are still required.
 - No earnings exist; no real ads are live.
