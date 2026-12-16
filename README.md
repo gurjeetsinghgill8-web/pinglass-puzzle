@@ -60,6 +60,8 @@ Verified locally:
 - Revive regression fixed and verified: Level 3 and Level 30 dock-fail → Revive → completion ends with every toolbox at 3 and dock empty; no bolt is discarded.
 - Debug APK + production-signed AAB rebuilt; signatures verified; embedded v2 assets hashed to match the tested sources.
 - `main` committed/pushed; `gh-pages` site + `/play/` demo redeployed; GitHub pre-release `preview-v1.0.0-economy` published with both binaries.
+- Remote checks: release APK/AAB downloaded and SHA-256 matched (`8E39BD…`, `1BC03C…`); the live `/play/` demo passed **26/26** Chrome flows; deployed `app.js`, `levels.js`, `logic.js` and `store-iap.js` hashes match local.
+- CI run `49756793757` (v2 push) passed web tests + debug APK; the signed-release job was skipped as expected; Pages run `49756886500` succeeded. The tag-triggered signed-AAB CI path is still unexercised.
 
 Not verified / still pending:
 - Real-phone install, touch feel, physics performance, level fairness/difficulty playtest, safe areas.

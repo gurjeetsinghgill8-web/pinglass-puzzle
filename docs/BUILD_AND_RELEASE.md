@@ -52,7 +52,7 @@ Open <http://127.0.0.1:4173/game/> in Chrome or Edge. The root URL also redirect
 
 With `npm run serve` running, `npm run qa:browser` runs the committed test script `tools/browser-qa.mjs`. It passed **26/26 flows** (exit 0) on the v2 release tree: daily reward + day-7 bonus; persistent undo + ad refill; Extra Hole 4+1; Coin Shop purchase; demo IAP confirmation/cancel; Remove Forced Ads hides banners; Drill; ice/locked/mystery/bomb interactions + mystery reveal; bomb-fail revive +5; covered bolt; hinge swing; shuffle; 2× win coins; interstitial after third win; tutorial; new-player default save; v1→v2 migration; 4/4 dock fail + ad revive + Extra Hole → 1/5; coin-paid revive and streak restore; difficulty ribbons; Share. Set `CHROME_PATH` when Chrome is not in the default Windows path.
 
-The Drill flow now waits for the 290ms bolt-exit animation to detach the DOM node (a fixed 450ms sleep was flaky under load). The unit suite also covers the Revive colour-accounting regression (L3 and a custom fixture) and the IAP bridge's fail-closed verification contract.
+The Drill flow now waits for the 290ms bolt-exit animation to detach the DOM node (a fixed 450ms sleep was flaky under load). The unit suite also covers the Revive colour-accounting regression (L3 and a custom fixture) and the IAP bridge's fail-closed verification contract. The same 26 flows were also run against the deployed Pages demo (`/play/`) and passed **26/26**.
 
 ---
 
@@ -175,9 +175,9 @@ Release signing secrets are required only for release builds:
 
 - Public repo: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle>; remote `origin` is configured; `main` tracks `origin/main`.
 - Four GitHub Actions signing secrets are configured (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`).
-- `gh-pages` hosts the website + playable demo (`store/site/` at root, `game/` under `play/`) via GitHub Pages: <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/> and <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/play/>. Updated for v2 on 16 Dec 2026.
-- Pre-release `preview-v1.0.0-economy` carries the v2 debug APK and signed AAB: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-economy>. The earlier `preview-v1.0.0-physics` release remains available for history.
-- Pushing `main` triggers the debug-APK workflow. A tag starting with `v` would trigger the signed-AAB workflow; use this deliberately so versioning stays consistent. The `preview-*` tags used for pre-releases do not trigger it.
+- `gh-pages` hosts the website + playable demo (`store/site/` at root, `game/` under `play/`) via GitHub Pages: <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/> and <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/play/>. Updated for v2 on 16 Dec 2026 in commit `5a07ef8`; Pages run `49756886500` succeeded. The deployed `/play/` demo passed all 26 Chrome flows, and deployed `app.js`, `levels.js`, `logic.js`, `store-iap.js` hashes match the local tested tree.
+- Pre-release `preview-v1.0.0-economy` carries the v2 debug APK and signed AAB: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-economy>. Tag points at `28c2ec2`. Release assets were downloaded from GitHub and SHA-256 matched. The earlier `preview-v1.0.0-physics` release remains available for history.
+- Push of `main` (`28c2ec2`) triggered Android build run **`49756793757`**: web tests and the debug APK job passed; the signed-release job was skipped as expected for a non-`v*` tag. A tag starting with `v` would trigger the signed-AAB workflow; use this deliberately so versioning stays consistent. The `preview-*` tags used for pre-releases do not trigger it.
 
 ### Production signing keystore (already created; back up)
 
@@ -209,7 +209,7 @@ Use a path relative to `android/` or an absolute path. `.gitignore` blocks `keys
 
 If a release run fails at **Check signing secrets**, add the four secrets. That error is deliberate and prevents an unsigned AAB from being published.
 
-The workflow includes a fallback SDK package name (`platforms;android-37`). GitHub Actions run `49734481975` (push of `24b159b` on 16 Dec 2026) completed successfully: the web-tests job passed, the debug APK job passed, and the signed-release job was skipped as expected for a non-tag push. The tag-triggered signed-release workflow was not exercised.
+The workflow includes a fallback SDK package name (`platforms;android-37`). GitHub Actions runs `49734481975` (pre-v2) and **`49756793757`** (v2 push `28c2ec2`, 16 Dec 2026) completed successfully: web tests and debug APK jobs passed, and the signed-release job was skipped as expected for non-`v*` pushes. The tag-triggered signed-release workflow was not exercised. A follow-up docs push after the v2 run may create one more docs-only debug run.
 
 ---
 
@@ -236,7 +236,8 @@ The workflow includes a fallback SDK package name (`platforms;android-37`). GitH
 
 - Web (v2 release tree, 16 Dec 2026): **24/24 tests**, 120/120 solver validation, **26/26** local Chrome QA flows (exit 0). The deployed Pages demo and the v2 APK/AAB correspond to this tree.
 - Android: local `assembleDebug` + `bundleRelease` succeeded with the portable JDK/SDK on 16 Dec 2026. The AAB passes `jarsigner` verification with production certificate `CN=Gurjeet Singh Gill`; the debug APK passes `apksigner` v2 verification. Both archives contain the same v2 web assets as the tested sources (`logic.js`, `app.js`, `levels.js`, `store-iap.js`, native bundle). GitHub Actions debug workflow run `49734481975` passed on the earlier pre-v2 commit; v2 was verified locally.
-- Pre-release `preview-v1.0.0-economy` has the v2 debug APK and signed AAB; direct links and deployed Pages assets are checked after upload. The `gh-pages` site and `/play/` demo were redeployed for v2.
+- Pre-release `preview-v1.0.0-economy` has the v2 debug APK and signed AAB; both were downloaded from GitHub and SHA-256 matched (`8E39BD…` / `1BC03C…`). The `gh-pages` site and `/play/` demo were redeployed for v2 (commit `5a07ef8`, Pages run `49756886500`); deployed JS hashes match local and the live `/play/` demo passed **26/26** Chrome QA flows.
+- CI run `49756793757` (v2 main push) passed web tests + debug APK; signed-release job skipped (non-`v*`). The tag-triggered signed-AAB workflow remains unexercised.
 - **Audit fixes included in this build:** Revive no longer discards docked bolts (it credits them to matching boxes; L3/L30 repros now finish with every box at 3 and dock empty); IAP bridge grants/restores only on explicit `verified: true`; solver test/validator time limit raised to 30s per level (L65/L96/L107 need up to ~140k nodes and the 8s cap was flaky); HUD shop is disabled during the fail transition and closing the shop restores the fail modal; fail-modal copy adapts to a 5-hole dock; reset preserves Remove Forced Ads; corrupt v2 saves fall back to v1; native ad init retries after a transient failure.
 - **Not verified:** real phone install/launch, native test ads/UMP/privacy form, banner overlap on real screens, physics performance on a physical device, the tag-triggered signed-AAB CI workflow, Play Console upload/closed test, and production ad IDs.
 - The current AAB is signed with the production release key but still uses Google **test** AdMob IDs and `versionCode 1`; it is for Internal/Closed Testing only.
