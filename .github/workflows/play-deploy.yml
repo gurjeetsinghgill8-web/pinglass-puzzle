@@ -1,0 +1,127 @@
+name: Google Play Auto-Deploy (Reusable)
+
+# Reusable 1-click Play Store uploader for PinGlass and future Capacitor games.
+# Prerequisites (one-time per game + one-time Play Console Service Account):
+#   1. Create the app manually once in Google Play Console and upload the first AAB.
+#   2. Add GitHub secrets:
+#        - ANDROID_KEYSTORE_BASE64
+#        - ANDROID_KEYSTORE_PASSWORD
+#        - ANDROID_KEY_ALIAS
+#        - ANDROID_KEY_PASSWORD
+#        - GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
+#   3. Trigger this workflow manually (or push a release tag like `play-v1.0.1`).
+
+on:
+  push:
+    tags: ['play-v*']
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Google Play track"
+        required: true
+        default: internal
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+      release_status:
+        description: "Release status on Play Console"
+        required: true
+        default: draft
+        type: choice
+        options:
+          - draft
+          - completed
+          - halted
+          - inProgress
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish:
+    name: Test, Sign AAB & Push to Google Play
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK platform and build tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platform-tools" "build-tools;37.0.0" "platforms;android-37.0" || \
+            sdkmanager --install "platform-tools" "platforms;android-37"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check secrets & read package ID from capacitor.config.json
+        id: meta
+        run: |
+          set -euo pipefail
+          if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ] || [ -z "${ANDROID_KEYSTORE_PASSWORD:-}" ] || [ -z "${ANDROID_KEY_ALIAS:-}" ] || [ -z "${ANDROID_KEY_PASSWORD:-}" ]; then
+            echo "::error::Missing Android signing secrets."
+            exit 1
+          fi
+          if [ -z "${GOOGLE_PLAY_SERVICE_ACCOUNT_JSON:-}" ]; then
+            echo "::error::Missing GOOGLE_PLAY_SERVICE_ACCOUNT_JSON secret. See docs/PLAY_CONSOLE_ONE_TIME_AND_AUTO_PUBLISH.md."
+            exit 1
+          fi
+          PKG=$(node -e "console.log(require('./capacitor.config.json').appId)")
+          echo "package_name=$PKG" >> "$GITHUB_OUTPUT"
+          echo "Detected package_name=$PKG"
+
+      - name: Install web dependencies & verify tests/levels
+        run: |
+          npm ci
+          npm run build:admob
+          npm run check
+          npx cap sync android
+
+      - name: Decode keystore & build signed AAB
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+        run: |
+          set -euo pipefail
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          cd android
+          chmod +x ./gradlew
+          ./gradlew bundleRelease --no-daemon
+
+      - name: Upload AAB artifact backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: play-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish AAB to Google Play Console
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ steps.meta.outputs.package_name }}
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: ${{ inputs.track || 'internal' }}
+          status: ${{ inputs.release_status || 'draft' }}
