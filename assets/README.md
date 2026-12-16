@@ -1,4 +1,4 @@
-# BoltJam assets
+# PinGlass assets
 
 **Status:** PinGlass working-brand assets updated for the physics/occlusion build on 16 December 2026 (screenshots regenerated). The name and final art direction are still provisional.
 
@@ -59,6 +59,6 @@ This uses `@capawesome/capacitor-assets` (maintained fork of the old Ionic asset
 
 ## Notes
 
-- The icon and feature graphic are working drafts, not final ASO-approved art. Check the Play Store and trademarks before making "BoltJam" final.
+- The icon and feature graphic are working drafts, not final ASO-approved art. Check the Play Store and trademarks before making "PinGlass" final.
 - The feature graphic says "100+ levels"; the release set currently has 120 solver-checked levels. Update the graphic if the level count or target changes.
 - Do not add copied competitor art or names.

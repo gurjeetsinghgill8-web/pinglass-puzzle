@@ -21,10 +21,11 @@
 | Android project | Capacitor 9.2.0, portrait, `com.gurjeetgill.pinglass`, `@capacitor-community/admob` 9.0.1 + `@capacitor/share` 9.0.2 synced |
 | Android build | **Rebuilt 16 Dec 2026 (physics update)**: `pinglass-debug-v1.0.0.apk` (26,895,941 bytes) and production-signed `pinglass-release-v1.0.0-signed.aab` (16,761,517 bytes, `jarsigner` verified with `CN=Gurjeet Singh Gill`). Both archives contain the new physics/levels assets; AAB still uses Google **test** AdMob IDs |
 | Production keystore | `C:\Users\pc\AndroidKeys\pinglass-release.jks` (alias `pinglass`; credentials in `C:\Users\pc\AndroidKeys\KEYSTORE_BACKUP_INFO.txt`; outside repo) |
+| GitHub release | **Physics preview (pre-release):** `preview-v1.0.0-physics` — debug APK + production-signed AAB, tag commit `24b159b`. URL: `https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-physics` |
 | Build toolchain | Portable JDK 21 and Android SDK in `C:\AndroidDev` (not committed) |
 | AdMob | **Test units only** integrated: native bridge, test App ID, UMP consent flow, banner, rewarded, interstitial, privacy options. Switch to live IDs once AdMob app/units are created |
-| GitHub & CI | Public repo `gurjeetsinghgill8-web/pinglass-puzzle` + 4 signing secrets + GitHub Pages (`store/site/` on `gh-pages`) |
-| Store assets | PinGlass icon (`512×512`), feature graphic (`1024×500`), adaptive icon, splash, and 6 new `1080×1920` screenshots |
+| GitHub & CI | Public repo `gurjeetsinghgill8-web/pinglass-puzzle` + 4 signing secrets + GitHub Pages (`store/site/` + play demo on `gh-pages`, updated 16 Dec 2026) |
+| Store assets | PinGlass icon (`512×512`), feature graphic (`1024×500`), adaptive icon, splash, and 6 regenerated `1080×1920` screenshots (16 Dec 2026) |
 | Privacy site | `store/site/` updated with developer name, email, live URL; deployed to GitHub Pages; `app-ads.txt` needs real AdMob publisher ID |
 
 Local tools on 15 Dec 2026: Node `v24.14.0`, npm `11.9.0`, git `2.53.0`, Chrome and Edge installed. Portable JDK 21.0.13.1 at `C:\AndroidDev\jdk21\jdk-21.0.13.1+2`; Android SDK at `C:\AndroidDev\android-sdk` with platform tools 37.0.3, API platform `android-37.0` and build-tools 37.0.0 (AGP also pulled build-tools 36.0.0 automatically). Local environment helper: `C:\AndroidDev\env.ps1`.
@@ -54,7 +55,7 @@ Local tools on 15 Dec 2026: Node `v24.14.0`, npm `11.9.0`, git `2.53.0`, Chrome 
 - Physics uses layered collision masks computed at board start: plates that overlap in the initial layout are treated as different depth planes and do not collide; non-overlapping plates and the board side walls do collide. Bolt heads are intentionally not physical obstacles, so the deterministic solver remains the single source of truth.
 - Target audience 13+; no accounts, cloud save, analytics SDK, push notifications, timers or lives in v1.0.
 - AdMob uses **Google test App ID and test ad unit IDs only**. Native bridge source: `src/native-admob.js`; bundle: `game/js/native-admob.bundle.js`; build via `npm run build:admob`.
-- Remove Ads is only a "SOON" row in Settings. Share Score / Challenge a Friend is **not implemented yet**.
+- Remove Ads is only a "SOON" row in Settings. Share Score / Challenge a Friend is implemented (native Android share sheet + browser share/clipboard fallback).
 - Android builds use local portable JDK/SDK for verification and GitHub Actions for the owner; no Play Console upload by the AI.
 - Original art/names/sounds only. "BoltJam" is provisional; check Play Store and trademark before launch.
 
@@ -77,15 +78,15 @@ Local tools on 15 Dec 2026: Node `v24.14.0`, npm `11.9.0`, git `2.53.0`, Chrome 
 - Native ad bridge: `src/native-admob.js` → `game/js/native-admob.bundle.js` with esbuild; package script `npm run build:admob`; index loads the bundle after ads.js and before app.js.
 - CSS/UI: game screen has toolbox row, NEXT row, board, 5+1 dock, three boosters and reserved bottom banner area. Native banner height is applied through `--native-banner-height` and the viewport bottom; DOM demo banners are hidden in native builds via `.boltjam-native-ads`.
 - Android:
-  - Capacitor 9.2.0, `android/` generated, portrait, placeholder package ID.
+  - Capacitor 9.2.0, `android/` generated, portrait, package ID `com.gurjeetgill.pinglass`.
   - min/compile/target SDK 26/37/37; AGP 9.4.1, Gradle 9.8.2, JDK 21.
-  - Version code 1, versionName 0.2.0 (needs a deliberate bump before Play upload).
+  - Version code 1, versionName 1.0.0 (needs a deliberate bump before any Play upload).
   - Launcher icon, adaptive icon, splash generated from `assets/` via @capawesome/capacitor-assets 5.0.1.
   - AdMob test App ID in `strings.xml` as `admob_app_id` and manifest meta-data; VIBRATE and INTERNET permissions.
   - Plugin `@capacitor-community/admob` 9.0.1 synced; `admob` test units are in `src/native-admob.js` only.
   - Signing: env vars `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` or `android/keystore.properties`; git-ignored.
   - Local build artifacts: `android/app/build/outputs/apk/debug/app-debug.apk` (26,895,941 bytes) and `android/app/build/outputs/bundle/release/app-release.aab` (16,761,517 bytes). Both rebuilt 16 Dec 2026; release used the production keystore `C:\Users\pc\AndroidKeys\pinglass-release.jks` (alias `pinglass`). Convenience copies and SHA-256 values are in `builds/` (`builds/README.md` tracked; binaries git-ignored).
-- CI: `.github/workflows/android-build.yml` now has a `Build native AdMob bridge` step before tests/cap sync. Workflow still unexecuted on GitHub.
+- CI: `.github/workflows/android-build.yml` now has a `Build native AdMob bridge` step before tests/cap sync. Run `49734481975` (main push, 16 Dec 2026) passed web tests and the debug APK job; the tag-triggered signed-AAB workflow has not been exercised.
 
 ---
 
@@ -96,24 +97,23 @@ Done:
 1. Two open toolboxes + queue + 5-hole dock + auto-fill + fail/win rules.
 2. 120 solver-checked levels following the colour/level-curve plan; 1-layer onboarding levels 1–3.
 3. Coins, daily streak, 2× coins, revive, extra hole, undo, shuffle, haptics, sounds, confetti, tutorial hand, level select.
-4. Android packaging, launcher/splash, local signed debug/release builds (test key), GitHub Actions workflow.
+4. Android packaging, launcher/splash, local signed debug/release builds (production key), GitHub Actions workflow (main debug run passed).
 5. AdMob test plugin/bridge with UMP consent flow, banner, interstitial, rewarded, privacy options; test IDs only.
-6. Logic tests + solver validation + automated browser QA (9 flows); README/PRD/memory updated.
-7. Six new 1080×1920 store screenshots with captions; store listing draft; developer-site gallery.
+6. Logic tests + solver validation + automated browser QA (12 flows); README/PRD/memory updated.
+7. Six regenerated 1080×1920 store screenshots (16 Dec 2026); store listing draft; developer-site gallery.
 8. Committed browser QA script and updated CI workflow steps.
-9. **16 Dec 2026 physics/occlusion upgrade:** Matter.js offline physics, one-pin hinge swing, zero-pin fall/collisions, blocked-bolt shake/flash/clink/toast, 70px touch target, 52px minimum bolt spacing, all 120 levels regenerated, 15 unit tests + 12 browser QA flows passing, Android web assets synced.
+9. **16 Dec 2026 physics/occlusion upgrade:** Matter.js offline physics, one-pin hinge swing, zero-pin fall/collisions, blocked-bolt shake/flash/clink/toast, 70px touch target, 52px minimum bolt spacing, all 120 levels regenerated, 15 unit tests + 12 browser QA flows passing, Android web assets synced, screenshots refreshed, debug APK + production-signed AAB rebuilt and attached to the `preview-v1.0.0-physics` GitHub pre-release, and `main` + `gh-pages` pushed.
 
 Still missing:
 
-1. Final game name and package ID.
-2. Owner's production keystore + GitHub push + actual GitHub Actions run + Play Console setup/closed test.
-3. Real-device test of the Android app, native test ads, UMP privacy form, banner safe-area/edge-to-edge behaviour, and performance.
-4. Share Score / Challenge a Friend (Module 5 growth hook).
-5. Final review of the generated gameplay/store screenshots and listing copy (drafts are in place).
-6. Hosting privacy policy/site and finalizing app-ads.txt with a real AdMob publisher ID.
-7. Higher-level difficulty tuning / human playtest; random-win rate drops sharply from level 71 (6 colours).
-8. Real AdMob account/IDs and switching from test units only **after** owner approval, device testing, privacy/data-safety completion.
-9. Final production `.aab` uploaded to Play. Current AAB is a test-key/placeholder-ID QA build and must not be uploaded.
+1. Confirm final game name and version strategy. Package ID `com.gurjeetgill.pinglass` is set; versionCode 1 / versionName 1.0.0 must be deliberately bumped before any Play upload.
+2. Play Console setup/closed test, plus exercising the tag-triggered signed-AAB GitHub Actions workflow.
+3. Real-device test of the Android app, physics performance, native test ads, UMP privacy form, banner safe-area/edge-to-edge behaviour, and offline behaviour.
+4. Final review/approval of the regenerated screenshots, listing copy, icon and feature graphic.
+5. Finalize `app-ads.txt` with a real AdMob publisher ID; complete Data Safety and content rating.
+6. Higher-level difficulty tuning / human playtest; random-win rates remain low in the 6-colour set.
+7. Real AdMob account/IDs and switching from test units only **after** owner approval, device testing, privacy/data-safety completion.
+8. Final production `.aab` uploaded to Play. Current AAB is production-signed but uses test ads and is a pre-release QA build.
 
 ---
 
@@ -139,12 +139,12 @@ Still missing:
 
 ## 6. Pending owner inputs
 
-1. Final game name and final package ID. Current `com.yourstudio.boltjam` is a placeholder and must not be uploaded.
+1. Confirm the final game name. Package ID `com.gurjeetgill.pinglass` is already configured and must not be changed after a Play upload.
 2. Play Console account type and creation date.
 3. Google Play developer display name and support email.
 4. AdMob account/App ID and three live ad unit IDs (only when ready; never share passwords).
-5. Public privacy-policy URL and developer website URL.
-6. Production signing keystore creation + secure backup (owner must do it; never commit/send it in chat).
+5. Confirm the GitHub Pages privacy-policy and developer website URLs for the Play listing; publish a real AdMob publisher ID in `app-ads.txt`.
+6. Decide the version bump for the next Play upload (currently `versionCode 1`, `versionName 1.0.0`).
 7. Owner review of the implemented toolbox/dock rule and whether the 6-colour late-game difficulty should be eased.
 8. Human playtest feedback and final visual direction.
 
@@ -152,21 +152,20 @@ Still missing:
 
 ## 7. Next actions, in order
 
-1. Owner: install the rebuilt debug APK on a real phone and review the physics/occlusion upgrade, rules, and difficulty. (APK/AAB in `builds/` are the 16 Dec 2026 physics build.)
-2. Choose final name + package ID; regenerate/relock Android identity, versionCode/versionName.
-3. Create a private GitHub repo; push; run debug workflow; add release signing secrets; run release workflow; confirm CI matches local build.
-4. Real-device check of test ads, UMP consent/privacy options, banner safe area and offline behaviour.
-5. Add Share Score / Challenge a Friend (if desired).
-6. Review the generated store screenshots/listing drafts, update the privacy site, host it, and complete Data Safety/app-ads.txt.
-7. Closed testing (12 testers × 14 days if required); production access; staged rollout.
-8. After owner approval and testing only: replace test App ID/ad unit IDs with owner live IDs and do the final production build.
+1. Owner: install the direct preview debug APK (<https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/download/preview-v1.0.0-physics/pinglass-debug-v1.0.0.apk>) on a real phone and review physics feel/performance, occlusion, rules, and difficulty.
+2. Confirm final name and bump `versionCode`/`versionName` deliberately; then relock the Android build and regenerate release artifacts.
+3. Real-device check of test ads, UMP consent/privacy options, banner safe area, and offline behaviour.
+4. Review the regenerated store screenshots/listing copy and finalize icon/feature art; complete Data Safety and `app-ads.txt`.
+5. Exercise the tag-triggered signed-AAB GitHub Actions workflow after the version bump; confirm CI matches the local release AAB.
+6. Closed testing (12 testers × 14 days if required); production access; staged rollout.
+7. After owner approval and device testing only: replace test App ID/ad unit IDs with owner live IDs and do the final production build.
 
 ---
 
 ## 8. Guardrails
 
 - Do not claim an APK/AAB, device test, Play upload, live AdMob or earnings unless actually verified.
-- The release AAB on disk uses a test-only key and placeholder package ID. Do not upload it to Play.
+- The current pre-release AAB is production-signed but uses Google **test** AdMob IDs and versionCode 1; do not upload it as a production release.
 - Do not sign in to the owner's Google/GitHub/payment accounts or handle passwords/keystore contents in chat.
 - Do not add live ad IDs or remove demo labels from the web/demo build without explicit owner instruction; start with test IDs.
 - Rewarded reward only after plugin-confirmed reward, never on dismiss/cancel.
@@ -182,14 +181,13 @@ Still missing:
 ## 9. Known limitations
 
 - Native ad/UMP/banner behaviour is compiled but not tested on a real device.
-- No final package ID/name; placeholder app ID.
+- Final game name approval pending; package ID is set to `com.gurjeetgill.pinglass`.
 - iOS not set up (Android only).
-- Share Score/challenge not implemented.
-- Store screenshots and a store listing draft exist, but are not final-approved art/copy.
-- Difficulty is not human-playtested; level 71+ random-play win rates remain low (0.03–0.05 in the late set). Solver guarantees a no-ad solution but not fun/readability.
-- Plate physics is visual/tactile only: overlapping plates at spawn never collide, bolt heads are not obstacles, and the deterministic solver (not the physics engine) still guarantees solvability.
-- GitHub Actions workflow not yet executed on GitHub.
-- The local builds verified on this PC used a test keystore. The production keystore does not exist yet.
+- Store screenshots were regenerated on 16 Dec 2026, but store listing copy/art are not final-approved.
+- Difficulty is not human-playtested; level 71+ random-play win rates remain low (0.025–0.05 in the late set). Solver guarantees a no-ad solution but not fun/readability.
+- Plate physics is visual/tactile only: overlapping plates at spawn never collide, bolt heads are not obstacles, and the deterministic solver (not the physics engine) still guarantees solvability. Real-device performance/feel is not yet verified.
+- GitHub Actions debug workflow passed on 16 Dec 2026; the tag-triggered signed-release workflow and GitHub-hosted browser QA are not exercised by CI.
+- The 16 Dec builds use the production keystore and the placeholders for live ads remain: Google test AdMob IDs only.
 - Edge-to-edge/safe area/native banner height handling needs a real-device check.
 - Progress is local to the browser/app install; uninstalling/clearing storage erases it.
 - Privacy/data-safety templates contain placeholders and are not legal advice.
@@ -201,3 +199,4 @@ Still missing:
 - **15 Dec 2026 (first pass)** — Audited and retired old Nutsprout. Created `C:\PlayStore_Game_1`, ported reusable code/tools/privacy drafts, deleted old product docs/branding and old folder. Wrote upgrade plan/PRD/build docs. Added Capacitor 9 Android project, icon/splash, signing hooks, CI workflow, initial git commit. Tests passed on the old 24-level prototype.
 - **15 Dec 2026 (continued autonomous implementation)** — Implemented new PRD rules and UI: 2 open toolboxes, queue preview, 5-hole dock + locked 6th slot, auto-fill, win/fail, 120 generated levels, coins, daily streak, undo/shuffle boosters, revive, extra hole, 2× coins, confetti, haptics, tutorial hand and level select. Replaced tests (11 passing) and solver validation (120/120). Downloaded portable JDK 21 + Android SDK to `C:\AndroidDev`, generated a test keystore and verified `assembleDebug` + `bundleRelease` successfully. Added AdMob 9.0.1, test App ID/ad units, UMP consent, banner/rewarded/interstitial/privacy bridge, esbuild script and CI build step. Browser QA flows passed. Local git commits updated for the later work; no remote yet.
 - **16 Dec 2026 (realism and physics upgrade)** — Replaced centre-point occlusion with exact circle-vs-rounded-rect occlusion (`BOLT_OCCLUSION_RADIUS = 26`) in runtime/solver/generator. Added pinned offline Matter.js 0.20.0 (`game/js/vendor/matter.min.js`), `game/js/physics.js`, 1-pin hinge/0-pin gravity plates, collision filtering, wall collisions and collision SFX. Board DOM now places bolts as siblings of plates with correct z-order; covered bolts stay tappable and give shake + blocking plate flash + clink + toast; 70px touch targets. Regenerated 120 levels with 52px minimum bolt spacing and solver verification (all 71–120 have non-zero random-play rates). `npm run check` 15/15; `npm run qa:browser` 12/12; `npm run android:sync` completed; debug APK and production-signed AAB rebuilt on 16 Dec 2026 and archives verified to contain the new assets.
+- **16 Dec 2026 (release finish)** — Added a live hinge browser test (12th flow), regenerated screenshots, pushed `24b159b` to `main`, updated and pushed `gh-pages` (`7f310db`) with the physics demo, and published the `preview-v1.0.0-physics` pre-release with the debug APK + signed AAB and verified direct download links. GitHub Actions run `49734481975` passed web tests and the debug APK job; the GitHub Pages deployment succeeded and the deployed play demo passed all 12 browser flows. Docs, store listing drafts, and build hashes updated.

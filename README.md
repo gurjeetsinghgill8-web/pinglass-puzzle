@@ -4,6 +4,7 @@
 **Package ID:** `com.gurjeetgill.pinglass` (`versionCode 1`, `versionName 1.0.0`)  
 **Repository:** `https://github.com/gurjeetsinghgill8-web/pinglass-puzzle`  
 **Website & Privacy Policy:** `https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/`  
+**Physics preview release:** `https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-physics`  
 **Status date:** 16 December 2026 (offline physics + occlusion upgrade)
 
 ---
@@ -34,8 +35,9 @@ Open <http://127.0.0.1:4173/game/> in Chrome or Edge, or double-click `START_GAM
 
 ## 3. Ready-to-use local builds
 
-- Debug APK (install on phone): `builds/pinglass-debug-v1.0.0.apk`
-- Production-signed Release AAB (Play Console Internal/Closed Testing): `builds/pinglass-release-v1.0.0-signed.aab`
+- **Direct debug APK (install on phone):** <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/download/preview-v1.0.0-physics/pinglass-debug-v1.0.0.apk>
+- **Signed release AAB (Play Console Internal/Closed Testing):** <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/download/preview-v1.0.0-physics/pinglass-release-v1.0.0-signed.aab>
+- Local copies: `builds/pinglass-debug-v1.0.0.apk` and `builds/pinglass-release-v1.0.0-signed.aab`
 - Production keystore (outside repo — back up safely!): `C:\Users\pc\AndroidKeys\pinglass-release.jks`
 
 **Build note (16 Dec 2026):** both binaries in `builds/` were rebuilt from the final tested web build with the offline physics, circle-occlusion, and regenerated levels. The APK is debug-signed; the AAB is signed with your production release key. Both archives were checked to contain `physics.js`, `vendor/matter.min.js`, the new `levels.js`, and the updated `app.js`.

@@ -272,7 +272,17 @@ await test('a two-bolt plate swings on its last bolt without moving the bolt hea
   }, hinge);
   const before = await read();
   await page.evaluate((index) => document.querySelector(`#board .screw[data-screw="${index}"]`).click(), hinge.screw);
-  await new Promise((r) => setTimeout(r, 950));
+  try {
+    await page.waitForFunction(({ plate, beforeAngle }) => {
+      const el = document.querySelector(`#board .plate[data-plate="${plate}"]`);
+      if (!el) return false;
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+      const angle = (Math.atan2(matrix.b, matrix.a) * 180) / Math.PI;
+      return Math.abs(angle - beforeAngle) >= 4;
+    }, { timeout: 5000, polling: 50 }, { plate: hinge.plate, beforeAngle: before.angle });
+  } catch (error) {
+    // Fall through and report the measured angle below for a useful failure.
+  }
   const after = await read();
   if (!before.physics || !after.physics) throw new Error('Physics should be active on Level 1');
   if (after.screwCount !== before.screwCount - 1) throw new Error('Hinge bolt was not removed');

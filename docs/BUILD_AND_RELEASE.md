@@ -1,8 +1,8 @@
 # Build and Release — Android packaging + GitHub Actions
 
-**Date:** 15 December 2026  
+**Date:** 16 December 2026  
 **Project:** `C:\PlayStore_Game_1`  
-**Current status:** Capacitor 9 Android project synced with the AdMob 9.0.1 plugin. Browser tests + browser QA pass. **Local `assembleDebug` and `bundleRelease` succeeded** using the portable JDK 21 + Android SDK in `C:\AndroidDev` and a **test-only** keystore. GitHub Actions is ready but has not been run. No real-device test yet.
+**Current status:** Capacitor 9 Android project synced with the AdMob 9.0.1 plugin. `npm run check` passes 15/15 tests + 120/120 levels; `npm run qa:browser` passes 12/12 flows. **Local `assembleDebug` and `bundleRelease` succeeded on 16 Dec 2026** using the portable JDK 21 + Android SDK in `C:\AndroidDev` and the production release keystore. The AAB passes `jarsigner` verification. The debug APK + AAB are attached to the GitHub pre-release `preview-v1.0.0-physics`; `main` and `gh-pages` are pushed. No real-device test yet.
 
 ---
 
@@ -12,8 +12,8 @@
 |---|---|
 | Capacitor | 9.2.0 (`@capacitor/core`, `@capacitor/android`, `@capacitor/cli`) |
 | Android project | `android/` (generated with `npx cap add android`) |
-| App name | `BoltJam` |
-| Placeholder package ID | `com.yourstudio.boltjam` — **not final** |
+| App name | `PinGlass` |
+| Package ID | `com.gurjeetgill.pinglass` (`versionCode 1`, `versionName 1.0.0`) |
 | Web directory | `game/` |
 | min / target / compile SDK | 26 / 37 / 37 |
 | Android Gradle Plugin | 9.4.1 |
@@ -27,7 +27,7 @@
 
 The app is synced with `npx cap sync android`. Copied web files are generated output and are git-ignored by the Android template.
 
-**Do not upload the app with `com.yourstudio.boltjam`.** Choose final identity first. A package ID cannot be changed after a Play upload.
+The current binaries use Google **test** AdMob IDs and are pre-release QA builds. Do not switch to live AdMob IDs or promote to production without owner approval, a deliberate version bump, and real-device testing.
 
 ---
 
@@ -43,14 +43,14 @@ npm run serve
 
 Open <http://127.0.0.1:4173/game/> in Chrome or Edge. The root URL also redirects there. `START_GAME.bat` opens the same server.
 
-- `npm run check` runs the 11 logic tests and solver-validates all 120 shipped levels.
+- `npm run check` runs the 15 logic/physics tests and solver-validates all 120 shipped levels.
 - `npm run build:admob` rebuilds `game/js/native-admob.bundle.js` from `src/native-admob.js`.
 - The browser build keeps the clearly-labelled **DEMO** ad placeholders. The native bundle detects a non-native platform and does nothing.
-- Level generation: `npm run levels:generate` (about 5 minutes for all 120 levels).
+- Level generation: `npm run levels:generate` (about 42 minutes for all 120 levels after the 52px spacing + circle-coverage rules).
 
 ### Automatically verified browser flows (Chrome, 15 Dec 2026)
 
-With `npm run serve` running, `npm run qa:browser` runs the committed test script `tools/browser-qa.mjs`. It passed: daily reward claim and save; undo then rewarded undo refill; rewarded extra hole; shuffle; 2× coins via rewarded demo ad; interstitial only after the third win; first-run tutorial + Level 1 hand; dock-full revive then extra hole; 120-level select. Set `CHROME_PATH` when Chrome is not in the default Windows path.
+With `npm run serve` running, `npm run qa:browser` runs the committed test script `tools/browser-qa.mjs`. It passed 12/12 flows on 16 Dec 2026: daily reward claim and save; undo then rewarded undo refill; rewarded extra hole; covered-bolt blocked feedback; two-bolt plate hinge swing with the remaining bolt head staying fixed; shuffle; 2× coins via rewarded demo ad; interstitial only after the third win; first-run tutorial + Level 1 hand; dock-full revive then extra hole; 120-level select; Share. Set `CHROME_PATH` when Chrome is not in the default Windows path.
 
 ---
 
@@ -64,7 +64,8 @@ With `npm run serve` running, `npm run qa:browser` runs the committed test scrip
   - platform `android-37.0`
   - build-tools 37.0.0 (AGP also auto-installed build-tools 36.0.0)
 - Environment helper: `C:\AndroidDev\env.ps1`
-- Test-only signing key: `C:\AndroidDev\boltjam-test-release.jks` (alias `boltjam-test`; its password is not stored in this repo) — **never use for Play**.
+- Production signing key: `C:\Users\pc\AndroidKeys\pinglass-release.jks` (alias `pinglass`; credentials in `C:\Users\pc\AndroidKeys\KEYSTORE_BACKUP_INFO.txt`, outside the repo).
+- Historical test-only key: `C:\AndroidDev\boltjam-test-release.jks` (alias `boltjam-test`) — not used for the 16 Dec 2026 artifacts and **never for Play**.
 
 These tools are outside the repo and are not required for normal web changes.
 
@@ -75,34 +76,32 @@ These tools are outside the repo and are not required for normal web changes.
 cd C:\PlayStore_Game_1
 npm ci
 npm run android:sync          # builds ad bridge + npx cap sync android
+
+# Load the four ANDROID_KEYSTORE_* variables from the owner's backup info.
+# Never commit the file or print the passwords.
+$info = Get-Content "$env:USERPROFILE\AndroidKeys\KEYSTORE_BACKUP_INFO.txt"
+$env:ANDROID_KEYSTORE_PATH = (($info | Where-Object { $_ -match '^Keystore Path:' }) -replace '^Keystore Path:\s*','').Trim()
+$env:ANDROID_KEY_ALIAS = (($info | Where-Object { $_ -match '^Alias:' }) -replace '^Alias:\s*','').Trim()
+$env:ANDROID_KEYSTORE_PASSWORD = (($info | Where-Object { $_ -match '^Store Password:' }) -replace '^Store Password:\s*','').Trim()
+$env:ANDROID_KEY_PASSWORD = (($info | Where-Object { $_ -match '^Key Password:' }) -replace '^Key Password:\s*','').Trim()
+
 cd android
-.\gradlew.bat assembleDebug
+.\gradlew.bat assembleDebug bundleRelease
 ```
 
-Debug APK: `android\app\build\outputs\apk\debug\app-debug.apk`.
+Artifacts:
 
-Signed release AAB with the **test** keystore (QA only):
+- Debug APK: `android\app\build\outputs\apk\debug\app-debug.apk`
+- Release AAB: `android\app\build\outputs\bundle\release\app-release.aab`
 
-```powershell
-. 'C:\AndroidDev\env.ps1'
-$env:ANDROID_KEYSTORE_PATH = 'C:\AndroidDev\boltjam-test-release.jks'
-$env:ANDROID_KEYSTORE_PASSWORD = '<your-test-key-password>'
-$env:ANDROID_KEY_ALIAS = 'boltjam-test'
-$env:ANDROID_KEY_PASSWORD = '<your-test-key-password>'
-cd C:\PlayStore_Game_1\android
-.\gradlew.bat bundleRelease
-```
+Both tasks succeeded on 16 Dec 2026 (`BUILD SUCCESSFUL in 3m 31s`; 272 tasks, most up-to-date). Final artifacts:
+ 
+- **Debug APK:** 26,895,941 bytes; package `com.gurjeetgill.pinglass`, versionCode 1, versionName 1.0.0, target SDK 37, label PinGlass; AdMob/VIBRATE/Ad Services permissions present; v2 debug signature verified with `apksigner`.
+- **Release AAB:** 16,761,517 bytes; signed with the production key `CN=Gurjeet Singh Gill`. `jarsigner -verify` reports **jar verified** (self-signed certificate warning is expected for an Android signing key). The archive contains the new `physics.js`, `vendor/matter.min.js`, regenerated `levels.js`, and updated `app.js`; hashes match the tested web sources.
 
-Release AAB: `android\app\build\outputs\bundle\release\app-release.aab`.
+The AAB still uses Google **test** AdMob IDs, so it is for Internal/Closed Testing only — not a Play production upload.
 
-Both tasks were confirmed successful on 15 Dec 2026. The first debug build took about 16 minutes because it downloaded Gradle/dependencies; a later release build took about 7 minutes. The final combined rebuild after adding the AdMob plugin and the new game build also succeeded (`BUILD SUCCESSFUL`, 211 tasks, 16m53s). Final artifacts at the time of writing:
-
-- Debug APK: ~27.0 MB, package `com.yourstudio.boltjam`, versionCode 1, versionName 0.2.0, target SDK 37, label BoltJam, AdMob/VIBRATE/Ad Services permissions present.
-- Release AAB: ~16.7 MB. `jarsigner -verify` reports **jar verified**; the certificate owner is `CN=BoltJam Test` — a test key. The AAB contains the updated `app.js` and `native-admob.bundle.js` assets.
-
-The AAB is signed with a test key and uses the placeholder package ID — it is a QA artifact, **not** a Play upload.
-
-Convenience QA copies are in `builds/` (`boltjam-debug-v0.2.0-qa.apk`, `boltjam-release-v0.2.0-TEST-KEY-QA-ONLY.aab`) with sizes, SHA-256 hashes and warnings in `builds/README.md`. The binaries are git-ignored; their README is tracked.
+Current copies are in `builds/` (`pinglass-debug-v1.0.0.apk`, `pinglass-release-v1.0.0-signed.aab`) with sizes, SHA-256 hashes and warnings in `builds/README.md`. The binaries are git-ignored; their README is tracked. Release assets: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-physics>.
 
 ### 3.3 Android Studio option
 
@@ -159,7 +158,7 @@ Workflow: `.github/workflows/android-build.yml`
 | Tag starting with `v` (e.g. `v1.0.0`) | Same checks, then builds and uploads a **signed release AAB** |
 | Manual run → **Run workflow** | Choose `debug` or `release` |
 
-Artifacts appear on the workflow run page: `boltjam-debug-apk` or `boltjam-release-aab`. The workflow **does not upload to Google Play**; the owner downloads the `.aab` and uploads it in Play Console.
+Artifacts appear on the workflow run page: `pinglass-debug-apk` or `pinglass-release-aab`. The workflow **does not upload to Google Play**; the owner downloads the `.aab` and uploads it in Play Console.
 
 Release signing secrets are required only for release builds:
 
@@ -170,45 +169,28 @@ Release signing secrets are required only for release builds:
 | `ANDROID_KEY_ALIAS` | key alias |
 | `ANDROID_KEY_PASSWORD` | key password |
 
-### One-time GitHub setup
+### Current GitHub state (16 Dec 2026)
 
-1. Create a new **private** GitHub repository.
-2. This folder has a local Git repo on `main`. Commit all latest work, then:
-   ```powershell
-   git remote add origin https://github.com/<your-account>/<repo>.git
-   git push -u origin main
-   ```
-3. Add the four signing secrets (release only).
-4. Run the workflow manually with `debug`, then `release` after secrets are added.
+- Public repo: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle>; remote `origin` is configured; `main` tracks `origin/main`.
+- Four GitHub Actions signing secrets are configured (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`).
+- `gh-pages` hosts the website + playable demo (`store/site/` at root, `game/` under `play/`) via GitHub Pages: <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/> and <https://gurjeetsinghgill8-web.github.io/pinglass-puzzle/play/>.
+- Pre-release `preview-v1.0.0-physics` carries the 16 Dec debug APK and signed AAB: <https://github.com/gurjeetsinghgill8-web/pinglass-puzzle/releases/tag/preview-v1.0.0-physics>.
+- Pushing `main` triggers the debug-APK workflow. A tag starting with `v` would trigger the signed-AAB workflow; use this deliberately so versioning stays consistent.
 
-### Create the production signing keystore (owner must do this)
+### Production signing keystore (already created; back up)
 
-Use JDK 21's `keytool`:
-
-```powershell
-keytool -genkeypair -v -keystore "$env:USERPROFILE\AndroidKeys\boltjam-release.jks" -alias boltjam -keyalg RSA -keysize 2048 -validity 10000
-```
-
-- Use a strong password and store it in a password manager.
-- Back up the `.jks` and passwords immediately to an encrypted drive. If lost, the Play app can never be updated.
-- Never commit the keystore; never paste it or passwords into chat.
-
-Base64-encode it for GitHub on your PC:
-
-```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\AndroidKeys\boltjam-release.jks")) > "$env:USERPROFILE\boltjam-keystore.b64"
-```
-
-Paste the content of `boltjam-keystore.b64` into `ANDROID_KEYSTORE_BASE64`, then delete the temporary `.b64` file.
+- Keystore: `C:\Users\pc\AndroidKeys\pinglass-release.jks` (alias `pinglass`).
+- Backup info + passwords: `C:\Users\pc\AndroidKeys\KEYSTORE_BACKUP_INFO.txt` (outside the repo; never commit or paste into chat).
+- The production keystore is already configured in GitHub Actions secrets.
 
 ### Local signing file (optional; never commit)
 
 `android/app/build.gradle` reads env vars first, then `android/keystore.properties`:
 
 ```properties
-storeFile=../path/to/boltjam-release.jks
+storeFile=../path/to/pinglass-release.jks
 storePassword=...
-keyAlias=boltjam
+keyAlias=pinglass
 keyPassword=...
 ```
 
@@ -225,21 +207,23 @@ Use a path relative to `android/` or an absolute path. `.gitignore` blocks `keys
 
 If a release run fails at **Check signing secrets**, add the four secrets. That error is deliberate and prevents an unsigned AAB from being published.
 
-The workflow includes a fallback SDK package name (`platforms;android-37`) and was locally validated only through the equivalent Gradle tasks, not through GitHub itself.
+The workflow includes a fallback SDK package name (`platforms;android-37`). GitHub Actions run `49734481975` (push of `24b159b` on 16 Dec 2026) completed successfully: the web-tests job passed, the debug APK job passed, and the signed-release job was skipped as expected for a non-tag push. The tag-triggered signed-release workflow was not exercised.
 
 ---
 
 ## 7. Before the first Play upload
 
-- [ ] Replace the placeholder name/package ID. Update `capacitor.config.json`, Android namespace/applicationId/Java package path, strings, and re-run `npm run android:sync`.
-- [ ] Set a deliberate unique `versionCode` and release `versionName` in `android/app/build.gradle` (currently 1 / 0.2.0).
-- [ ] Run the web QA, then install the debug APK on a real phone and check touch, readability, late-level difficulty, safe areas and performance.
+- [x] App identity is PinGlass / `com.gurjeetgill.pinglass`; package path, strings, and Capacitor config are aligned. Confirm final name approval separately.
+- [ ] Set a deliberate unique `versionCode` and release `versionName` in `android/app/build.gradle` (currently 1 / 1.0.0) before any Play upload.
+- [x] Web gates pass: 15/15 logic/physics tests, 120/120 solver validation, 12/12 local Chrome flows, and 12/12 flows against the deployed Pages demo.
+- [ ] Install the 16 Dec debug APK on a real phone and check physics feel/performance, touch, readability, late-level difficulty, and safe areas.
 - [ ] Test UMP consent, test banner, test rewarded/interstitial and the native privacy-options form on a real device.
-- [ ] Review the six new 1080×1920 store screenshots in `assets/screenshots/`; regenerate them if the UI changes.
-- [ ] Complete icon/feature graphic final art and store listing copy with the final name.
-- [ ] Host the privacy policy and app-ads.txt, complete Play Data Safety and content rating.
-- [ ] Create and back up the owner's production keystore; add GitHub secrets.
-- [ ] Run GitHub Actions debug and release; verify the release AAB is signed with the owner's key.
+- [x] Regenerate the six 1080×1920 store screenshots after the physics/UI update (16 Dec 2026).
+- [ ] Complete icon/feature graphic final art and review store listing copy with the final name.
+- [x] Privacy policy and site are hosted on GitHub Pages; complete Play Data Safety and keep `app-ads.txt` until a real AdMob publisher ID is available.
+- [x] Production keystore created and backed up outside the repo; four GitHub signing secrets configured.
+- [x] GitHub Actions debug workflow verified; `preview-v1.0.0-physics` pre-release built locally and uploaded with the production-signed AAB.
+- [ ] Exercise the tag-triggered signed-AAB GitHub Actions workflow before relying on CI for a production build.
 - [ ] Verify the closed-testing requirement (commonly 12 testers opted in for 14 consecutive days for personal accounts created after 13 Nov 2023).
 - [ ] Closed test → production access → staged rollout.
 
@@ -247,8 +231,9 @@ The workflow includes a fallback SDK package name (`platforms;android-37`) and w
 
 ## 8. Honest limits of what was verified
 
-- Web: 11/11 logic tests, 120/120 solver validation, automated Chrome QA flows.
-- Android: local `assembleDebug` and `bundleRelease` succeeded with the portable JDK/SDK and a test keystore; the final rebuild after adding AdMob also succeeded. AAB signature verification reports a valid signature from the test-only certificate.
-- **Not verified:** GitHub Actions run, real phone install/launch, native test ads/UMP/privacy form, banner overlap on real screens, production signing, Play Console upload/closed test.
-- The AAB currently on disk is a QA build with a test-only key and placeholder package ID.
+- Web: 15/15 logic/physics tests, 120/120 solver validation, 12/12 local Chrome QA flows, and 12/12 Chrome flows against the deployed Pages demo (16 Dec 2026).
+- Android: local `assembleDebug` + `bundleRelease` succeeded with the portable JDK/SDK on 16 Dec 2026. The AAB passes `jarsigner` verification with production certificate `CN=Gurjeet Singh Gill`; the debug APK passes `apksigner` v2 verification. Both archives contain the same new web assets as the tested sources. GitHub Actions debug workflow run `49734481975` succeeded.
+- Pre-release `preview-v1.0.0-physics` has the debug APK and signed AAB; direct links were checked (HTTP 200, correct byte sizes). The `gh-pages` site and `/play/` demo were redeployed and passed the 12-flow browser QA.
+- **Not verified:** real phone install/launch, native test ads/UMP/privacy form, banner overlap on real screens, physics performance on a physical device, the tag-triggered signed-AAB CI workflow, Play Console upload/closed test, and production ad IDs.
+- The current AAB is signed with the production release key but still uses Google **test** AdMob IDs; it is for Internal/Closed Testing only.
 - No earnings exist; no real ads are live.
