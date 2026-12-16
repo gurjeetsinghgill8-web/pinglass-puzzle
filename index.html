@@ -41,6 +41,9 @@
     .lead { color: var(--muted); font-size: clamp(18px, 2.2vw, 22px); max-width: 34rem; margin: 0 0 28px; }
     .coming { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: rgba(255, 212, 99, 0.12); border: 1px solid rgba(255, 212, 99, 0.34); color: #ffeab1; font-weight: 800; }
     .coming-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 14px var(--gold); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+    .demo-link { color: #d9e4ff; font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(64, 224, 210, 0.55); padding: 6px 0; }
+    .demo-link:hover { color: #fff; border-bottom-color: var(--teal); }
     .hero-art { position: relative; padding: 24px; border-radius: 34px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)); border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
     .hero-art img { display: block; width: 100%; height: auto; border-radius: 22px; max-height: 520px; object-fit: cover; object-position: top; }
     .hero-art figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center; }
@@ -89,8 +92,11 @@
         <div>
           <div class="eyebrow">A small, satisfying puzzle</div>
           <h1 id="hero-title">Unscrew.<br />Sort.<br /><span>Watch it fall.</span></h1>
-          <p class="lead">PinGlass is a glass-plate screw puzzle. Unscrew bolts, fill matching toolboxes, and keep the five holding holes from overflowing. No timers. Just one more clever move.</p>
-          <div class="coming"><span class="coming-dot" aria-hidden="true"></span> Coming to Google Play</div>
+          <p class="lead">PinGlass is a glass-plate screw puzzle. Unscrew bolts, fill matching toolboxes, and keep the 4+1 holding holes from overflowing. No timers. Just one more clever move.</p>
+          <div class="hero-actions">
+            <div class="coming"><span class="coming-dot" aria-hidden="true"></span> Coming to Google Play</div>
+            <a class="demo-link" href="play/">Play the browser demo →</a>
+          </div>
         </div>
         <figure class="hero-art">
           <img src="feature-graphic.png" alt="PinGlass: Color Screw Puzzle feature graphic" />
@@ -100,56 +106,67 @@
 
       <section class="section" id="how" aria-labelledby="how-title">
         <h2 id="how-title">Easy to learn. Nice to master.</h2>
-        <p>Tap bright bolts, keep an eye on your five holding holes, and use the falling plates to reveal what is underneath.</p>
+        <p>Tap bright bolts, keep an eye on your 4+1 holding holes, and use the falling plates to reveal what is underneath. Every fifth level is HARD and every tenth is SUPER HARD, while ice, mystery, padlock and bomb bolts arrive as you progress.</p>
         <div class="cards">
           <article class="card">
             <div class="num">1</div>
             <h3>Unscrew a visible bolt</h3>
-            <p>Bolts hidden under another plate cannot be tapped until the glass above them falls away.</p>
+            <p>Bolts hidden under another plate stay locked until the glass above them falls away. Ice thaws with each move, padlocks need their key bolt, mystery bolts reveal their colour when uncovered, and bomb bolts must be cleared before their countdown hits zero.</p>
           </article>
           <article class="card">
             <div class="num">2</div>
             <h3>Fill a toolbox with three</h3>
-            <p>Matching bolts go into their toolbox. Three complete it and clear its space for a new colour. If no matching toolbox is open, the bolt waits in one of the five holding holes.</p>
+            <p>Matching bolts go into their toolbox. Three complete it and clear its space for a new colour. If no matching toolbox is open, the bolt waits in one of the four holding holes.</p>
           </article>
           <article class="card">
             <div class="num">3</div>
             <h3>Drop the glass</h3>
-            <p>Every plate you clear reveals more of the puzzle. When everything falls, the level is done.</p>
+            <p>Every plate you clear reveals more of the puzzle. Plates swing on their last bolt and fall under gravity. When everything falls, the level is done.</p>
           </article>
         </div>
         <div class="note">
-          <strong>No pressure.</strong> There are no timers or lives. If your holding holes fill up, you can restart or watch an optional rewarded ad to revive. Other optional rewarded ads give boosters, an extra hole, or double coins. Every level has a solution without ads.
+          <strong>No pressure.</strong> There are no real-time timers or lives. If your holding holes fill up — or a bomb bolt reaches zero — you can revive, unlock the fifth holding hole, or restart. Revive moves up to three docked bolts into their matching toolboxes. Undo, Drill, Shuffle and Extra Hole are persistent boosters; when they run out you can spend coins, visit the Coin Shop, or watch an optional rewarded ad. Every level has a solution without ads.
+        </div>
+        <div class="note">
+          <strong>Preview build.</strong> The browser demo uses clearly labelled DEMO ad placeholders and a DEMO Coin Shop; no real ads are shown and no real money is charged. The Android preview build uses Google test ad units and Play Billing is not connected yet. The Coin Shop screenshot shows that demo store; regenerate it once billing is connected.
         </div>
       </section>
 
       <section class="section" aria-labelledby="look-title">
         <h2 id="look-title">A look inside</h2>
-        <p>Warm glass, bright bolts, two open toolboxes and five holding holes. Here is the new build.</p>
+        <p>Warm glass, bright bolts, two open toolboxes, four holding holes plus one unlockable fifth, and a new obstacle on every few levels. Here is the v2 preview build.</p>
         <div class="gallery">
           <figure>
-            <img src="screenshots/01-home-1080x1920.png" alt="PinGlass home screen with coins, daily reward and Play button" />
-            <figcaption>Home, coins and the daily reward.</figcaption>
+            <img src="screenshots/01-home-1080x1920.png" alt="PinGlass home screen with coins, streak, daily reward and Play button" />
+            <figcaption>Home, coins, streak and the daily reward.</figcaption>
           </figure>
           <figure>
-            <img src="screenshots/02-gameplay-1080x1920.png" alt="PinGlass gameplay with two open toolboxes and a glass plate board" />
-            <figcaption>Two open toolboxes and a NEXT preview.</figcaption>
+            <img src="screenshots/02-gameplay-1080x1920.png" alt="PinGlass gameplay on a HARD level with four holding holes, one locked fifth hole and four boosters" />
+            <figcaption>HARD level: 4+1 holding holes, four persistent boosters and a NEXT preview.</figcaption>
           </figure>
           <figure>
-            <img src="screenshots/03-midgame-1080x1920.png" alt="PinGlass deeper level with five colours and stacked glass plates" />
-            <figcaption>Deeper stacks with up to six colours.</figcaption>
+            <img src="screenshots/03-obstacles-1080x1920.png" alt="PinGlass SUPER HARD level with ice, mystery, padlock and bomb bolts visible" />
+            <figcaption>SUPER HARD: ice, mystery, padlock and bomb bolts together.</figcaption>
           </figure>
           <figure>
-            <img src="screenshots/04-win-1080x1920.png" alt="PinGlass win modal showing coins earned, Challenge a Friend and 2x option" />
+            <img src="screenshots/04-midgame-1080x1920.png" alt="PinGlass mid-game level with plates swinging and falling under physics" />
+            <figcaption>Clear a plate and it swings, then falls under gravity.</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/05-win-1080x1920.png" alt="PinGlass win modal showing coins earned, streak bonus, Challenge a Friend and 2x option" />
             <figcaption>Clear the board, earn coins, challenge friends.</figcaption>
           </figure>
           <figure>
-            <img src="screenshots/05-dock-full-1080x1920.png" alt="PinGlass Dock Full modal with revive and extra-hole options" />
-            <figcaption>Out of space? Revive or unlock a sixth hole.</figcaption>
+            <img src="screenshots/06-dock-full-1080x1920.png" alt="PinGlass Dock Full modal with revive and extra-hole options" />
+            <figcaption>Out of space? Revive or unlock the fifth hole.</figcaption>
           </figure>
           <figure>
-            <img src="screenshots/06-levels-1080x1920.png" alt="PinGlass level select screen showing 120 levels and cleared checkmarks" />
-            <figcaption>120 solver-checked levels.</figcaption>
+            <img src="screenshots/07-shop-1080x1920.png" alt="PinGlass Coin Shop with coin booster bundles and store packs; the demo-store label is visible" />
+            <figcaption>Spend coins on boosters in the Coin Shop (demo store in this preview).</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/08-levels-1080x1920.png" alt="PinGlass level select showing 120 levels with HARD and SUPER HARD ribbons" />
+            <figcaption>120 solver-checked levels, with HARD and SUPER HARD markers.</figcaption>
           </figure>
         </div>
       </section>

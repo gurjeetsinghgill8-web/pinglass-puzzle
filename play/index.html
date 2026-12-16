@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#080d20" />
-  <meta name="description" content="PinGlass: a relaxing glass-plate screw puzzle. Unscrew coloured bolts, fill matching toolboxes, and keep the five holding holes from overflowing." />
+  <meta name="description" content="PinGlass: a relaxing glass-plate screw puzzle. Unscrew coloured bolts, fill matching toolboxes, and keep the 4+1 holding holes from overflowing." />
   <title>PinGlass: Color Screw Puzzle</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1533'/%3E%3Crect x='10' y='22' width='44' height='20' rx='10' fill='%2341d2cd' fill-opacity='.25' stroke='%2399fff9'/%3E%3Ccircle cx='23' cy='32' r='7' fill='%23ff5b6e'/%3E%3Ccircle cx='41' cy='32' r='7' fill='%23ffb02e'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
@@ -21,9 +21,13 @@
         <div class="dot-grid"></div>
 
         <div class="menu-top">
+          <div id="menuStreak" class="streak-pill" aria-label="Win streak">
+            <span aria-hidden="true">🔥</span><strong>0</strong><span>streak</span>
+          </div>
           <div class="coin-pill" aria-label="Coin balance">
             <span class="coin-icon" aria-hidden="true">✦</span>
             <strong id="menuCoins">0</strong>
+            <button id="btnShopMenu" class="coin-add" type="button" aria-label="Open the coin shop">+</button>
           </div>
         </div>
 
@@ -43,13 +47,14 @@
         <div class="menu-stats" aria-label="Game features">
           <div class="stat-pill"><strong id="menuLevelCount">120</strong><span>levels</span></div>
           <div class="stat-dot"></div>
-          <div class="stat-pill"><strong>5</strong><span>holding holes</span></div>
+          <div class="stat-pill"><strong>4+1</strong><span>holding holes</span></div>
           <div class="stat-dot"></div>
           <div class="stat-pill"><strong>100%</strong><span>offline</span></div>
         </div>
 
         <div class="menu-actions">
           <button id="btnPlay" class="btn btn-play" type="button">
+            <span id="playDifficulty" class="difficulty-tag play-difficulty" hidden></span>
             <span class="btn-play-icon" aria-hidden="true">▶</span>
             <span class="btn-play-text">
               <span class="btn-play-main">Play</span>
@@ -112,12 +117,19 @@
           </button>
           <div class="level-chip">
             <span id="hudLevelLabel" class="level-chip-kicker">LEVEL 1</span>
-            <span id="hudLevelName" class="level-chip-name">First Twist</span>
+            <span class="level-chip-name-row">
+              <span id="hudLevelName" class="level-chip-name">First Twist</span>
+              <span id="hudDifficulty" class="difficulty-tag" hidden></span>
+            </span>
           </div>
           <div class="hud-side">
+            <div id="hudStreak" class="streak-pill streak-pill-small" aria-label="Win streak">
+              <span aria-hidden="true">🔥</span><strong>0</strong>
+            </div>
             <div class="coin-pill coin-pill-small" aria-label="Coin balance">
               <span class="coin-icon" aria-hidden="true">✦</span>
               <strong id="hudCoins">0</strong>
+              <button id="btnShopHud" class="coin-add coin-add-small" type="button" aria-label="Open the coin shop">+</button>
             </div>
             <button id="btnHelpGame" class="btn btn-round btn-glass btn-round-small" type="button" aria-label="How to play">?</button>
           </div>
@@ -133,7 +145,7 @@
         <div class="dock-wrap">
           <div class="dock-head">
             <span class="dock-title">HOLDING HOLES</span>
-            <span id="dockCount" class="dock-count">0/5</span>
+            <span id="dockCount" class="dock-count">0/4</span>
           </div>
           <div id="dock" class="dock" aria-label="Holding holes"></div>
         </div>
@@ -142,18 +154,22 @@
           <button id="btnUndo" class="btn btn-control" type="button">
             <span class="control-icon" aria-hidden="true">↶</span>
             <span>Undo</span>
-            <span id="undoBadge" class="booster-count">1</span>
+            <span id="undoBadge" class="booster-count">3</span>
           </button>
-          <button id="btnExtraHole" class="btn btn-control btn-reward" type="button">
-            <span class="control-icon" aria-hidden="true">+</span>
-            <span>Extra Hole</span>
-            <span class="mini-ad-tag">AD</span>
+          <button id="btnDrill" class="btn btn-control" type="button" aria-pressed="false">
+            <span class="control-icon" aria-hidden="true">⛏</span>
+            <span>Drill</span>
+            <span id="drillBadge" class="booster-count">2</span>
           </button>
-          <button id="btnShuffle" class="btn btn-control btn-reward" type="button">
+          <button id="btnShuffle" class="btn btn-control" type="button">
             <span class="control-icon" aria-hidden="true">⇄</span>
             <span>Shuffle</span>
-            <span id="shuffleBadge" class="booster-count">1</span>
-            <span class="mini-ad-tag">AD</span>
+            <span id="shuffleBadge" class="booster-count">2</span>
+          </button>
+          <button id="btnExtraHole" class="btn btn-control" type="button">
+            <span class="control-icon" aria-hidden="true">+</span>
+            <span>Extra Hole</span>
+            <span id="extraHoleBadge" class="booster-count">1</span>
           </button>
         </div>
 
@@ -183,6 +199,7 @@
   <script src="js/levels.js"></script>
   <script src="js/ads.js"></script>
   <script src="js/native-admob.bundle.js"></script>
+  <script src="js/store-iap.js"></script>
   <script src="js/vendor/matter.min.js"></script>
   <script src="js/physics.js"></script>
   <script src="js/app.js"></script>

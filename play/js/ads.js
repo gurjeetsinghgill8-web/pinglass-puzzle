@@ -23,7 +23,8 @@
     showRewarded: null,
     showInterstitial: null,
     initialize: null,
-    showPrivacyOptions: null
+    showPrivacyOptions: null,
+    setAdsRemoved: null
   };
 
   const BoltJamAds = {
@@ -88,6 +89,17 @@
         return false;
       }
       return nativeHandlers.showPrivacyOptions();
+    },
+
+    /**
+     * Tells the native bridge that the player owns the ad-free entitlement.
+     * Rewarded videos stay available; banners/interstitials must stop.
+     */
+    setAdsRemoved(removed) {
+      if (mode !== 'native' || typeof nativeHandlers.setAdsRemoved !== 'function') {
+        return false;
+      }
+      return nativeHandlers.setAdsRemoved(!!removed);
     }
   };
 
