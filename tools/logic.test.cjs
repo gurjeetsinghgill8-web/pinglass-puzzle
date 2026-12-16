@@ -273,6 +273,24 @@ test('every shipped level follows the new level curve and validation rules', () 
   }
 });
 
+test('every shipped level keeps bolt heads at least 52px apart', () => {
+  for (const level of LEVEL_DATA.levels) {
+    const ctx = L.buildLevel(level);
+    for (let a = 0; a < ctx.screws.length; a += 1) {
+      for (let b = a + 1; b < ctx.screws.length; b += 1) {
+        const distance = Math.hypot(
+          ctx.screws[a].wx - ctx.screws[b].wx,
+          ctx.screws[a].wy - ctx.screws[b].wy
+        );
+        assert.ok(
+          distance >= 52 - 1e-6,
+          `Level ${level.id}: bolts ${a} and ${b} are only ${distance.toFixed(1)}px apart`
+        );
+      }
+    }
+  }
+});
+
 test('validateLevelData rejects a queue that does not match the bolt counts', () => {
   const bad = makeLevel(['coral', 'lime'], [
     ['coral', 'coral', 'coral'],
@@ -285,6 +303,130 @@ test('validateLevelData rejects a queue that does not match the bolt counts', ()
     ['lime', 'lime', 'lime']
   ]);
   assert.equal(L.validateLevelData(bad2).ok, false);
+});
+
+test('bolt occlusion uses the full circle, including rim-only overlaps', () => {
+  // The lower bolt centre is 25px beyond the upper plate's right edge, so the
+  // old point-only test called it exposed. Its 23px head (+3px clearance)
+  // touches the plate, so it must stay locked.
+  const level = {
+    id: 99,
+    name: 'Rim overlap',
+    colors: ['coral', 'amber'],
+    boxQueue: ['coral', 'amber'],
+    plates: [
+      {
+        x: 360, y: 400, w: 200, h: 80, rot: 0, radius: 40, tint: 0,
+        screws: [{ x: 165, y: 40, color: 'coral' }]
+      },
+      {
+        x: 300, y: 400, w: 200, h: 80, rot: 0, radius: 40, tint: 1,
+        screws: [{ x: 100, y: 40, color: 'amber' }]
+      }
+    ]
+  };
+  const ctx = L.buildLevel(level);
+  assert.equal(L.BOLT_RADIUS, 23);
+  assert.equal(L.BOLT_OCCLUSION_RADIUS, 26);
+  assert.equal(L.pointInPlate(ctx.plates[1], 425, 400), false);
+  assert.equal(L.circleIntersectsPlate(ctx.plates[1], 425, 400, L.BOLT_OCCLUSION_RADIUS), true);
+  assert.equal(L.circleIntersectsPlate(ctx.plates[1], 427, 400, L.BOLT_OCCLUSION_RADIUS), false);
+  assert.deepEqual(ctx.covers[0], [1]);
+  assert.equal(L.isExposed(ctx, 0, L.freshState(ctx).removed), false);
+});
+
+test('freed plates swing from their last pin, then fall and exit', () => {
+  const P = require('../game/js/physics.js');
+  assert.equal(P.isSupported(), true);
+  const level = {
+    id: 100,
+    name: 'Physics smoke',
+    colors: ['coral'],
+    boxQueue: ['coral'],
+    plates: [
+      {
+        x: 360, y: 400, w: 240, h: 80, rot: 0, radius: 40, tint: 0,
+        screws: [
+          { x: 40, y: 40, color: 'coral' },
+          { x: 120, y: 40, color: 'coral' },
+          { x: 200, y: 40, color: 'coral' }
+        ]
+      }
+    ]
+  };
+  const ctx = L.buildLevel(level);
+  const state = L.freshState(ctx);
+  let exited = 0;
+  const ready = P.initBoard(ctx, state, {
+    autoStart: false,
+    onFrame() {},
+    onPlateExited(plateIndex) {
+      if (plateIndex === 0) exited += 1;
+    },
+    onCollision() {}
+  });
+  assert.equal(ready, true);
+  assert.equal(P.getDebugState().constraints, 3);
+
+  // Two or more pins: the plate is rigidly held and must not drift.
+  for (let i = 0; i < 120; i += 1) P.step(1000 / 60);
+  assert.ok(Math.abs(P.getPlateBody(0).angle) < 0.001, 'rigid plate must stay still');
+
+  // Remove two pins. The plate must now hang from the one remaining pin.
+  assert.equal(P.removeBolt(1), true);
+  assert.equal(P.removeBolt(2), true);
+  assert.equal(P.getDebugState().plates[0].pinCount, 1);
+  for (let i = 0; i < 150; i += 1) P.step(1000 / 60);
+  assert.ok(Math.abs(P.getPlateBody(0).angle) > 0.2, 'one-pin plate must swing');
+
+  // Remove the final pin: gravity takes the plate below the board.
+  assert.equal(P.removeBolt(0), true);
+  assert.equal(P.getDebugState().plates[0].falling, true);
+  for (let i = 0; i < 600 && !exited; i += 1) P.step(1000 / 60);
+  assert.equal(exited, 1);
+  assert.equal(P.getDebugState().plates[0].exited, true);
+
+  P.destroy();
+  assert.equal(P.isActive(), false);
+});
+
+test('a falling cleared plate lands on a lower plate instead of passing through', () => {
+  const P = require('../game/js/physics.js');
+  const makeBar = (y, color) => ({
+    x: 360, y, w: 220, h: 70, rot: 0, radius: 35, tint: 0,
+    screws: [
+      { x: 40, y: 35, color },
+      { x: 180, y: 35, color }
+    ]
+  });
+  const level = {
+    id: 101,
+    name: 'Collision smoke',
+    colors: ['coral', 'amber'],
+    boxQueue: ['coral', 'amber'],
+    plates: [makeBar(300, 'coral'), makeBar(480, 'amber')]
+  };
+  const ctx = L.buildLevel(level);
+  let collisions = 0;
+  const exited = [];
+  assert.equal(P.initBoard(ctx, L.freshState(ctx), {
+    autoStart: false,
+    onFrame() {},
+    onPlateExited(index) { exited.push(index); },
+    onCollision() { collisions += 1; }
+  }), true);
+
+  // Release the upper plate and let it run for ten seconds. It must come to
+  // rest on the pinned lower plate, not fall through it.
+  P.removeBolt(0);
+  P.removeBolt(1);
+  for (let i = 0; i < 600; i += 1) P.step(1000 / 60);
+  const top = P.getPlateBody(0);
+  assert.ok(top.position.y > 380 && top.position.y < 470, `top plate ended at y=${top.position.y}`);
+  assert.equal(exited.includes(0), false);
+  assert.ok(collisions >= 1, 'plate-on-plate collision should fire the callback');
+
+  P.destroy();
 });
 
 test('helper counts removed and solver returns a path for a custom state', () => {

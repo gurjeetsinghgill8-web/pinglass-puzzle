@@ -845,6 +845,16 @@ button:focus-visible {
   inset: 0;
   z-index: 20;
   pointer-events: none;
+  /* Falling plates are clipped at the board edge instead of drawing over the
+     holding holes and controls below it. */
+  overflow: hidden;
+}
+
+/* Plate positions are driven every animation frame by Matter.js. A CSS
+   transform transition would lag and smear that motion, so only fade/filter
+   changes transition while physics is live. */
+.board.physics-active .plate {
+  transition: opacity 0.3s ease, filter 0.3s ease;
 }
 
 /* ==========================================================================
@@ -864,7 +874,7 @@ button:focus-visible {
     var(--plate-base);
   border: 2px solid var(--plate-edge);
   box-shadow:
-    0 24px 34px rgba(0, 0, 0, 0.36),
+    0 24px 34px rgba(0, 0, 0, var(--plate-shadow-alpha, 0.36)),
     0 4px 0 rgba(255, 255, 255, 0.05) inset,
     0 22px 42px var(--plate-glow);
   transform: rotate(var(--rot, 0deg));
@@ -937,9 +947,27 @@ button:focus-visible {
 }
 
 .screw.covered {
-  pointer-events: none;
-  opacity: 0.32;
-  filter: saturate(0.6) brightness(0.78);
+  /* Deliberately still tappable: the click handler explains what is blocking
+     it and flashes the covering plate instead of silently ignoring the tap. */
+  pointer-events: auto;
+  opacity: 0.36;
+  filter: saturate(0.58) brightness(0.76);
+}
+
+/* Invisible 70x70 stage-pixel tap target around the visible 46px bolt head. */
+.screw::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+}
+
+.screw.blocked-shake {
+  animation: bolt-blocked 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.plate.blocking-flash {
+  animation: blocking-flash 0.5s ease-out;
 }
 
 .screw:disabled {
@@ -1726,6 +1754,25 @@ button:focus-visible {
   0% { opacity: 1; transform: scale(1); }
   55% { opacity: 0.9; transform: scale(1.34) rotate(20deg); }
   100% { opacity: 0; transform: scale(0.12) rotate(46deg); }
+}
+
+@keyframes bolt-blocked {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  18% { transform: translateX(-5px) rotate(-7deg); }
+  38% { transform: translateX(5px) rotate(7deg); }
+  58% { transform: translateX(-4px) rotate(-5deg); }
+  78% { transform: translateX(3px) rotate(3deg); }
+}
+
+@keyframes blocking-flash {
+  0% {
+    border-color: #fff4bf;
+    box-shadow: 0 0 0 4px rgba(255, 240, 160, 0.55), 0 0 44px rgba(255, 231, 130, 0.78), 0 24px 34px rgba(0, 0, 0, 0.4);
+  }
+  100% {
+    border-color: var(--plate-edge);
+    box-shadow: 0 24px 34px rgba(0, 0, 0, var(--plate-shadow-alpha, 0.36)), 0 4px 0 rgba(255, 255, 255, 0.05) inset, 0 22px 42px var(--plate-glow);
+  }
 }
 
 @keyframes bolt-reveal {

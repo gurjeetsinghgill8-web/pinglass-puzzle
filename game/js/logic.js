@@ -33,6 +33,13 @@
   const DOCK_CAPACITY = 5;
   const MAX_DOCK_CAPACITY = 6;
 
+  // Bolt visibility rules. A bolt head is 46px across (23px radius). Include a
+  // 3px buffer so a plate that only clips the rim of a bolt still locks it.
+  // Both the runtime rules, solver and level generator use these constants.
+  const BOLT_RADIUS = 23;
+  const OCCLUSION_CLEARANCE = 3;
+  const BOLT_OCCLUSION_RADIUS = BOLT_RADIUS + OCCLUSION_CLEARANCE;
+
   // A distinct glyph per colour means colour is never the only clue.
   const COLORS = [
     { id: 'coral', name: 'Coral', glyph: '✦', hex: '#ff5b6e', dark: '#b91f3a', light: '#ffadb8' },
@@ -136,7 +143,7 @@
     const covers = screws.map(() => []);
     for (const screw of screws) {
       for (let p = screw.plate + 1; p < plates.length; p += 1) {
-        if (pointInPlate(plates[p], screw.wx, screw.wy)) {
+        if (circleIntersectsPlate(plates[p], screw.wx, screw.wy, BOLT_OCCLUSION_RADIUS)) {
           covers[screw.index].push(p);
         }
       }
@@ -188,6 +195,24 @@
     const dx = p.x - nearestX;
     const dy = p.y - nearestY;
     return dx * dx + dy * dy <= r * r + 1e-6;
+  }
+
+  /**
+   * Exact circle-vs-rounded-rectangle intersection in world space.
+   *
+   * The clamp gives the closest point on the rounded rectangle's inner core;
+   * the plate surface is exactly `radius` away from that core, so the circle
+   * touches the plate when the distance is <= radius + circleRadius.
+   */
+  function circleIntersectsPlate(plate, wx, wy, radius) {
+    const p = inversePointInPlate(plate, wx, wy);
+    const r = clamp(plate.radius, 0, Math.min(plate.w, plate.h) / 2);
+    const nearestX = clamp(p.x, r, plate.w - r);
+    const nearestY = clamp(p.y, r, plate.h - r);
+    const dx = p.x - nearestX;
+    const dy = p.y - nearestY;
+    const reach = r + Math.max(0, radius);
+    return dx * dx + dy * dy <= reach * reach + 1e-6;
   }
 
   function freshRemoved(ctx) {
@@ -576,6 +601,9 @@
     OPEN_BOXES,
     DOCK_CAPACITY,
     MAX_DOCK_CAPACITY,
+    BOLT_RADIUS,
+    OCCLUSION_CLEARANCE,
+    BOLT_OCCLUSION_RADIUS,
     COLORS,
     COLOR_BY_ID,
     PLATE_TINTS,
@@ -584,6 +612,9 @@
     makeRng,
     weightedPick,
     buildLevel,
+    pointInPlate,
+    circleIntersectsPlate,
+    inversePointInPlate,
     freshRemoved,
     plateIsCleared,
     isExposed,

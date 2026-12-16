@@ -2,7 +2,7 @@
 
 > First file to read in any new session. Then read `PRODUCT_UPGRADE.md`, `docs/PRD.md`, and the relevant doc.
 
-**Last updated:** 15 December 2026 (final rebrand, tuning, share feature, production signing, and GitHub publish)  
+**Last updated:** 16 December 2026 (offline plate physics, full-circle bolt occlusion, regenerated 120-level set)<br>
 **Project folder:** `C:\PlayStore_Game_1`  
 **Owner context:** Gurjeet Singh Gill (`gurjeetsinghgill8@gmail.com`, GitHub `gurjeetsinghgill8-web`) with an active Google Play Console personal account.
 
@@ -14,11 +14,12 @@
 |---|---|
 | Product title | **PinGlass: Color Screw Puzzle** (Play Store unique name checked 15 Dec 2026) |
 | Package ID | `com.gurjeetgill.pinglass` (`versionCode 1`, `versionName 1.0.0`) |
-| Browser game | 120 solver-checked levels (71–120 difficulty tuned), two open toolboxes, queue preview, 5-hole dock, revive, extra hole, undo, shuffle, coins, daily reward, 2× coins, **Challenge a Friend / Share**, demo ads |
-| Tests / solver | Logic tests **11/11 pass**; all **120/120** levels solver-validated |
-| Browser QA | **10/10** automated Chrome flows passed (including Share on menu & Win modal) |
+| Browser game | 120 regenerated solver-checked levels (71–120 difficulty tuned; 52px minimum bolt spacing), two open toolboxes, queue preview, 5-hole dock, revive, extra hole, undo, shuffle, coins, daily reward, 2× coins, **Challenge a Friend / Share**, demo ads |
+| Physics | Offline Matter.js 0.20.0 in `game/js/vendor/matter.min.js` + `game/js/physics.js`: one-pin hinge swing, zero-pin gravity drop, plate/wall collisions, glass clink SFX; circle-vs-rounded-rect occlusion (`BOLT_OCCLUSION_RADIUS = 26`) |
+| Tests / solver | Logic + physics tests **15/15 pass**; all **120/120** levels solver-validated; spacing test passes |
+| Browser QA | **12/12** automated Chrome flows passed (including covered-bolt blocked feedback and the live hinge-swing check) |
 | Android project | Capacitor 9.2.0, portrait, `com.gurjeetgill.pinglass`, `@capacitor-community/admob` 9.0.1 + `@capacitor/share` 9.0.2 synced |
-| Android build | **Verified locally**: `pinglass-debug-v1.0.0.apk` (~26.8 MB) and production-signed `pinglass-release-v1.0.0-signed.aab` (~16.7 MB, `jarsigner` verified with `CN=Gurjeet Singh Gill`) |
+| Android build | **Rebuilt 16 Dec 2026 (physics update)**: `pinglass-debug-v1.0.0.apk` (26,895,941 bytes) and production-signed `pinglass-release-v1.0.0-signed.aab` (16,761,517 bytes, `jarsigner` verified with `CN=Gurjeet Singh Gill`). Both archives contain the new physics/levels assets; AAB still uses Google **test** AdMob IDs |
 | Production keystore | `C:\Users\pc\AndroidKeys\pinglass-release.jks` (alias `pinglass`; credentials in `C:\Users\pc\AndroidKeys\KEYSTORE_BACKUP_INFO.txt`; outside repo) |
 | Build toolchain | Portable JDK 21 and Android SDK in `C:\AndroidDev` (not committed) |
 | AdMob | **Test units only** integrated: native bridge, test App ID, UMP consent flow, banner, rewarded, interstitial, privacy options. Switch to live IDs once AdMob app/units are created |
@@ -50,6 +51,7 @@ Local tools on 15 Dec 2026: Node `v24.14.0`, npm `11.9.0`, git `2.53.0`, Chrome 
 - Coins: +25 per win; daily streak rewards 10/15/20/25/30/40/50 (day 7+ stays 50); 2× coins once per win via rewarded ad.
 - Interstitial: after every 3 wins, never on Levels 1–2, 90-second cooldown; skipped if the 2× rewarded ad was just used. Never mid-level.
 - Level curve: 1–3 two colours/flat layer; 4–10 3–4 colours; 11–120 up to 6 colours; 120 levels. Hidden bolts come from plate overlap. No separate "locked screw" mechanic.
+- Physics uses layered collision masks computed at board start: plates that overlap in the initial layout are treated as different depth planes and do not collide; non-overlapping plates and the board side walls do collide. Bolt heads are intentionally not physical obstacles, so the deterministic solver remains the single source of truth.
 - Target audience 13+; no accounts, cloud save, analytics SDK, push notifications, timers or lives in v1.0.
 - AdMob uses **Google test App ID and test ad unit IDs only**. Native bridge source: `src/native-admob.js`; bundle: `game/js/native-admob.bundle.js`; build via `npm run build:admob`.
 - Remove Ads is only a "SOON" row in Settings. Share Score / Challenge a Friend is **not implemented yet**.
@@ -62,14 +64,16 @@ Local tools on 15 Dec 2026: Node `v24.14.0`, npm `11.9.0`, git `2.53.0`, Chrome 
 
 - Entry page: `game/index.html`.
 - Rules + solver: `game/js/logic.js` (global `BoltJamLogic`).
-  - `buildLevel`, `freshState`, `activeBoxes`, `nextBoxIndices`, `resolveState`, `statusFor`, `applyMove`, `solve`, `validateLevelData`.
+  - `buildLevel`, `freshState`, `activeBoxes`, `nextBoxIndices`, `resolveState`, `statusFor`, `applyMove`, `solve`, `validateLevelData`, `circleIntersectsPlate`.
   - State: removed bit array, per-box counts, dock array, capacity. State key includes all of those.
+  - Occlusion uses `BOLT_OCCLUSION_RADIUS = 26` (23px bolt + 3px clearance), never the old centre-point test.
 - Level data: `game/js/levels.js` (version 2; **120 levels**; generated by `tools/generate-levels.mjs`; do not hand-edit).
-- UI: `game/js/app.js`; ads bridge: `game/js/ads.js`.
-- Progress key: **`boltjam.progress.v2`**; fields: unlocked, cleared, coins, dailyStreak, lastDailyClaim, sound, vibration, tutorialSeen, totalWins.
+- UI: `game/js/app.js`; ads bridge: `game/js/ads.js`; physics: `game/js/physics.js` + `game/js/vendor/matter.min.js` (offline, no CDN).
+- Plates and `.screw` buttons are siblings inside `#board`; plate z-index is `10 + 2*plateIndex`, bolt z-index is `10 + 2*plateIndex + 1`, so bolts stay fixed while their plate hinges.
+- Progress key: **`pinglass.progress.v1`** (legacy read fallback `boltjam.progress.v2`); fields: unlocked, cleared, coins, dailyStreak, lastDailyClaim, sound, vibration, tutorialSeen, totalWins.
 - Dev server: `npm run serve` → `http://127.0.0.1:4173/game/`.
-- Tests: `npm test`, `npm run validate`, `npm run check` (11 tests + 120-level validation, ~5s). `npm run qa:browser` runs the committed Chrome QA script (`tools/browser-qa.mjs`) while the local server is running.
-- Level generation: `npm run levels:generate` (120 levels, about 5 minutes on this PC). Generator plan: early levels easy, 6 colours from level 71; random-win-rate filter was relaxed for 71+, and later levels are very hard for random play.
+- Tests: `npm test`, `npm run validate`, `npm run check` (15 tests + 120-level validation, ~1–2s). `npm run qa:browser` runs the committed Chrome QA script (`tools/browser-qa.mjs`) while the local server is running.
+- Level generation: `npm run levels:generate` (120 levels; after the 52px spacing + circle-coverage rules it took about 42 minutes on this PC). Generator plan: early levels easy, 6 colours from level 71; every level 71–120 has a non-zero random-play win rate and a solver-found solution.
 - Native ad bridge: `src/native-admob.js` → `game/js/native-admob.bundle.js` with esbuild; package script `npm run build:admob`; index loads the bundle after ads.js and before app.js.
 - CSS/UI: game screen has toolbox row, NEXT row, board, 5+1 dock, three boosters and reserved bottom banner area. Native banner height is applied through `--native-banner-height` and the viewport bottom; DOM demo banners are hidden in native builds via `.boltjam-native-ads`.
 - Android:
@@ -80,7 +84,7 @@ Local tools on 15 Dec 2026: Node `v24.14.0`, npm `11.9.0`, git `2.53.0`, Chrome 
   - AdMob test App ID in `strings.xml` as `admob_app_id` and manifest meta-data; VIBRATE and INTERNET permissions.
   - Plugin `@capacitor-community/admob` 9.0.1 synced; `admob` test units are in `src/native-admob.js` only.
   - Signing: env vars `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` or `android/keystore.properties`; git-ignored.
-  - Local build artifacts: `android/app/build/outputs/apk/debug/app-debug.apk` (~27.0 MB) and `android/app/build/outputs/bundle/release/app-release.aab` (~16.7 MB). Both built 15 Dec 2026; release used **test-only** `C:\AndroidDev\boltjam-test-release.jks` (alias `boltjam-test`; password not stored in the repo). Not a production signing key. Convenience copies and SHA-256 values are in `builds/` (`builds/README.md` tracked; binaries git-ignored).
+  - Local build artifacts: `android/app/build/outputs/apk/debug/app-debug.apk` (26,895,941 bytes) and `android/app/build/outputs/bundle/release/app-release.aab` (16,761,517 bytes). Both rebuilt 16 Dec 2026; release used the production keystore `C:\Users\pc\AndroidKeys\pinglass-release.jks` (alias `pinglass`). Convenience copies and SHA-256 values are in `builds/` (`builds/README.md` tracked; binaries git-ignored).
 - CI: `.github/workflows/android-build.yml` now has a `Build native AdMob bridge` step before tests/cap sync. Workflow still unexecuted on GitHub.
 
 ---
@@ -97,6 +101,7 @@ Done:
 6. Logic tests + solver validation + automated browser QA (9 flows); README/PRD/memory updated.
 7. Six new 1080×1920 store screenshots with captions; store listing draft; developer-site gallery.
 8. Committed browser QA script and updated CI workflow steps.
+9. **16 Dec 2026 physics/occlusion upgrade:** Matter.js offline physics, one-pin hinge swing, zero-pin fall/collisions, blocked-bolt shake/flash/clink/toast, 70px touch target, 52px minimum bolt spacing, all 120 levels regenerated, 15 unit tests + 12 browser QA flows passing, Android web assets synced.
 
 Still missing:
 
@@ -147,7 +152,7 @@ Still missing:
 
 ## 7. Next actions, in order
 
-1. Owner: run the web prototype and the locally built debug APK on a real phone; review gameplay/rules/difficulty.
+1. Owner: install the rebuilt debug APK on a real phone and review the physics/occlusion upgrade, rules, and difficulty. (APK/AAB in `builds/` are the 16 Dec 2026 physics build.)
 2. Choose final name + package ID; regenerate/relock Android identity, versionCode/versionName.
 3. Create a private GitHub repo; push; run debug workflow; add release signing secrets; run release workflow; confirm CI matches local build.
 4. Real-device check of test ads, UMP consent/privacy options, banner safe area and offline behaviour.
@@ -181,7 +186,8 @@ Still missing:
 - iOS not set up (Android only).
 - Share Score/challenge not implemented.
 - Store screenshots and a store listing draft exist, but are not final-approved art/copy.
-- Difficulty is not human-playtested; level 71+ random-play win rate is near zero. Solver guarantees a no-ad solution but not fun/readability.
+- Difficulty is not human-playtested; level 71+ random-play win rates remain low (0.03–0.05 in the late set). Solver guarantees a no-ad solution but not fun/readability.
+- Plate physics is visual/tactile only: overlapping plates at spawn never collide, bolt heads are not obstacles, and the deterministic solver (not the physics engine) still guarantees solvability.
 - GitHub Actions workflow not yet executed on GitHub.
 - The local builds verified on this PC used a test keystore. The production keystore does not exist yet.
 - Edge-to-edge/safe area/native banner height handling needs a real-device check.
@@ -194,3 +200,4 @@ Still missing:
 
 - **15 Dec 2026 (first pass)** — Audited and retired old Nutsprout. Created `C:\PlayStore_Game_1`, ported reusable code/tools/privacy drafts, deleted old product docs/branding and old folder. Wrote upgrade plan/PRD/build docs. Added Capacitor 9 Android project, icon/splash, signing hooks, CI workflow, initial git commit. Tests passed on the old 24-level prototype.
 - **15 Dec 2026 (continued autonomous implementation)** — Implemented new PRD rules and UI: 2 open toolboxes, queue preview, 5-hole dock + locked 6th slot, auto-fill, win/fail, 120 generated levels, coins, daily streak, undo/shuffle boosters, revive, extra hole, 2× coins, confetti, haptics, tutorial hand and level select. Replaced tests (11 passing) and solver validation (120/120). Downloaded portable JDK 21 + Android SDK to `C:\AndroidDev`, generated a test keystore and verified `assembleDebug` + `bundleRelease` successfully. Added AdMob 9.0.1, test App ID/ad units, UMP consent, banner/rewarded/interstitial/privacy bridge, esbuild script and CI build step. Browser QA flows passed. Local git commits updated for the later work; no remote yet.
+- **16 Dec 2026 (realism and physics upgrade)** — Replaced centre-point occlusion with exact circle-vs-rounded-rect occlusion (`BOLT_OCCLUSION_RADIUS = 26`) in runtime/solver/generator. Added pinned offline Matter.js 0.20.0 (`game/js/vendor/matter.min.js`), `game/js/physics.js`, 1-pin hinge/0-pin gravity plates, collision filtering, wall collisions and collision SFX. Board DOM now places bolts as siblings of plates with correct z-order; covered bolts stay tappable and give shake + blocking plate flash + clink + toast; 70px touch targets. Regenerated 120 levels with 52px minimum bolt spacing and solver verification (all 71–120 have non-zero random-play rates). `npm run check` 15/15; `npm run qa:browser` 12/12; `npm run android:sync` completed; debug APK and production-signed AAB rebuilt on 16 Dec 2026 and archives verified to contain the new assets.

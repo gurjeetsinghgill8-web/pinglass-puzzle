@@ -1,6 +1,6 @@
 # BoltJam assets
 
-**Status:** BoltJam working-brand assets updated for the new 120-level PRD build on 15 December 2026. The name and final art direction are still provisional.
+**Status:** PinGlass working-brand assets updated for the physics/occlusion build on 16 December 2026 (screenshots regenerated). The name and final art direction are still provisional.
 
 ## Store assets
 
@@ -23,16 +23,16 @@ The old Nutsprout brand, sprout motif and old screenshots were not carried over.
 
 ## Screenshots
 
-Six 1080×1920 store screenshots are in `assets/screenshots/`. They were rendered from the current browser build at a 540×960 viewport with deviceScaleFactor 2, then composed with bold captions. They show:
+Six 1080×1920 store screenshots are in `assets/screenshots/` (and copied to `store/site/screenshots/`). They were rendered from the current browser build at a 540×960 viewport with deviceScaleFactor 2, with the web demo ad placeholders hidden. They are raw app captures, not simulated device frames. They show:
 
 1. Home with coins, daily reward and Play.
-2. A 3-colour level with two open toolboxes and the NEXT preview.
-3. A 5-colour mid-game board and toolbox progress.
+2. Level 5 with two open toolboxes and the NEXT preview.
+3. Level 28 mid-game, including plates that have swung/tilted under the physics engine.
 4. The Win modal with coin reward and 2× option.
 5. The Dock Full / Revive modal.
 6. The 120-level level select.
 
-If the game rules/UI change, regenerate these screenshots; old images can misrepresent the app. The temporary capture scripts lived in `qa-output/` (git-ignored) and may need to be recreated.
+If the game rules/UI change, regenerate these screenshots with `npm run assets:screenshots` (server must be running); old images can misrepresent the app. The committed capture script is `tools/capture-screenshots.mjs`.
 
 ## Source HTML
 

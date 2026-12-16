@@ -67,6 +67,20 @@ function solveLevel(levelId) {
   return solved.solution;
 }
 
+function findExposedTwoBoltPlate(levelId) {
+  const level = data.levels.find((item) => item.id === levelId);
+  const ctx = L.buildLevel(level);
+  const removed = L.freshRemoved(ctx);
+  for (const plate of ctx.plates) {
+    if (plate.screws.length !== 2) continue;
+    const screw = plate.screws.find((item) => L.isExposed(ctx, item.index, removed));
+    if (!screw) continue;
+    const other = plate.screws.find((item) => item.index !== screw.index);
+    if (other) return { plate: plate.index, screw: screw.index, remaining: other.index };
+  }
+  return null;
+}
+
 const browser = await puppeteer.launch({
   executablePath: CHROME_PATH,
   headless: 'new',
@@ -206,6 +220,67 @@ await test('extra hole unlocks a sixth dock slot with an ad', async (page) => {
   if (count !== '0/6') throw new Error(`Expected 0/6, got ${count}`);
   const locked = await page.$$eval('#dock .dock-slot.locked', (els) => els.length);
   if (locked !== 0) throw new Error('Locked sixth slot should disappear');
+}, progressFor(1));
+
+await test('a covered bolt refuses the tap and explains why', async (page) => {
+  await openLevel(page, 4);
+  const before = await page.$$eval('#board .screw', (els) => els.length);
+  const coveredIndex = await page.evaluate(() => {
+    const el = document.querySelector('#board .screw.covered');
+    if (!el) return null;
+    el.click();
+    return Number(el.dataset.screw);
+  });
+  if (coveredIndex === null) throw new Error('Level 4 should start with a covered bolt');
+  await new Promise((r) => setTimeout(r, 100));
+  const state = await page.evaluate((index) => {
+    const el = document.querySelector(`#board .screw[data-screw="${index}"]`);
+    return {
+      count: document.querySelectorAll('#board .screw').length,
+      exists: !!el,
+      covered: !!el && el.classList.contains('covered'),
+      shaking: !!el && el.classList.contains('blocked-shake'),
+      flash: document.querySelectorAll('#board .plate.blocking-flash').length,
+      toast: document.querySelector('#toast').textContent,
+      physics: document.querySelector('#board').classList.contains('physics-active')
+    };
+  }, coveredIndex);
+  if (state.count !== before || !state.exists) throw new Error('Covered bolt was removed');
+  if (!state.covered) throw new Error('Covered bolt lost its covered state');
+  if (!state.shaking) throw new Error('Covered bolt did not shake');
+  if (state.flash < 1) throw new Error('The blocking upper plate did not flash');
+  if (!state.toast.includes('Blocked')) throw new Error(`Expected blocked toast, got "${state.toast}"`);
+  if (!state.physics) throw new Error('Physics should be active on the board');
+}, progressFor(4));
+
+await test('a two-bolt plate swings on its last bolt without moving the bolt head', async (page) => {
+  const hinge = findExposedTwoBoltPlate(1);
+  if (!hinge) throw new Error('Level 1 needs an exposed two-bolt plate for the hinge test');
+  await openLevel(page, 1);
+  await new Promise((r) => setTimeout(r, 1000));
+  const read = () => page.evaluate(({ plate, remaining }) => {
+    const plateEl = document.querySelector(`#board .plate[data-plate="${plate}"]`);
+    const screwEl = document.querySelector(`#board .screw[data-screw="${remaining}"]`);
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(plateEl).transform);
+    const rect = screwEl.getBoundingClientRect();
+    return {
+      physics: document.querySelector('#board').classList.contains('physics-active'),
+      angle: (Math.atan2(matrix.b, matrix.a) * 180) / Math.PI,
+      screw: [rect.left, rect.top],
+      screwCount: document.querySelectorAll('#board .screw').length
+    };
+  }, hinge);
+  const before = await read();
+  await page.evaluate((index) => document.querySelector(`#board .screw[data-screw="${index}"]`).click(), hinge.screw);
+  await new Promise((r) => setTimeout(r, 950));
+  const after = await read();
+  if (!before.physics || !after.physics) throw new Error('Physics should be active on Level 1');
+  if (after.screwCount !== before.screwCount - 1) throw new Error('Hinge bolt was not removed');
+  if (Math.abs(after.angle - before.angle) < 4) {
+    throw new Error(`Plate did not swing: ${before.angle.toFixed(1)}° -> ${after.angle.toFixed(1)}°`);
+  }
+  const moved = Math.hypot(after.screw[0] - before.screw[0], after.screw[1] - before.screw[1]);
+  if (moved > 1) throw new Error(`Remaining bolt head moved ${moved.toFixed(1)}px; it must stay in its hole`);
 }, progressFor(1));
 
 await test('shuffle changes the remaining board and consumes its booster', async (page) => {

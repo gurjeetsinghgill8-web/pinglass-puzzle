@@ -35,12 +35,12 @@
 
 > **PinGlass: Color Screw Puzzle** is a relaxing screw-sorting puzzle. Unscrew bright bolts, fill matching toolboxes and keep the five holding holes from overflowing.
 >
-> Each level has two open toolboxes. Remove a bolt of the right colour and it flies straight in. Choose the wrong bolt and it waits in a holding hole until its toolbox opens. Complete a toolbox of three to bring the next one in. Every flat plate you clear reveals more of the glass puzzle underneath.
+> Each level has two open toolboxes. Remove a bolt of the right colour and it flies straight in. Choose the wrong bolt and it waits in a holding hole until its toolbox opens. Complete a toolbox of three to bring the next one in. Every glass plate you clear reveals more of the puzzle underneath.
 >
 > **Easy to learn, hard to put down**
-> • Tap a visible bolt; covered bolts are locked under higher plates.
+> • Tap a visible bolt. Covered bolts are locked under higher plates — tap one and the blocking plate flashes to show you why.
 > • Match three bolts per toolbox and complete the queue.
-> • Clear the glass plate to drop the whole puzzle into place.
+> • Glass plates tilt and swing on their last bolt, then fall under gravity when cleared.
 > • 120 solver-checked levels, from two colours to deep six-colour stacks.
 > • Five holding holes — plan ahead or the dock fills up and the level ends.
 >
@@ -64,15 +64,15 @@
 
 ---
 
-## What's new (first release draft)
+## What's new (physics update draft)
 
-> First release: 120 hand-checked screw puzzle levels, five holding holes, two open toolboxes, daily rewards, Undo/Shuffle boosters and a calm portrait puzzle.
+> Realistic glass-plate physics arrives: plates now swing on their last bolt and fall under gravity, with collisions and clink sounds. Blocked bolts shake and flash the plate above them. Also includes 120 solver-checked levels, five holding holes, two open toolboxes, daily rewards, and Undo/Shuffle boosters.
 
 ---
 
 ## Keywords / ASO notes (not shown in the store listing)
 
-- Main terms: screw puzzle, bolt puzzle, color sort, color sort puzzle, glass plate puzzle, brain puzzle, casual puzzle, offline puzzle.
+- Main terms: screw puzzle, bolt puzzle, color sort, color sort puzzle, glass plate puzzle, glass physics puzzle, brain puzzle, casual puzzle, offline puzzle.
 - Avoid competitor names, "Bolt Jam" trademark status is unverified and the name must be checked before release.
 - Screenshot captions (draft): "UNPLUG THE JAM!", "MATCH THREE BOLTS", "MIND THE HOLES", "120 PUZZLES", "NO TIMERS".
 - Current app category candidates: Puzzle (primary), Casual.

@@ -27,6 +27,14 @@ const TARGET_BOXES_MAX = 11;
 const BOUNDS = { left: 20, right: 700, top: 262, bottom: 952 };
 const SCREW_COLORS = L.COLORS.map((c) => c.id);
 const PLATE_SCALE = 0.9;
+// Two 46px bolt heads need at least a 52px centre-to-centre gap, otherwise
+// their 70px touch targets and the glass plate stack become ambiguous.
+const MIN_SCREW_SPACING = 52;
+const BAR_FRACTIONS = {
+  2: [0.25, 0.75],
+  3: [0.18, 0.5, 0.82],
+  4: [0.12, 0.37, 0.63, 0.88]
+};
 
 const OLD_TITLES = [
   'First Twist', 'Glass Garden', 'Tiny Rays', 'Four Corners',
@@ -97,18 +105,30 @@ function plateTemplate(rng, isUpper) {
     ]);
     template = { type: 'bar', w, h, screws, radius: Math.round(h / 2) };
   }
-  return {
+  const scaled = {
     ...template,
     w: Math.round(template.w * PLATE_SCALE),
     h: Math.round(template.h * PLATE_SCALE),
     radius: Math.round(template.radius * PLATE_SCALE)
   };
+  // Keep every pair of bolts on a single plate at least 52px apart. This is
+  // mostly about 3/4-bolt bars, whose random width can be slightly too narrow.
+  if (scaled.type === 'bar') {
+    const fractions = BAR_FRACTIONS[scaled.screws];
+    let smallestGap = 1;
+    for (let i = 1; i < fractions.length; i += 1) {
+      smallestGap = Math.min(smallestGap, fractions[i] - fractions[i - 1]);
+    }
+    scaled.w = Math.max(scaled.w, Math.ceil(MIN_SCREW_SPACING / smallestGap));
+    if (scaled.w % 2 !== 0) scaled.w += 1;
+  }
+  return scaled;
 }
 
 function makeScrewPositions(template) {
   const { w, h, type, screws } = template;
   if (type === 'card') {
-    const inset = Math.round(26 * PLATE_SCALE);
+    const inset = Math.round(24 * PLATE_SCALE);
     return [
       { x: inset, y: inset },
       { x: w - inset, y: inset },
@@ -116,12 +136,7 @@ function makeScrewPositions(template) {
       { x: w - inset, y: h - inset }
     ];
   }
-  const fractions = {
-    2: [0.25, 0.75],
-    3: [0.18, 0.5, 0.82],
-    4: [0.12, 0.37, 0.63, 0.88]
-  }[screws];
-  return fractions.map((f) => ({ x: Math.round(w * f), y: Math.round(h / 2) }));
+  return BAR_FRACTIONS[screws].map((f) => ({ x: Math.round(w * f), y: Math.round(h / 2) }));
 }
 
 function aabbFits(plate) {
@@ -160,18 +175,26 @@ function worldScrewPositions(plate) {
   });
 }
 
-function pointInsideRuntime(rt, wx, wy) {
-  const dx = wx - rt.x;
-  const dy = wy - rt.y;
-  const x = dx * rt.cos + dy * rt.sin + rt.w / 2;
-  const y = -dx * rt.sin + dy * rt.cos + rt.h / 2;
-  if (x < 0 || x > rt.w || y < 0 || y > rt.h) return false;
-  const r = L.clamp(rt.radius, 0, Math.min(rt.w, rt.h) / 2);
-  const nx = L.clamp(x, r, rt.w - r);
-  const ny = L.clamp(y, r, rt.h - r);
-  const ddx = x - nx;
-  const ddy = y - ny;
-  return ddx * ddx + ddy * ddy <= r * r + 1e-6;
+function screwsSpaced(newScrews, otherScrews) {
+  const minSq = MIN_SCREW_SPACING * MIN_SCREW_SPACING;
+  for (const a of newScrews) {
+    for (const b of otherScrews) {
+      const dx = a.x - b.x;
+      const dy = a.y - b.y;
+      if (dx * dx + dy * dy < minSq - 1e-6) return false;
+    }
+  }
+  return true;
+}
+
+function layoutScrewsSpaced(plates) {
+  const all = [];
+  for (const plate of plates) {
+    const screws = worldScrewPositions(plate);
+    if (!screwsSpaced(screws, all)) return false;
+    all.push(...screws);
+  }
+  return true;
 }
 
 // Keep the board split into quadrants so plates spread across the screen.
@@ -206,12 +229,15 @@ function makePlate(rng, isUpper) {
   };
 }
 
-function placeBase(plate, center, rng) {
-  for (let attempt = 0; attempt < 90; attempt += 1) {
+function placeBase(plate, center, existing, rng) {
+  const lowerScrews = existing.flatMap(worldScrewPositions);
+  for (let attempt = 0; attempt < 160; attempt += 1) {
     plate.x = Math.round(center.x + (rng() - 0.5) * 46);
     plate.y = Math.round(center.y + (rng() - 0.5) * 46);
     plate.rot = Math.round((rng() - 0.5) * (plate.type === 'card' ? 42 : 60));
-    if (aabbFits(plate)) return true;
+    if (!aabbFits(plate)) continue;
+    if (!screwsSpaced(worldScrewPositions(plate), lowerScrews)) continue;
+    return true;
   }
   return false;
 }
@@ -223,18 +249,24 @@ function placeUpper(plate, basePlate, existing, rng) {
   let best = null;
   let bestCovers = -1;
 
-  for (let attempt = 0; attempt < 110; attempt += 1) {
+  for (let attempt = 0; attempt < 320; attempt += 1) {
     const angle = rng() * Math.PI * 2;
-    const distance = 24 + rng() * 110;
+    const distance = 24 + rng() * 124;
     plate.x = Math.round(basePlate.x + Math.cos(angle) * distance);
     plate.y = Math.round(basePlate.y + Math.sin(angle) * distance);
-    plate.rot = Math.round((rng() - 0.5) * 60);
+    plate.rot = Math.round((rng() - 0.5) * 68);
     if (!aabbFits(plate)) continue;
+
+    // An upper plate's own bolts must never sit on top of another plate's
+    // bolts. Coverage is measured with the same circle-vs-rounded-rectangle
+    // test the runtime rules and solver use.
+    const ownScrews = worldScrewPositions(plate);
+    if (!screwsSpaced(ownScrews, allLowerScrews)) continue;
 
     const rt = runtimeFor(plate);
     let covers = 0;
     for (const screw of allLowerScrews) {
-      if (pointInsideRuntime(rt, screw.x, screw.y)) covers += 1;
+      if (L.circleIntersectsPlate(rt, screw.x, screw.y, L.BOLT_OCCLUSION_RADIUS)) covers += 1;
     }
 
     if (covers > bestCovers) {
@@ -288,7 +320,7 @@ function generateLayout(plan, rng) {
     for (let k = 0; k < cluster.plateCount; k += 1) {
       const plate = makePlate(rng, k > 0);
       const placed = k === 0
-        ? placeBase(plate, center, rng)
+        ? placeBase(plate, center, plates, rng)
         : placeUpper(plate, previous, plates, rng);
       if (!placed) return null;
       plates.push(plate);
@@ -307,6 +339,7 @@ function generateLayout(plan, rng) {
     }
   }
   if (totalScrews !== targetScrews) return null;
+  if (!layoutScrewsSpaced(plates)) return null;
 
   // Pick distinct colours and split boxes between them (at least one each).
   const colorIds = shuffle(rng, SCREW_COLORS.slice()).slice(0, plan.colors);
