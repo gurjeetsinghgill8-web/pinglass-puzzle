@@ -11,6 +11,7 @@
   const LEVEL_DATA = window.BoltJamLevels;
   const LEVELS = LEVEL_DATA.levels;
   const Ads = window.BoltJamAds;
+  const Physics = window.PinGlassPhysics || null;
   const TOTAL = LEVELS.length;
   const STORAGE_KEY = 'pinglass.progress.v1';
   const LEGACY_STORAGE_KEY = 'boltjam.progress.v2';
@@ -88,6 +89,15 @@
     const g = parseInt(full.slice(2, 4), 16);
     const b = parseInt(full.slice(4, 6), 16);
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function boostRgbaAlpha(color, add) {
+    const match = /^rgba?\(([^)]+)\)$/.exec(String(color).trim());
+    if (!match) return color;
+    const parts = match[1].split(',').map((part) => Number.parseFloat(part));
+    if (parts.length < 3 || parts.some((part) => !Number.isFinite(part))) return color;
+    const alpha = parts.length > 3 ? parts[3] : 1;
+    return `rgba(${parts[0]}, ${parts[1]}, ${parts[2]}, ${Math.min(1, alpha + add).toFixed(3)})`;
   }
 
   function reportError(error) {
@@ -247,6 +257,7 @@
   let winsSinceInterstitial = 0;
   let lastInterstitialAt = 0;
   let audioCtx = null;
+  let physicsActive = false;
 
   const modalState = {
     open: false,
@@ -323,6 +334,11 @@
           break;
         case 'drop':
           tone(ctx, 150, 0, 0.18, 'sine', 0.06, 62);
+          break;
+        case 'clink':
+          // A short, bright glass-on-metal tap for blocked bolts and plate bumps.
+          tone(ctx, 1480, 0, 0.035, 'triangle', 0.032, 1120);
+          tone(ctx, 2210, 0.012, 0.055, 'sine', 0.018, 1760);
           break;
         case 'stuck':
         case 'fail':
@@ -718,40 +734,68 @@
     }
   }
 
+  function paintScrewColor(button, colorId) {
+    const color = L.COLOR_BY_ID[colorId];
+    if (!color) return;
+    button.style.setProperty('--bolt', color.hex);
+    button.style.setProperty('--bolt-dark', color.dark);
+    button.style.setProperty('--bolt-light', color.light);
+    button.setAttribute('aria-label', `${color.name} bolt. Tap to unscrew.`);
+    const glyph = button.querySelector('.screw-glyph');
+    if (glyph) glyph.textContent = color.glyph;
+  }
+
   function buildBoardDom(options) {
     if (!session) return;
     const animate = !!(options && options.animate);
     const s = session;
+    destroyBoardPhysics();
     els.board.innerHTML = '';
     plateEls = new Map();
     screwEls = new Map();
 
-    s.def.plates.forEach((plateDef, plateIndex) => {
-      if (L.plateIsCleared(s.ctx, plateIndex, s.state.removed)) return;
+    // Plates and bolts are siblings on purpose. A bolt stays fixed in its hole
+    // while its plate hinges around it, and an upper plate can overlap a lower
+    // bolt simply by having a higher z-index.
+    const activePlates = [];
+    s.ctx.plates.forEach((plate) => {
+      if (L.plateIsCleared(s.ctx, plate.index, s.state.removed)) return;
+      activePlates.push(plate);
+    });
 
-      const plate = s.ctx.plates[plateIndex];
+    activePlates.forEach((plate) => {
+      const plateDef = s.def.plates[plate.index];
       const tint = L.PLATE_TINTS[(plateDef.tint || 0) % L.PLATE_TINTS.length];
       const plateEl = document.createElement('div');
       plateEl.className = 'plate' + (animate ? ' enter' : '');
-      plateEl.dataset.plate = String(plateIndex);
+      plateEl.dataset.plate = String(plate.index);
       plateEl.style.left = `${plate.x - plate.w / 2}px`;
       plateEl.style.top = `${plate.y - plate.h / 2}px`;
       plateEl.style.width = `${plate.w}px`;
       plateEl.style.height = `${plate.h}px`;
-      plateEl.style.zIndex = String(10 + plateIndex);
+      plateEl.style.zIndex = String(10 + plate.index * 2);
       plateEl.style.setProperty('--rot', `${plate.rot || 0}deg`);
       plateEl.style.setProperty('--plate-radius', `${plate.radius}px`);
-      plateEl.style.setProperty('--plate-base', tint.base);
-      plateEl.style.setProperty('--plate-edge', tint.edge);
-      plateEl.style.setProperty('--plate-glow', tint.glow);
+      // Higher plates are a touch more opaque and cast a deeper shadow, so
+      // the stacking order reads instantly on a small phone.
+      const frostLift = Math.min(0.12, plate.index * 0.015);
+      plateEl.style.setProperty('--plate-base', boostRgbaAlpha(tint.base, frostLift));
+      plateEl.style.setProperty('--plate-edge', boostRgbaAlpha(tint.edge, frostLift * 0.65));
+      plateEl.style.setProperty('--plate-glow', boostRgbaAlpha(tint.glow, frostLift * 0.5));
+      plateEl.style.setProperty('--plate-shadow-alpha', (0.36 + Math.min(0.22, plate.index * 0.03)).toFixed(2));
 
       if (animate) {
-        plateEl.style.setProperty('--enter-delay', `${plateIndex * 70}ms`);
+        plateEl.style.setProperty('--enter-delay', `${plate.index * 70}ms`);
         window.setTimeout(() => {
           plateEl.classList.remove('enter');
-        }, 780 + plateIndex * 70);
+        }, 780 + plate.index * 70);
       }
 
+      els.board.appendChild(plateEl);
+      plateEls.set(plate.index, plateEl);
+    });
+
+    activePlates.forEach((plate) => {
       plate.screws.forEach((screw) => {
         if (s.state.removed[screw.index]) return;
         const color = L.COLOR_BY_ID[screw.color];
@@ -759,27 +803,23 @@
         button.type = 'button';
         button.className = 'screw';
         button.dataset.screw = String(screw.index);
-        button.dataset.plate = String(plateIndex);
-        button.style.left = `${screw.x}px`;
-        button.style.top = `${screw.y}px`;
-        button.style.setProperty('--bolt', color.hex);
-        button.style.setProperty('--bolt-dark', color.dark);
-        button.style.setProperty('--bolt-light', color.light);
-        button.setAttribute('aria-label', `${color.name} bolt. Tap to unscrew.`);
+        button.dataset.plate = String(plate.index);
+        button.style.left = `${screw.wx}px`;
+        button.style.top = `${screw.wy}px`;
+        button.style.zIndex = String(10 + plate.index * 2 + 1);
+        paintScrewColor(button, screw.color);
         const glyph = document.createElement('span');
         glyph.className = 'screw-glyph';
         glyph.textContent = color.glyph;
         glyph.setAttribute('aria-hidden', 'true');
         button.appendChild(glyph);
-        plateEl.appendChild(button);
+        els.board.appendChild(button);
         screwEls.set(screw.index, button);
       });
-
-      els.board.appendChild(plateEl);
-      plateEls.set(plateIndex, plateEl);
     });
 
     updateExposure(false);
+    if (!(options && options.skipPhysics)) startBoardPhysics(s, false);
   }
 
   function updateExposure(animateReveal) {
@@ -790,7 +830,9 @@
       const exposed = L.isExposed(s.ctx, index, s.state.removed);
       const wasCovered = button.classList.contains('covered');
       button.classList.toggle('covered', !exposed);
-      button.disabled = !exposed;
+      // Covered bolts stay tappable so the player gets an explanation instead
+      // of a dead tap. The rules still refuse the move (see makeMove).
+      button.disabled = false;
       button.setAttribute('aria-disabled', String(!exposed));
       if (animateReveal && wasCovered && exposed) {
         button.classList.remove('reveal');
@@ -798,6 +840,66 @@
         button.classList.add('reveal');
         window.setTimeout(() => button.classList.remove('reveal'), 700);
       }
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // Physics bridge
+  // ---------------------------------------------------------------------
+
+  function destroyBoardPhysics() {
+    physicsActive = false;
+    if (els.board) els.board.classList.remove('physics-active');
+    if (Physics && typeof Physics.destroy === 'function') {
+      try {
+        Physics.destroy();
+      } catch (error) {
+        console.warn('[PinGlass] Could not stop plate physics.', error);
+      }
+    }
+  }
+
+  function startBoardPhysics(s, rebuild) {
+    if (!Physics || typeof Physics.initBoard !== 'function') return false;
+    const callbacks = {
+      onFrame: applyPhysicsFrame,
+      onPlateExited: (plateIndex) => {
+        const plateEl = plateEls.get(plateIndex);
+        if (plateEl && plateEl.isConnected) plateEl.remove();
+        plateEls.delete(plateIndex);
+      },
+      onCollision: (impact) => {
+        if (!session || session !== s) return;
+        playSound('clink');
+        haptic(Math.max(3, Math.min(10, Math.round((impact || 1) * 4))));
+      }
+    };
+    try {
+      const ready = rebuild && typeof Physics.rebuildFromState === 'function'
+        ? Physics.rebuildFromState(s.ctx, s.state, callbacks)
+        : Physics.initBoard(s.ctx, s.state, callbacks);
+      if (ready === false || !Physics.isActive || !Physics.isActive()) return false;
+      physicsActive = true;
+      els.board.classList.add('physics-active');
+      return true;
+    } catch (error) {
+      console.warn('[PinGlass] Physics unavailable; using the static fallback.', error);
+      physicsActive = false;
+      els.board.classList.remove('physics-active');
+      return false;
+    }
+  }
+
+  function applyPhysicsFrame(transforms) {
+    if (!session || !Array.isArray(transforms)) return;
+    for (const t of transforms) {
+      const plateEl = plateEls.get(t.plateIndex);
+      const plate = session.ctx.plates[t.plateIndex];
+      if (!plateEl || !plateEl.isConnected || !plate) continue;
+      // Keep left/top at the canonical top-left and express motion as a
+      // transform so the browser can composite it cheaply every frame.
+      plateEl.style.transform =
+        `translate3d(${t.x - plate.x}px, ${t.y - plate.y}px, 0) rotate(${t.angleDeg}deg)`;
     }
   }
 
@@ -936,12 +1038,38 @@
   // Playing a move
   // ---------------------------------------------------------------------
 
+  function blockedBoltFeedback(index, button) {
+    if (!session) return;
+    const s = session;
+    const stack = s.ctx.covers[index] || [];
+    for (const plateIndex of stack) {
+      if (L.plateIsCleared(s.ctx, plateIndex, s.state.removed)) continue;
+      const plateEl = plateEls.get(plateIndex);
+      if (!plateEl || !plateEl.isConnected) continue;
+      plateEl.classList.remove('blocking-flash');
+      void plateEl.offsetWidth;
+      plateEl.classList.add('blocking-flash');
+      window.setTimeout(() => plateEl.classList.remove('blocking-flash'), 520);
+    }
+    button.classList.remove('blocked-shake');
+    void button.offsetWidth;
+    button.classList.add('blocked-shake');
+    window.setTimeout(() => button.classList.remove('blocked-shake'), 420);
+    playSound('clink');
+    haptic([10, 15, 10]);
+    showToast('Blocked by an upper glass plate!');
+  }
+
   function handleScrewClick(event) {
     if (!session || session.won || session.failed) return;
     const button = event.target.closest('.screw');
-    if (!button || button.disabled || button.classList.contains('removing')) return;
+    if (!button || button.classList.contains('removing')) return;
     const index = Number(button.dataset.screw);
     if (!Number.isInteger(index)) return;
+    if (!L.isExposed(session.ctx, index, session.state.removed)) {
+      blockedBoltFeedback(index, button);
+      return;
+    }
     makeMove(index);
   }
 
@@ -987,6 +1115,19 @@
       window.setTimeout(() => {
         if (screwButton.isConnected) screwButton.remove();
       }, 290);
+      screwEls.delete(index);
+    }
+
+    // Remove the physical pin immediately. With one pin left the plate swings
+    // from it; with no pins the plate falls under gravity and collides.
+    if (physicsActive && Physics && typeof Physics.removeBolt === 'function') {
+      try {
+        Physics.removeBolt(index);
+      } catch (error) {
+        console.warn('[PinGlass] Could not remove the physical bolt.', error);
+        physicsActive = false;
+        els.board.classList.remove('physics-active');
+      }
     }
 
     const completed = result.completedBoxes && result.completedBoxes.length > 0;
@@ -995,7 +1136,8 @@
 
     let droppedSomething = false;
     for (const plateIndex of result.droppedPlates) {
-      dropPlateDom(plateIndex);
+      // The CSS fallback is only used when Matter.js failed to start.
+      if (!physicsActive) dropPlateDom(plateIndex);
       droppedSomething = true;
     }
     if (droppedSomething) {
@@ -1054,7 +1196,8 @@
     s.tutorialTarget = -1;
     clearTutorialCue();
     closeModal({ restoreFocus: false });
-    buildBoardDom({ animate: false });
+    buildBoardDom({ animate: false, skipPhysics: true });
+    startBoardPhysics(s, true);
     renderToolboxes();
     renderDock();
     updateExposure(false);
@@ -1150,7 +1293,12 @@
     s.shuffleTokens = Math.max(0, s.shuffleTokens - 1);
     clearTutorialCue();
     closeModal({ restoreFocus: false });
-    buildBoardDom({ animate: false });
+    // Recolour the remaining bolt heads in place. Rebuilding the board here
+    // would reset the physical plates and make a shuffle feel like a restart.
+    plan.remaining.forEach((screwIndex, index) => {
+      const button = screwEls.get(screwIndex);
+      if (button) paintScrewColor(button, plan.colors[index]);
+    });
     renderToolboxes();
     renderDock();
     updateExposure(false);
@@ -1505,6 +1653,7 @@
           className: 'btn-danger',
           onClick: () => {
             clearTutorialCue();
+            destroyBoardPhysics();
             session = null;
             setScreen('menu');
             showToast('Back at the menu.');
@@ -1664,6 +1813,7 @@
           onClick: () => {
             progress = defaultProgress();
             saveProgress();
+            destroyBoardPhysics();
             session = null;
             setScreen('menu');
             showToast('Progress cleared.');
